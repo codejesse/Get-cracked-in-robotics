@@ -74,9 +74,13 @@ WSGI_APPLICATION = "gcr.wsgi.application"
 # SQLite locally and on PythonAnywhere; set DATABASE_URL for Postgres (Render, Neon, etc.).
 DATABASES = {
     "default": dj_database_url.config(
-        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}", conn_max_age=600
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}", conn_max_age=600, conn_health_checks=True
     )
 }
+# Neon's pooled endpoint (host contains "-pooler") runs PgBouncer in transaction mode,
+# which can't hold server-side cursors open between queries.
+if "-pooler" in DATABASES["default"].get("HOST", ""):
+    DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = True
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
