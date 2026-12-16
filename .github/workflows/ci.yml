@@ -1,0 +1,43 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+
+  cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build every CMake project
+        run: |
+          set -e
+          for f in $(find weeks -name CMakeLists.txt -not -path "*/build/*"); do
+            d=$(dirname "$f")
+            # skip nested CMake subdirectories; build top-level projects only
+            if [ -f "$(dirname "$d")/CMakeLists.txt" ]; then continue; fi
+            echo "::group::$d"
+            cmake -S "$d" -B "$d/build" && cmake --build "$d/build" && (cd "$d/build" && ctest --output-on-failure || true)
+            echo "::endgroup::"
+          done
+
+  deploy-dashboard:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: python
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy (skipped until the CLOUDFLARE_API_TOKEN secret is set)
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        working-directory: dashboard
+        run: npx wrangler@3 deploy

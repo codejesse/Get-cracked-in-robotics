@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Cracked Robotics</title>
+<meta name="claude:search" content="A shared 20-week robotics learning platform that opens on today's task: what to learn, what to build, and the hours to clock as a morning or night session. Tick tasks off together with names and times, edit or add tasks and resources, follow the week's core and optional resources, and see a skills roadmap to job-ready. Like a study planner, habit tracker and course syllabus for Python, C++, ROS 2, control and robot learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<!--CONFIG-->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#111214,#ececee);--mute:light-dark(#5c6068,#9a9ea6);--line:light-dark(#d3d5d9,#2c2f33);--acc:#ff4f00;--soft:light-dark(#ffe3d6,#3a2418);--mid:light-dark(#ffb08a,#8a3a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+input,textarea,select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;width:100%}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a{color:inherit}h1,h2,h3{margin:0;font-weight:500;line-height:1.08}
+.primary{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:500}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{font-weight:700;font-size:18px;letter-spacing:-.01em}.logo b{color:var(--acc)}
+.who{display:flex;gap:8px;align-items:center}.who input{width:150px;min-height:44px}
+.pill{font-size:13px;border-radius:99px;padding:4px 10px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.pill.ok{border-color:var(--acc);color:var(--acc)}
+.nav{display:flex;gap:8px}
+.kick{color:var(--mute);font-size:15px;margin-top:22px}.kick b{color:var(--acc);font-weight:500}
+.h1{font-size:clamp(32px,5.5vw,52px);letter-spacing:-.02em;margin-top:6px}
+.sub{color:var(--mute);margin-top:8px}.sub i{font-style:normal;color:var(--ink);background:var(--soft);padding:1px 8px;border-radius:6px}
+.note{margin-top:12px;background:var(--acc);color:#fff;border-radius:10px;padding:10px 14px;font-weight:500}
+.streak{display:inline-flex;gap:6px;align-items:baseline;margin-left:8px}.streak b{color:var(--acc);font-size:18px}
+</style>
+<header class="band"><div class="wrap">
+ <div class="top">
+  <div class="logo">Get <b>Cracked</b> Robotics</div>
+  <div class="who"><label for="name" class="mute" style="font-size:14px">I am</label><input id="name" placeholder="your name" autocomplete="given-name"><span class="pill" id="sync">Connecting…</span><button id="invite">Invite</button><button id="leave" title="Sign out on this device">Switch user</button></div>
+  <div class="nav"><button id="prev" aria-label="Previous day">←</button><button id="today">Today</button><button id="next" aria-label="Next day">→</button></div>
+ </div>
+ <div class="kick" id="kick"></div>
+ <h1 class="h1" id="title"></h1>
+ <div class="sub" id="sub"></div>
+ <div class="note" id="note" hidden></div>
+</div></header>
+
+<style>
+.clock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.opt h3{font-size:15px;color:var(--mute);font-weight:500}.opt .t{font-size:24px;font-weight:700;margin:2px 0 10px}
+.bar{display:flex;gap:3px;height:34px}.bar div{border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;font-weight:500;overflow:hidden;white-space:nowrap;padding:0 4px}
+.bar .l{background:var(--ink);color:var(--bg)}.bar .d{background:var(--acc)}.bar .p{background:var(--mid);color:var(--ink)}
+.hrs{font-size:clamp(20px,3vw,28px);font-weight:700;margin-bottom:10px}.hrs span{color:var(--acc)}
+@media(max-width:620px){.clock{grid-template-columns:minmax(0,1fr)}}
+.list{display:grid;gap:10px;margin-top:16px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.item input[type=checkbox]{width:28px;height:28px;accent-color:var(--acc);margin:2px 0 0}
+.item .k{font-size:13px;color:var(--acc);font-weight:700}.item .x{font-weight:500}
+.item .by{font-size:13px;color:var(--mute);margin-top:4px}
+.item.done .x{text-decoration:line-through;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:4px 10px;background:var(--bg)}
+.chip.core{border-color:var(--acc);color:var(--acc);font-weight:500}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ed{display:grid;gap:10px;background:var(--card);border:2px solid var(--acc);border-radius:14px;padding:16px;margin-top:12px}
+.ed label{font-size:13px;color:var(--mute)}.ed textarea{min-height:70px}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+ <div class="hrs" id="hrs"></div>
+ <div class="clock" id="clock"></div>
+ <div class="list" id="items"></div>
+ <a class="repo" id="repo-link" hidden target="_blank" rel="noopener"></a>
+ <div class="tools"><button id="edit-day">Edit today's task</button><button id="add-task">Add a task to this day</button></div>
+ <div id="editor"></div>
+</div></section>
+
+<style>
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.strip button{padding:6px 2px;display:grid;gap:2px;font-size:13px;line-height:1.2}
+.strip button b{font-size:18px}.strip button[aria-current=date]{background:var(--ink);color:var(--bg)}
+.strip i{display:block;height:4px;border-radius:2px;width:60%;margin:2px auto 0;background:var(--line)}.strip i.f{background:var(--acc)}
+.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel h2{font-size:22px}.panel h3{font-size:13px;color:var(--mute);font-weight:500;margin:14px 0 4px}
+.res{display:grid;gap:6px}.res a{text-decoration:none}.res .r{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+.res .r a::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:8px}
+.res .r.core a{font-weight:500}.res .r.core a::before{background:var(--acc)}
+.res .tag{font-size:13px;color:var(--mute);white-space:nowrap}
+.res button{min-height:32px;padding:0 8px;font-size:13px}
+.ss{display:grid;gap:8px}.ss div{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px}.ss b{font-weight:700}
+.ss .s1 b{color:var(--acc)}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+ <div class="strip" id="strip"></div>
+ <div class="wk">
+  <div class="panel" id="wkinfo"></div>
+  <div class="panel" id="wkres"></div>
+ </div>
+</div></section>
+
+
+<style>
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.mem{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px 14px;align-items:center}
+.mem .h{font-size:13px;color:var(--mute)}.mem b{font-weight:700}.mem .ok{color:var(--acc);font-weight:700}
+.feed{display:grid;gap:8px;font-size:15px}.feed span{color:var(--mute);font-size:13px}
+.who-done{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.av{font-size:13px;border-radius:99px;padding:2px 9px;background:var(--soft)}
+.av a{color:var(--acc)}
+.proof{margin-top:8px;display:flex;gap:6px}.proof input{padding:8px 10px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin-top:10px}
+.score label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.join{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;padding:16px;z-index:9}
+.join form{width:min(440px,100%);display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.join h2{font-size:30px}.join[hidden]{display:none}
+</style>
+<style>
+.people{display:grid;gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pc h3{font-size:22px;font-weight:500;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:18px;margin:10px 0 14px}.stats div{display:grid}.stats b{font-size:24px;font-weight:700}.stats b.a{color:var(--acc)}.stats span{font-size:13px;color:var(--mute)}
+.hm{display:grid;grid-template-columns:2.6em repeat(20,minmax(0,1fr));gap:3px;align-items:center}
+.hm .rl,.hm .cl{font-size:12px;color:var(--mute)}.hm .cl{text-align:center}
+.hm i{display:block;aspect-ratio:1;border-radius:3px;background:var(--bg);border:1px solid var(--line)}
+.hm i.l1{background:var(--soft);border-color:transparent}.hm i.l2{background:var(--mid);border-color:transparent}.hm i.l3{background:#ff7a3d;border-color:transparent}.hm i.l4{background:var(--acc);border-color:transparent}
+.hm i.fu{opacity:.35}.hm i.td{outline:2px solid var(--ink);outline-offset:1px}
+.hml{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--mute);margin-top:8px;justify-content:flex-end}.hml i{width:12px;height:12px;display:inline-block;border-radius:3px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+.feed{display:grid;gap:8px;font-size:15px}.feed span{color:var(--mute);font-size:13px}
+.who-done{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.av{font-size:13px;border-radius:99px;padding:2px 9px;background:var(--soft)}.av a{color:var(--acc)}
+.proof{margin-top:8px;display:flex;gap:6px}.proof input{padding:8px 10px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin-top:10px}
+.score label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.join{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;padding:16px;z-index:9}.join[hidden]{display:none}
+.join form{width:min(440px,100%);display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.join h2{font-size:30px}
+.repo{display:inline-block;margin-top:10px;font-size:14px;color:var(--mute)}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2 style="font-size:30px;margin-bottom:6px">Progress</h2>
+ <p class="mute" style="margin:0 0 16px">Each person's own record. A square per day, darker the more of that day's tasks are ticked.</p>
+ <div class="people" id="people"></div>
+ <div class="team">
+  <div class="panel"><h2>Recent activity</h2><div class="feed" id="feed" style="margin-top:12px"></div></div>
+  <div class="panel"><h2>Weekly scorecards</h2><div id="scores" style="margin-top:10px"></div></div>
+ </div>
+</div></section>
+<style>
+.tlw{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto}
+.tlin{min-width:880px}
+.phs{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;margin-bottom:6px}
+.phs div{font-size:13px;color:var(--mute);border-bottom:2px solid var(--line);padding-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wks{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;position:relative}
+.wks button{min-height:64px;padding:6px 4px;display:grid;align-content:space-between;justify-items:center;gap:4px;font-size:13px}
+.wks button b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.wks button.sel{background:var(--ink);color:var(--bg)}.wks button.now{border-color:var(--acc);border-width:2px}
+.wks .f{width:100%;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.wks .f i{display:block;height:100%;background:var(--acc)}
+.wd{display:grid;gap:8px;margin-top:14px}
+.wd button{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:10px;text-align:left;align-items:center;padding:10px 12px}
+.wd button.cur{border-color:var(--acc)}.wd .dt{color:var(--mute);font-size:14px}.wd .dots{display:flex;gap:4px}
+.wd .dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.wd .dots i.y{background:var(--acc)}.wd .dots i.h{background:var(--mid)}
+@media(max-width:560px){.wd button{grid-template-columns:minmax(0,1fr) auto}.wd .dt{grid-column:1/-1}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2 style="font-size:30px;margin-bottom:6px">Timeline</h2>
+ <p class="mute" style="margin:0 0 16px">Pick a week to see its days; pick a day to open it. Dots show who has finished each day.</p>
+ <div class="tlw"><div class="tlin"><div class="phs" id="phs"></div><div class="wks" id="wks"></div></div></div>
+ <div class="wd" id="wdays"></div>
+</div></section>
+
+<style>
+.chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:6px 10px;align-items:center}
+.grid .lab{font-size:14px;text-align:right}
+.track{position:relative;height:18px;background:var(--bg);border-radius:4px}
+.track span{position:absolute;top:0;bottom:0;border-radius:4px}
+.s-l{background:var(--soft)}.s-w{background:var(--mid)}.s-j{background:var(--acc)}
+.axis{position:relative;height:20px;font-size:13px;color:var(--mute)}.axis span{position:absolute;transform:translateX(-50%)}
+.mk{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.55}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:12px 0 0}.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+.ms{display:grid;gap:6px;margin-top:14px}.ms div{display:grid;grid-template-columns:3.5em minmax(0,1fr);gap:8px}.ms b{color:var(--acc)}
+@media(max-width:560px){.grid{grid-template-columns:6.5em minmax(0,1fr)}.grid .lab{font-size:13px}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2 style="font-size:30px;margin-bottom:6px">Road to job-ready</h2>
+ <p class="mute" style="margin:0 0 16px">When each skill reaches each level, if you follow the plan. "Job-ready" means you can use it in an interview and on a real codebase.</p>
+ <div class="chart"><div class="grid" id="skills"></div>
+  <div class="legend"><span><i class="s-l"></i>Learning</span><span><i class="s-w"></i>Working knowledge</span><span><i class="s-j"></i>Job-ready</span><span><i style="background:var(--ink);opacity:.35;width:2px"></i>Milestone</span></div>
+  <div class="ms" id="ms"></div>
+ </div>
+</div></section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.rules ul{margin:8px 0 0;padding-left:18px}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+ <div class="rules">
+  <div class="panel"><h2>Spend time on</h2><ul><li>Python and modern C++, every week</li><li>Linux, Git, testing</li><li>Transforms and linear algebra</li><li>ROS 2, control (PID to LQR), Kalman filters, kinematics</li><li>PyTorch and honest evaluation</li><li>Interview practice: 2 problems, 3 mornings a week</li></ul></div>
+  <div class="panel"><h2>Skim</h2><ul><li>Plain C: one week, for pointers and memory</li><li>MATLAB and Simulink: the free Onramps only</li><li>CAD: enough to make a URDF</li><li>Classical ML zoo, PINNs</li></ul></div>
+  <div class="panel"><h2>Don't waste time on</h2><ul><li>ROS 1 and Gazebo Classic</li><li>Tutorial-hopping: one core course per topic</li><li>Web frameworks, crypto, the latest model on X</li><li>Buying hardware before Week 20</li><li>Copying code you can't explain</li></ul></div>
+ </div>
+ <div class="panel" style="margin-top:16px">
+  <h2>Calendar and sync</h2>
+  <p class="mute" style="margin:8px 0 0" id="syncinfo"></p>
+  <div class="tools"><button class="primary" id="dl">Download calendar (.ics)</button><button id="cp">Copy calendar text</button><span class="mute" id="msg" style="align-self:center;font-size:14px"></span></div>
+  <div class="tools" style="align-items:center"><input id="repo-url" type="url" placeholder="GitHub repo URL, e.g. https://github.com/you/get-cracked-robotics" style="flex:1;min-width:240px"><button id="save-repo">Save repo link</button><button id="backup">Download backup (JSON)</button></div>
+  <p class="mute" style="font-size:14px;margin:10px 0 0">The calendar adds a 09:15 and a 21:45 reminder each day with that day's task, so you pick morning or night.</p>
+ </div>
+</div></section>
+
+<div class="join" id="join" hidden><form id="f-join"><div class="logo">Get <b>Cracked</b> Robotics</div><h2>Join the crew</h2><p class="mute" style="margin:0">20 weeks from Python to hired. One task a day, ticked off together.</p><label for="j-name">Your name</label><input id="j-name" required autocomplete="given-name"><label for="j-code">Invite code</label><input id="j-code" placeholder="from the invite link (first person: leave empty)"><button class="primary" type="submit">Join</button><div class="mute" id="j-msg" style="font-size:14px"></div></form></div>
+<script id="cur" type="application/json">__CUR__</script>
+<script>
+__APP_JS__
+</script>
+</body>
+</html>

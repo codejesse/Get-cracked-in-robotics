@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+# C / C++ / CMake
+build/
+cmake-build-*/
+*.o
+*.out
+*.a
+*.so
+compile_commands.json
+# ROS 2
+install/
+log/
+# ML artefacts
+*.pt
+*.pth
+*.onnx
+data/
+runs/
+wandb/
+# Node / Cloudflare
+node_modules/
+.wrangler/
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
