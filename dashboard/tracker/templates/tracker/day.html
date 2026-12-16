@@ -1,75 +1,82 @@
 {% extends "tracker/base.html" %}{% load md %}
 {% block title %}{{ day.title }} · Get Cracked Robotics{% endblock %}
 {% block content %}
-{% include "tracker/_glance.html" %}
-
-<div class="hero">
+<div class="head">
   <div class="row between">
-    <div class="kick">{% if is_today %}<b>Today</b> · {% endif %}{{ date|date:"l j F" }} · <a href="{{ week.get_absolute_url }}">Week {{ week.number }}</a> · Day {{ day.position }} · {{ week.phase }}</div>
-    <div class="row">
+    <span class="crumb">{% if is_today %}Today · {% endif %}{{ date|date:"l j F" }} · <a href="{{ week.get_absolute_url }}">Week {{ week.number }}</a> · Day {{ day.position }}</span>
+    <span class="row">
       {% if prev %}<a class="btn sm" href="{{ prev.get_absolute_url }}" aria-label="Previous day">←</a>{% endif %}
       {% if not is_today %}<a class="btn sm" href="{% url 'today' %}">Today</a>{% endif %}
       {% if next %}<a class="btn sm" href="{{ next.get_absolute_url }}" aria-label="Next day">→</a>{% endif %}
-    </div>
+    </span>
   </div>
   <h1>{{ day.title }}</h1>
-  <div class="row">
-    <span class="pill acc">Clock {{ day.hours }} h</span>
-    {% for label, time in day.time_options %}<span class="pill">{{ label }} {{ time }}</span>{% if not forloop.last %}<span class="mute small">or</span>{% endif %}{% endfor %}
-    <span class="pill soft">{{ week.title }} · {{ week.fun_name }}</span>
-  </div>
+  <div class="meta">{{ day.hours }} hour{{ day.hours|pluralize }} · {% for label, time in day.time_options %}{{ label|lower }} {{ time }}{% if not forloop.last %} or {% endif %}{% endfor %} · {{ week.title }}</div>
 </div>
 
-<div class="check">
-  {% for c in checklist %}
-  <div class="item {% if c.done %}done{% endif %}">
-    <form method="post" action="{% url 'tick' day.pk c.key %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
-      <button class="box {% if c.done %}on{% endif %}" aria-label="Mark {{ c.label }} {% if c.done %}not done{% else %}done{% endif %}">{% if c.done %}✓{% endif %}</button></form>
-    <div>
-      <div class="row between"><span class="lab">{{ c.label }}</span>
-        {% if c.task %}<form method="post" action="{% url 'task_delete' c.task.pk %}">{% csrf_token %}<button class="btn sm" aria-label="Remove task">Remove</button></form>{% endif %}</div>
-      <div class="txt">{{ c.text }}</div>
-      {% if c.who %}<div class="who">{% for t in c.who %}<span class="tag">{{ t.user.username }} ✓</span>{% endfor %}</div>{% endif %}
-    </div>
-  </div>
-  {% endfor %}
-  <form class="row" method="post" action="{% url 'task_add' day.pk %}">{% csrf_token %}
-    <input name="text" placeholder="Add your own task to this day (only you see it)" maxlength="300" style="flex:1;min-width:200px" aria-label="New task">
-    <button>Add task</button>
-  </form>
-</div>
-
-<div class="grid2" style="margin-top:18px">
-  <section class="card">
-    <div class="row between"><h2>Submissions</h2><a class="btn primary sm" href="{% url 'submission_add' day.pk %}">Submit work</a></div>
-    <div class="list">
-      {% for s in submissions %}
-      <div class="li"><a href="{{ s.get_absolute_url }}"><b>{{ s.user.username }}</b> · {{ s.title }}</a><span class="tag status-{{ s.status }}">{{ s.get_status_display }}{% if s.comments.all %} · {{ s.comments.all|length }} comment{{ s.comments.all|length|pluralize }}{% endif %}</span></div>
-      {% empty %}<p class="mute small" style="margin:0">Nothing submitted yet. When you're done, link your pull request, commit or demo video. Your buddies can review it.</p>{% endfor %}
-    </div>
-  </section>
-  <section class="card">
-    <div class="row between"><h2>Resources</h2>
-      <span class="row"><a class="btn sm" href="{% url 'resource_add' week.number %}?day={{ day.pk }}">Add mine</a>{% if user.is_staff %}<a class="btn sm" href="{% url 'resource_add' week.number %}?day={{ day.pk }}&official=1">Add official</a>{% endif %}</span></div>
-    <div class="list">
-      {% for r in resources %}
-      <div class="li"><span>{% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}{% if r.note %} <span class="mute small">· {{ r.note }}</span>{% endif %}</span>
-        <span class="row"><span class="tag {% if r.kind == 'core' %}core{% endif %}">{% if r.owner %}Mine · {% endif %}{{ r.get_kind_display }}</span>
-          {% if r.owner == user or not r.owner and user.is_staff %}<a class="small mute" href="{% url 'resource_edit' r.pk %}">Edit</a>{% endif %}</span></div>
+<div class="day">
+  <div class="stack">
+    <section class="card tasks" aria-label="Checklist">
+      {% for c in checklist %}
+      <div class="task {% if c.done %}done{% endif %}">
+        <form method="post" action="{% url 'tick' day.pk c.key %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+          <button class="box {% if c.done %}on{% endif %}" aria-label="Mark {{ c.label }} {% if c.done %}not done{% else %}done{% endif %}">{% if c.done %}✓{% endif %}</button></form>
+        <div><div class="k">{{ c.label }}</div><div class="t">{{ c.text }}</div>
+          {% if c.who %}<div class="who">{% for t in c.who %}<span class="av ok" title="{{ t.user.username }} did this">{{ t.user.username|first|upper }}</span>{% endfor %}</div>{% endif %}</div>
+        {% if c.task %}<form method="post" action="{% url 'task_delete' c.task.pk %}">{% csrf_token %}<button class="btn sm ghost">Remove</button></form>{% else %}<span></span>{% endif %}
+      </div>
       {% endfor %}
-    </div>
-  </section>
-</div>
+      <form class="addtask" method="post" action="{% url 'task_add' day.pk %}">{% csrf_token %}
+        <input name="text" placeholder="Add your own task (only you see it)" maxlength="300" aria-label="New task"><button>Add</button></form>
+    </section>
 
-<div class="grid2" style="margin-top:16px">
-  <section class="card">
-    <div class="row between"><h2>README</h2>
-      {% if user.is_staff %}<a class="btn sm" href="{% url 'day_edit' day.pk %}">Edit official day</a>{% else %}<a class="btn sm" href="{{ suggest_url }}" target="_blank" rel="noopener">Suggest a change</a>{% endif %}</div>
-    <div class="md" style="margin-top:10px">{{ day.readme|markdown }}</div>
-  </section>
-  <section class="card">
-    <h2>My notes</h2>
-    <form method="post" action="{% url 'note_save' day.pk %}" class="stack" style="gap:8px;margin-top:10px">{% csrf_token %}{{ note_form.text }}<button type="submit">Save notes</button></form>
-  </section>
+    <section class="card">
+      <div class="hd"><h2>Submissions</h2><a class="btn sm primary" href="{% url 'submission_add' day.pk %}">Submit work</a></div>
+      <div class="list">
+        {% for s in submissions %}
+        <div class="li"><a href="{{ s.get_absolute_url }}">{{ s.user.username }} · {{ s.title }}</a><span class="st st-{{ s.status }}">{{ s.get_status_display }}{% with n=s.comments.all|length %}{% if n %} · {{ n }} comment{{ n|pluralize }}{% endif %}{% endwith %}</span></div>
+        {% empty %}<p class="mute small" style="margin:0">Push your work to GitHub, then submit the pull request or commit link. <a href="{% url 'guide' %}">How to submit</a></p>{% endfor %}
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="hd"><h2>Resources</h2><span class="row"><a class="btn sm" href="{% url 'resource_add' week.number %}?day={{ day.pk }}">Add mine</a>{% if user.is_staff %}<a class="btn sm" href="{% url 'resource_add' week.number %}?day={{ day.pk }}&official=1">Add official</a>{% endif %}</span></div>
+      <div class="list">
+        {% for r in resources %}
+        <div class="li"><span>{% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}{% if r.note %} <span class="mute small">· {{ r.note }}</span>{% endif %}</span>
+          <span class="row"><span class="tag {% if r.kind == 'core' %}core{% endif %}">{% if r.owner %}mine · {% endif %}{{ r.get_kind_display|lower }}</span>{% if r.owner == user or not r.owner and user.is_staff %}<a class="small mute" href="{% url 'resource_edit' r.pk %}">Edit</a>{% endif %}</span></div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="hd"><h2>README</h2>{% if user.is_staff %}<a class="btn sm" href="{% url 'day_edit' day.pk %}">Edit official day</a>{% else %}<a class="btn sm" href="{{ suggest_url }}" target="_blank" rel="noopener">Suggest a change</a>{% endif %}</div>
+      <div class="md">{{ day.readme|markdown }}</div>
+    </section>
+
+    <section class="card">
+      <h2>My notes</h2>
+      <form method="post" action="{% url 'note_save' day.pk %}" class="stack" style="gap:8px">{% csrf_token %}{{ note_form.text }}<div><button>Save notes</button></div></form>
+    </section>
+  </div>
+
+  <aside>
+    <section class="card">
+      <div class="mute small">Your streak</div>
+      <div class="big num">{{ me.streak }} <span class="mute" style="font-size:14px;font-weight:400">day{{ me.streak|pluralize }}</span></div>
+      <div class="bar" style="margin-top:12px"><i style="width:{{ me.percent }}%"></i></div>
+      <div class="mute small" style="margin-top:6px"><span class="num">{{ me.percent }}%</span> of {{ total_weeks }} weeks · <span class="num">{{ me.hours }}</span> h clocked</div>
+    </section>
+    {% if people|length > 1 %}
+    <section class="card">
+      <h2>Your group today</h2>
+      <div class="list">
+        {% for p in people %}<div class="li"><span class="row" style="gap:8px"><span class="av {% if p.today_level == 4 %}ok{% endif %}">{{ p.user.username|first|upper }}</span>{{ p.user.username }}{% if p.user == user %} <span class="mute">(you)</span>{% endif %}</span><span class="tag num">{{ p.streak }}d</span></div>{% endfor %}
+      </div>
+    </section>
+    {% else %}
+    <section class="card"><h2>Learn with others</h2><p class="mute small" style="margin:0 0 10px">Make a study group of up to 4 to see each other's progress and review each other's code.</p><a class="btn sm" href="{% url 'group' %}">Start a group</a></section>
+    {% endif %}
+  </aside>
 </div>
 {% endblock %}

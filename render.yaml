@@ -1,13 +1,17 @@
-# One-click deploy on Render: New > Blueprint > pick this repo.
-# Database: create a free Postgres on Neon (or Supabase) and paste its URL as DATABASE_URL when asked.
+# Render Blueprint: New > Blueprint > pick this repo.
+# Database: a free Postgres on Neon (or Supabase); paste its URL as DATABASE_URL when asked.
+# Deploys are triggered by CI after tests pass (see .github/workflows/ci.yml), not on every push.
 services:
   - type: web
     name: get-cracked-robotics
     runtime: python
     plan: free
+    region: frankfurt
     rootDir: dashboard
     buildCommand: ./build.sh
-    startCommand: gunicorn gcr.wsgi:application
+    startCommand: gunicorn gcr.wsgi:application --workers 2 --timeout 30 --access-logfile -
+    healthCheckPath: /healthz
+    autoDeploy: false
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.7"
@@ -21,9 +25,11 @@ services:
         value: ".onrender.com"
       - key: CSRF_TRUSTED_ORIGINS
         value: "https://*.onrender.com"
-      - key: ALLOW_UPLOADS
-        value: "0"
+      - key: ADMIN_URL
+        sync: false
       - key: MAINTAINERS
         value: "codejesse"
+      - key: ALLOW_UPLOADS
+        value: "0"
       - key: GITHUB_REPO
         value: "codejesse/Get-cracked-in-robotics"

@@ -5,8 +5,8 @@
 ## A pull request changes the curriculum
 
 1. Review and merge it (CI checks the JSON loads and the READMEs match).
-2. Render redeploys. The build runs `seed_curriculum`, which **adds** new weeks and days but doesn't overwrite existing ones.
-3. To push edits to existing days, run once after deploy: `python manage.py seed_curriculum --update`. On Render's free plan there's no shell, so add `--update` to the `seed_curriculum` line in `dashboard/build.sh` for that one deploy, or run it locally against the production `DATABASE_URL`.
+2. CI passes and triggers the Render deploy. The build runs `seed_curriculum`, which **adds** new weeks and days but doesn't overwrite existing ones.
+3. To push edits to existing days, run once after deploy: `python manage.py seed_curriculum --update`. Run it locally against the production `DATABASE_URL` (Render's free plan has no shell), or add `--update` to the `seed_curriculum` line in `dashboard/build.sh` for one deploy.
 
 ## You edit the curriculum in the dashboard
 
@@ -24,4 +24,13 @@ git commit -am "Curriculum: <what changed>" && git push
 | --- | --- | --- |
 | Official days, weeks and resources | Everyone | Maintainers |
 | My tasks, my resources, my notes | Only me | Me |
-| Ticks, streaks, heatmap, scorecards, submissions | Me and my mutual buddies | Me (buddies can review submissions) |
+| Ticks, streaks, heatmap, scorecards | Me and my study group | Me |
+| Submissions and check-ins | My group, or everyone if I choose | Me; my group reviews submissions |
+
+## Maintainers
+
+Maintainers are the usernames in the `MAINTAINERS` environment variable on Render. They're made staff and superusers on every deploy. Remove a name and redeploy to revoke edit rights (then untick "staff" in the admin).
+
+## Moderation
+
+Maintainers see every submission (Hub → "All") and can delete check-ins or deactivate accounts in the admin. Act on reports under the [Code of Conduct](../CODE_OF_CONDUCT.md).

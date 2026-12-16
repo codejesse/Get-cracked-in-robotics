@@ -1,40 +1,118 @@
+import datetime
+import json
 from urllib.parse import quote
 
+from django.conf import settings
 from django.contrib import messages
-from django.contrib.auth import login
+from django.contrib.auth import get_user_model, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.contrib.auth.views import LoginView
+from django.core.cache import cache
 from django.core.exceptions import PermissionDenied
+from django.db import connection
 from django.db.models import Q
-from django.http import Http404
+from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.views.decorators.http import require_POST
 from django.views.generic import CreateView, DeleteView, UpdateView
 
 from . import progress
-from .forms import (BuddyForm, CommentForm, DayForm, NoteForm, ProfileForm, ResourceForm, ScorecardForm,
-                    SignupForm, SubmissionForm, TaskForm, WeekForm)
-from .models import Buddy, Day, Note, Resource, Scorecard, Submission, Task, Tick, Week
+from .forms import (
+    CheckInForm,
+    CommentForm,
+    DayForm,
+    DeleteAccountForm,
+    GroupForm,
+    JoinForm,
+    NoteForm,
+    ProfileForm,
+    ResourceForm,
+    ScorecardForm,
+    SignupForm,
+    SubmissionForm,
+    TaskForm,
+    WeekForm,
+)
+from .models import CheckIn, Day, Note, Resource, Scorecard, StudyGroup, Submission, Task, Tick, Week
+
+User = get_user_model()
+
+
+# ---------- public pages ----------
+
+def health(request):
+    """For the host's health check: app up and database reachable."""
+    try:
+        with connection.cursor() as c:
+            c.execute("SELECT 1")
+        return JsonResponse({"status": "ok"})
+    except Exception:
+        return JsonResponse({"status": "db unavailable"}, status=503)
+
+
+def privacy(request):
+    return render(request, "tracker/privacy.html")
+
+
+def guide(request):
+    return render(request, "tracker/guide.html")
+
+
+def _throttle(request, scope, limit=10, minutes=15):
+    """True if this IP has hit `limit` attempts of `scope` in the window."""
+    ip = request.META.get("HTTP_X_FORWARDED_FOR", request.META.get("REMOTE_ADDR", "")).split(",")[0].strip()
+    key = f"throttle:{scope}:{ip}"
+    n = cache.get(key, 0)
+    if request.method == "POST":
+        cache.set(key, n + 1, minutes * 60)
+    return n >= limit
+
+
+class ThrottledLogin(LoginView):
+    def post(self, request, *args, **kwargs):
+        if _throttle(request, "login"):
+            messages.error(request, "Too many attempts. Try again in 15 minutes.")
+            return redirect("login")
+        return super().post(request, *args, **kwargs)
 
 
 def signup(request):
     if request.user.is_authenticated:
         return redirect("today")
     form = SignupForm(request.POST or None)
-    if request.method == "POST" and form.is_valid():
-        user = form.save()
-        prof = progress.profile_of(user)
-        prof.start_date = form.cleaned_data["start_date"]
-        prof.save()
-        login(request, user)
-        messages.success(request, f"Welcome, {user.username}. Here's your Day 1.")
-        return redirect("today")
+    if request.method == "POST":
+        if _throttle(request, "signup", limit=5, minutes=60):
+            messages.error(request, "Too many sign-ups from this network. Try again later.")
+            return redirect("signup")
+        if form.is_valid():
+            user = form.save()
+            prof = progress.profile_of(user)
+            prof.start_date = form.cleaned_data["start_date"]
+            prof.email_updates = form.cleaned_data["email_updates"]
+            prof.show_in_community = form.cleaned_data["show_in_community"]
+            prof.consented_at = timezone.now()
+            prof.save()
+            login(request, user)
+            messages.success(request, f"Welcome, {user.username}. This is your Day 1.")
+            return redirect("today")
     return render(request, "registration/signup.html", {"form": form})
 
 
-def can_see(viewer, owner):
-    return viewer == owner or viewer.is_staff or owner.pk in Buddy.mutual_ids(viewer)
+# ---------- visibility ----------
 
+def can_see(viewer, owner, visibility="group"):
+    return (visibility == "public" or viewer == owner or viewer.is_staff or progress.same_group(viewer, owner))
+
+
+def visible_q(viewer, circle):
+    """Things (submissions, check-ins) this viewer may see."""
+    q = Q(user__in=circle) | Q(visibility="public")
+    return Q() if viewer.is_staff else q
+
+
+# ---------- learning pages ----------
 
 def _resources_for(day, user):
     vis = Resource.visible_to(user)
@@ -63,23 +141,18 @@ def day_view(request, pk=None):
     checklist = [{"key": k, "label": lab, "text": txt, "done": k in mine, "who": who.get(k, []),
                   "task": next((t for t in my_tasks if f"x{t.pk}" == k), None)}
                  for k, lab, txt in day.checklist(tasks=my_tasks)]
-    note = Note.objects.filter(user=me, day=day).first()
     title = f"Suggestion for week {day.week.number}, day {day.position}: {day.title}"
     return render(request, "tracker/day.html", {
         "day": day, "week": day.week, "checklist": checklist, "date": prof.date_of(day),
         "prev": days[day.index - 1] if day.index else None,
         "next": days[day.index + 1] if day.index + 1 < len(days) else None,
-        "is_today": day.index == prof.today_index(len(days)), "people": people,
+        "is_today": day.index == prof.today_index(len(days)), "people": people, "me": people[0],
+        "total_weeks": days[-1].week.number,
         "resources": _resources_for(day, me),
-        "submissions": day.submissions.filter(user__in=circle).select_related("user").prefetch_related("comments"),
-        "note_form": NoteForm(instance=note),
-        "suggest_url": f"https://github.com/{_repo()}/issues/new?template=curriculum.yml&title={quote(title)}",
+        "submissions": day.submissions.filter(visible_q(me, circle)).select_related("user").prefetch_related("comments"),
+        "note_form": NoteForm(instance=Note.objects.filter(user=me, day=day).first()),
+        "suggest_url": f"https://github.com/{settings.GITHUB_REPO}/issues/new?template=curriculum.yml&title={quote(title)}",
     })
-
-
-def _repo():
-    from django.conf import settings
-    return settings.GITHUB_REPO
 
 
 @login_required
@@ -93,7 +166,8 @@ def tick(request, pk, item):
         obj.delete()
     else:
         Tick.objects.create(user=request.user, day=day, item=item)
-    return redirect(request.POST.get("next") or day.get_absolute_url())
+    nxt = request.POST.get("next", "")
+    return redirect(nxt if nxt.startswith("/") and not nxt.startswith("//") else day.get_absolute_url())
 
 
 @login_required
@@ -135,13 +209,14 @@ def weeks(request):
     phases = []
     for w in Week.objects.all():
         wd = [d for d in days if d.week_id == w.pk]
-        row = {"week": w, "current": cur and cur.week_id == w.pk, "start": people[0]["profile"].date_of(wd[0]) if wd else None,
+        row = {"week": w, "current": cur and cur.week_id == w.pk,
+               "start": people[0]["profile"].date_of(wd[0]) if wd else None,
                "people": [(p["user"], progress.week_percent(p, wd)) for p in people]}
         if phases and phases[-1]["name"] == w.phase:
             phases[-1]["weeks"].append(row)
         else:
             phases.append({"name": w.phase, "weeks": [row]})
-    return render(request, "tracker/weeks.html", {"phases": phases})
+    return render(request, "tracker/weeks.html", {"phases": phases, "total": len(days) // 7})
 
 
 @login_required
@@ -151,19 +226,38 @@ def week_view(request, number):
     wd = [d for d in days if d.week_id == week.pk]
     people = progress.circle_stats(request.user, days)
     prof = people[0]["profile"]
-    rows = [{"day": d, "date": prof.date_of(d),
-             "people": [(p["user"], progress.level(p["fractions"][d.pk])) for p in people]} for d in wd]
     circle = [p["user"] for p in people]
+    form = CheckInForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        c = form.save(commit=False)
+        c.week, c.user = week, request.user
+        c.save()
+        messages.success(request, "Check-in posted.")
+        return redirect(week)
     card = Scorecard.objects.filter(user=request.user, week=week).first()
     return render(request, "tracker/week.html", {
-        "week": week, "rows": rows, "users": circle, "last_week": Week.objects.count(),
+        "week": week, "users": circle, "last_week": Week.objects.count(),
+        "rows": [{"day": d, "date": prof.date_of(d),
+                  "people": [(p["user"], progress.level(p["fractions"][d.pk])) for p in people]} for d in wd],
         "people": [(p["user"], progress.week_percent(p, wd)) for p in people],
         "start": prof.date_of(wd[0]) if wd else None, "end": prof.date_of(wd[-1]) if wd else None,
         "resources": Resource.visible_to(request.user).filter(week=week, day__isnull=True),
-        "submissions": Submission.objects.filter(day__week=week, user__in=circle).select_related("user", "day"),
+        "submissions": Submission.objects.filter(day__week=week).filter(visible_q(request.user, circle)).select_related("user", "day"),
+        "checkins": week.checkins.filter(visible_q(request.user, circle)).select_related("user")[:50],
+        "checkin_form": form,
         "score_form": ScorecardForm(instance=card),
         "scorecards": week.scorecards.filter(user__in=circle).select_related("user"),
     })
+
+
+@login_required
+@require_POST
+def delete_checkin(request, pk):
+    c = get_object_or_404(CheckIn, pk=pk)
+    if c.user != request.user and not request.user.is_staff:
+        raise PermissionDenied
+    c.delete()
+    return redirect(c.week)
 
 
 @login_required
@@ -183,72 +277,167 @@ def progress_view(request):
     return render(request, "tracker/progress.html", {"people": progress.circle_stats(request.user)})
 
 
+# ---------- study group ----------
+
 @login_required
-def account(request):
+def group(request):
     me = request.user
     prof = progress.profile_of(me)
-    pform = ProfileForm(request.POST if request.POST.get("form") == "profile" else None, instance=prof)
-    bform = BuddyForm(request.POST if request.POST.get("form") == "buddy" else None)
+    gform, jform = GroupForm(request.POST or None, prefix="g"), JoinForm(request.POST or None, prefix="j")
     if request.method == "POST":
-        if request.POST.get("form") == "profile" and pform.is_valid():
-            pform.save()
-            messages.success(request, "Saved.")
-            return redirect("account")
-        if request.POST.get("form") == "buddy" and bform.is_valid():
-            other = bform.cleaned_data["username"]
-            if other != me:
-                Buddy.objects.get_or_create(from_user=me, to_user=other)
-                messages.success(request, f"Request sent to {other.username}. You'll see each other once they add you back.")
-            return redirect("account")
-        if request.POST.get("remove"):
-            Buddy.objects.filter(from_user=me, to_user_id=request.POST["remove"]).delete()
-            return redirect("account")
-    out = set(Buddy.objects.filter(from_user=me).values_list("to_user_id", flat=True))
-    inc = Buddy.objects.filter(to_user=me).select_related("from_user")
-    sent = Buddy.objects.filter(from_user=me).select_related("to_user")
-    return render(request, "tracker/account.html", {
-        "pform": pform, "bform": bform,
-        "mutual": [b.to_user for b in sent if b.to_user_id in {i.from_user_id for i in inc}],
-        "pending_out": [b.to_user for b in sent if b.to_user_id not in {i.from_user_id for i in inc}],
-        "pending_in": [b.from_user for b in inc if b.from_user_id not in out],
+        action = request.POST.get("action")
+        if action == "create" and gform.is_valid() and not prof.group:
+            prof.group = StudyGroup.objects.create(name=gform.cleaned_data["name"], code=StudyGroup.new_code(), created_by=me)
+            prof.save()
+            messages.success(request, "Group created. Share the invite link with up to 3 people.")
+        elif action == "join" and jform.is_valid():
+            return redirect("group_join", code=jform.cleaned_data["code"].strip())
+        elif action == "leave" and prof.group:
+            prof.group = None
+            prof.save()
+            messages.success(request, "You left the group.")
+        return redirect("group")
+    people = progress.circle_stats(me) if prof.group else []
+    return render(request, "tracker/group.html", {
+        "group": prof.group, "people": people, "gform": gform, "jform": jform,
+        "invite": request.build_absolute_uri(f"/group/join/{prof.group.code}/") if prof.group else "",
+        "to_review": Submission.objects.filter(user__in=[p["user"] for p in people], status="submitted").exclude(user=me)
+        .select_related("user", "day") if people else [],
     })
 
 
 @login_required
-def submissions(request):
-    circle = progress.circle(request.user)
-    qs = Submission.objects.filter(user__in=circle).select_related("user", "day", "day__week").prefetch_related("comments")
-    who, status = request.GET.get("who", ""), request.GET.get("status", "")
-    if who:
-        qs = qs.filter(user__username=who)
-    if status:
-        qs = qs.filter(status=status)
-    return render(request, "tracker/submissions.html", {
-        "submissions": qs, "users": circle, "who": who, "status": status, "statuses": Submission.STATUS,
-        "to_review": Submission.objects.filter(user__in=circle, status="submitted").exclude(user=request.user).count(),
+def group_join(request, code):
+    g = StudyGroup.objects.filter(code=code).first()
+    prof = progress.profile_of(request.user)
+    if not g:
+        messages.error(request, "That group code doesn't exist.")
+    elif prof.group_id == g.pk:
+        pass
+    elif g.members.count() >= StudyGroup.MAX_MEMBERS:
+        messages.error(request, f"{g.name} is full ({StudyGroup.MAX_MEMBERS} people).")
+    elif request.method == "POST":
+        prof.group = g
+        prof.save()
+        messages.success(request, f"You joined {g.name}.")
+    else:
+        return render(request, "tracker/group_join.html", {"g": g, "switching": prof.group})
+    return redirect("group")
+
+
+# ---------- hub: submissions and community ----------
+
+@login_required
+def hub(request):
+    me = request.user
+    circle = progress.circle(me)
+    tab = request.GET.get("tab", "group")
+    if tab == "all" and not me.is_staff:
+        tab = "public"
+    qs = Submission.objects.select_related("user", "day", "day__week").prefetch_related("comments")
+    if tab == "group":
+        qs = qs.filter(user__in=circle)
+    elif tab == "public":
+        qs = qs.filter(visibility="public")
+    week = request.GET.get("week", "")
+    if week.isdigit():
+        qs = qs.filter(day__week__number=int(week))
+    since = timezone.now() - datetime.timedelta(days=7)
+    active_ids = set(Tick.objects.filter(created__gte=since).values_list("user_id", flat=True))
+    days = progress.all_days()
+    shown = [progress.stats(u, days) for u in User.objects.filter(is_active=True, profile__show_in_community=True)
+             .filter(pk__in=active_ids)[:30]]
+    shown.sort(key=lambda s: (-s["streak"], -s["percent"]))
+    return render(request, "tracker/hub.html", {
+        "tab": tab, "week": week, "submissions": qs[:60], "weeks": Week.objects.all(),
+        "stats": {"learners": User.objects.filter(is_active=True).count(), "active": len(active_ids),
+                  "submissions": Submission.objects.filter(created__gte=since).count(),
+                  "groups": StudyGroup.objects.count()},
+        "learners": shown,
+        "to_review": Submission.objects.filter(user__in=circle, status="submitted").exclude(user=me).count(),
     })
 
 
 @login_required
 def submission_view(request, pk):
     sub = get_object_or_404(Submission.objects.select_related("user", "day"), pk=pk)
-    if not can_see(request.user, sub.user):
+    me = request.user
+    if not can_see(me, sub.user, sub.visibility):
         raise Http404
+    reviewer = sub.user != me and (progress.same_group(me, sub.user) or me.is_staff)
     form = CommentForm(request.POST or None)
     if request.method == "POST":
         new_status = request.POST.get("status")
-        if new_status in dict(Submission.STATUS) and sub.user != request.user:
+        if reviewer and new_status in dict(Submission.STATUS):
             sub.status = new_status
             sub.save(update_fields=["status", "updated"])
         if form.is_valid():
             c = form.save(commit=False)
-            c.submission, c.user = sub, request.user
+            c.submission, c.user = sub, me
             c.save()
         return redirect(sub)
-    return render(request, "tracker/submission.html", {"sub": sub, "form": form, "statuses": Submission.STATUS})
+    return render(request, "tracker/submission.html", {"sub": sub, "form": form, "statuses": Submission.STATUS,
+                                                       "reviewer": reviewer})
 
 
-# ---- create / edit / delete ----
+# ---------- account ----------
+
+@login_required
+def account(request):
+    me = request.user
+    prof = progress.profile_of(me)
+    pform = ProfileForm(request.POST or None, instance=prof, initial={"email": me.email})
+    if request.method == "POST" and pform.is_valid():
+        email = pform.cleaned_data["email"].strip().lower()
+        if User.objects.filter(email__iexact=email).exclude(pk=me.pk).exists():
+            pform.add_error("email", "Another account uses that email.")
+        else:
+            pform.save()
+            me.email = email
+            me.save(update_fields=["email"])
+            messages.success(request, "Saved.")
+            return redirect("account")
+    return render(request, "tracker/account.html", {"pform": pform, "dform": DeleteAccountForm()})
+
+
+@login_required
+def export_data(request):
+    me = request.user
+    prof = progress.profile_of(me)
+    data = {
+        "username": me.username, "email": me.email, "joined": me.date_joined.isoformat(),
+        "profile": {"start_date": prof.start_date.isoformat(), "github": prof.github, "group": str(prof.group or ""),
+                    "email_updates": prof.email_updates, "show_in_community": prof.show_in_community},
+        "ticks": [{"week": t.day.week.number, "day": t.day.position, "item": t.item, "at": t.created.isoformat()}
+                  for t in me.ticks.select_related("day__week")],
+        "tasks": [{"week": t.day.week.number, "day": t.day.position, "text": t.text} for t in me.tasks.select_related("day__week")],
+        "notes": [{"week": n.day.week.number, "day": n.day.position, "text": n.text} for n in me.notes.select_related("day__week")],
+        "resources": [{"name": r.name, "url": r.url, "week": r.week.number} for r in me.resources.select_related("week")],
+        "submissions": [{"title": s.title, "link": s.link, "notes": s.notes, "status": s.status, "at": s.created.isoformat()}
+                        for s in me.submissions.all()],
+        "checkins": [{"week": c.week.number, "text": c.text, "link": c.link} for c in me.checkins.select_related("week")],
+        "scorecards": [{"week": s.week.number, "shipped": s.shipped, "hours": str(s.hours)} for s in me.scorecards.select_related("week")],
+    }
+    resp = HttpResponse(json.dumps(data, indent=2), content_type="application/json")
+    resp["Content-Disposition"] = 'attachment; filename="get-cracked-robotics-my-data.json"'
+    return resp
+
+
+@login_required
+@require_POST
+def delete_account(request):
+    form = DeleteAccountForm(request.POST)
+    if form.is_valid() and request.user.check_password(form.cleaned_data["password"]):
+        user = request.user
+        logout(request)
+        user.delete()
+        messages.success(request, "Your account and all your data have been deleted.")
+        return redirect("login")
+    messages.error(request, "Wrong password. Nothing was deleted.")
+    return redirect("account")
+
+
+# ---------- create / edit / delete ----------
 
 class Owned(LoginRequiredMixin):
     def get_object(self, queryset=None):
@@ -277,11 +466,12 @@ class SubmissionCreate(LoginRequiredMixin, CreateView):
 
     def form_valid(self, form):
         form.instance.day, form.instance.user = self.day, self.request.user
-        messages.success(self.request, "Submitted. Your buddies can now review it.")
+        messages.success(self.request, "Submitted. Your group can review it now.")
         return super().form_valid(form)
 
     def get_context_data(self, **kw):
-        return super().get_context_data(heading=f"Submit work: {self.day.title}", back=self.day.get_absolute_url(), **kw)
+        return super().get_context_data(heading=f"Submit work: {self.day.title}", back=self.day.get_absolute_url(),
+                                        note="Push your work to GitHub first, then paste the pull request or commit link.", **kw)
 
 
 class SubmissionUpdate(Owned, UpdateView):

@@ -1,28 +1,25 @@
 {% extends "tracker/base.html" %}
 {% block title %}Progress · Get Cracked Robotics{% endblock %}
 {% block content %}
-<div class="hero"><h1>Progress</h1><p class="mute" style="margin:0">One square per day, darker the more of that day you ticked. Click a square to open the day.</p></div>
+<div class="head"><h1>Progress</h1><div class="meta">One square per day. Greener means more of that day ticked off.</div></div>
 <div class="stack">
 {% for p in people %}
 <section class="card">
-  <div class="row between"><h2>{{ p.user.username }}{% if p.user == user %} (you){% endif %}</h2><span class="mute small">Started {{ p.profile.start_date|date:"j M Y" }}</span></div>
+  <div class="hd"><h2>{{ p.user.username }}{% if p.user == user %} <span class="mute" style="font-weight:400">(you)</span>{% endif %}</h2><span class="mute small">Day 1 was {{ p.profile.start_date|date:"j M Y" }}</span></div>
   <div class="stats">
-    <div><b class="a">{{ p.streak }}</b><span>day streak</span></div>
-    <div><b>{{ p.longest }}</b><span>longest streak</span></div>
-    <div><b>{{ p.days_done }}</b><span>days complete</span></div>
-    <div><b>{{ p.hours }}</b><span>hours clocked</span></div>
-    <div><b>{{ p.percent }}%</b><span>of the plan</span></div>
+    <div><b class="num">{{ p.streak }}</b><span>current streak</span></div>
+    <div><b class="num">{{ p.longest }}</b><span>longest streak</span></div>
+    <div><b class="num">{{ p.days_done }}</b><span>days complete</span></div>
+    <div><b class="num">{{ p.hours }}</b><span>hours clocked</span></div>
+    <div><b class="num">{{ p.percent }}%</b><span>of the plan</span></div>
   </div>
-  <div class="hm" role="img" aria-label="{{ p.user.username }}'s daily progress" style="grid-template-columns:2.4em repeat({{ p.weeks }},minmax(0,1fr))">
+  <div class="hm" role="img" aria-label="{{ p.user.username }}'s daily progress" style="grid-template-columns:28px repeat({{ p.weeks }},minmax(0,1fr))">
     <span></span>{% for c in p.grid.0 %}<span class="cl">{% if forloop.counter == 1 or forloop.counter|divisibleby:5 %}W{{ forloop.counter }}{% endif %}</span>{% endfor %}
-    {% for row in p.grid %}
-      <span class="rl">{% if forloop.counter|divisibleby:2 %}{% else %}D{{ forloop.counter }}{% endif %}</span>
-      {% for c in row %}{% if c %}<a href="{{ c.day.get_absolute_url }}" class="l{{ c.level }}{% if c.future %} fu{% endif %}{% if c.today %} td{% endif %}" title="{{ c.date|date:'j M' }}: {{ c.day.title }}"></a>{% else %}<span></span>{% endif %}{% endfor %}
-    {% endfor %}
+    {% for row in p.grid %}<span class="rl">{% if not forloop.counter|divisibleby:2 %}D{{ forloop.counter }}{% endif %}</span>{% for c in row %}{% if c %}<a href="{{ c.day.get_absolute_url }}" class="l{{ c.level }}{% if c.future %} fu{% endif %}{% if c.today %} td{% endif %}" title="{{ c.date|date:'j M' }} · {{ c.day.title }}"></a>{% else %}<span></span>{% endif %}{% endfor %}{% endfor %}
   </div>
-  <div class="row mute small" style="justify-content:flex-end;margin-top:8px;gap:4px">Less <span class="dot" style="width:12px;height:12px"></span><span class="dot l1" style="width:12px;height:12px"></span><span class="dot l4" style="width:12px;height:12px"></span> More</div>
+  <div class="legend">Less <i style="background:var(--soft)"></i><i style="background:var(--g1)"></i><i style="background:var(--g2)"></i><i style="background:var(--g3)"></i><i style="background:var(--g4)"></i> More</div>
 </section>
 {% endfor %}
-{% if people|length == 1 %}<p class="mute">Learning with someone? Add them as a buddy in <a href="{% url 'account' %}">your account</a> to see each other's progress here.</p>{% endif %}
+{% if people|length == 1 %}<p class="mute small">Learning with friends? <a href="{% url 'group' %}">Start a study group</a> to see each other's progress here.</p>{% endif %}
 </div>
 {% endblock %}

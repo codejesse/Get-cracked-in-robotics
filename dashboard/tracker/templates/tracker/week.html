@@ -1,72 +1,87 @@
 {% extends "tracker/base.html" %}{% load md %}
 {% block title %}Week {{ week.number }} · Get Cracked Robotics{% endblock %}
 {% block content %}
-<div class="hero">
+<div class="head">
   <div class="row between">
-    <div class="kick"><b>Week {{ week.number }} of 20</b> · {{ start|date:"j M" }} – {{ end|date:"j M Y" }} · {{ week.phase }}</div>
-    <div class="row">
+    <span class="crumb"><a href="{% url 'weeks' %}">Curriculum</a> · Week {{ week.number }} of {{ last_week }} · {{ week.phase }} · {{ start|date:"j M" }}–{{ end|date:"j M" }}</span>
+    <span class="row">
       {% if week.number > 1 %}<a class="btn sm" href="{% url 'week' week.number|add:-1 %}" aria-label="Previous week">←</a>{% endif %}
       {% if week.number < last_week %}<a class="btn sm" href="{% url 'week' week.number|add:1 %}" aria-label="Next week">→</a>{% endif %}
       {% if user.is_staff %}<a class="btn sm" href="{% url 'week_edit' week.number %}">Edit official week</a>{% else %}<a class="btn sm" href="https://github.com/{{ github_repo }}/issues/new?template=curriculum.yml&title=Suggestion+for+week+{{ week.number }}" target="_blank" rel="noopener">Suggest a change</a>{% endif %}
-    </div>
+    </span>
   </div>
   <h1>{{ week.title }}</h1>
-  <div class="row"><span class="pill soft">{{ week.fun_name }}</span><span class="pill acc">Done when: {{ week.done_when }}</span></div>
-  <div class="row" style="margin-top:4px">{% for u, pct in people %}<span class="person"><b>{{ u.username }}</b><span class="bar" style="width:90px"><i style="width:{{ pct }}%"></i></span><span class="mute">{{ pct }}%</span></span>{% endfor %}</div>
+  <div class="meta">Done when: <b style="color:var(--ink);font-weight:500">{{ week.done_when }}</b></div>
 </div>
 
-<div class="grid2">
-  <section class="card">
-    <h2>Days</h2>
-    <div class="scroll"><table style="margin-top:8px">
-      <tr><th>Date</th><th>Task</th>{% for u in users %}<th>{{ u.username }}</th>{% endfor %}</tr>
-      {% for r in rows %}<tr><td class="mute small" style="white-space:nowrap">{{ r.date|date:"D j" }}</td><td><a href="{{ r.day.get_absolute_url }}">{{ r.day.title }}</a></td>
-        {% for u, l in r.people %}<td><span class="dot l{{ l }}" title="{{ u.username }}">{% if l == 4 %}✓{% endif %}</span></td>{% endfor %}</tr>{% endfor %}
+<div class="stack">
+  <section class="card" style="padding:0">
+    <div class="scroll"><table>
+      <tr><th style="padding-left:20px">Day</th><th>Task</th>{% for u in users %}<th>{{ u.username }}</th>{% endfor %}</tr>
+      {% for r in rows %}<tr><td class="mute num" style="padding-left:20px;white-space:nowrap">{{ r.date|date:"D j" }}</td><td><a href="{{ r.day.get_absolute_url }}">{{ r.day.title }}</a></td>
+        {% for u, l in r.people %}<td><span class="av {% if l == 4 %}ok{% endif %}" title="{{ u.username }}">{% if l == 4 %}✓{% elif l %}·{% endif %}</span></td>{% endfor %}</tr>{% endfor %}
+      <tr><td style="padding-left:20px" class="mute small">Week</td><td></td>{% for u, pct in people %}<td class="num small">{{ pct }}%</td>{% endfor %}</tr>
     </table></div>
   </section>
-  <section class="card">
-    <h2>About this week</h2>
-    <p>{{ week.why }}</p>
-    <p class="small"><b>Spend time on:</b> {{ week.spend }}<br><b>Skim:</b> {{ week.skim }}<br><b>Skip:</b> {{ week.skip }}</p>
-    <p class="small"><b>You'll be able to:</b> {{ week.outcomes }}</p>
-    <p class="small" style="margin-bottom:0"><b>Paper of the week:</b> {% if week.paper_url %}<a href="{{ week.paper_url }}" target="_blank" rel="noopener">{{ week.paper_title }}</a>{% elif week.paper_title %}{{ week.paper_title }} <span class="mute">(search Google Scholar)</span>{% else %}<span class="mute">Papers start in week 6.</span>{% endif %}</p>
-  </section>
-</div>
 
-<div class="grid2" style="margin-top:16px">
   <section class="card">
-    <div class="row between"><h2>Resources</h2><span class="row"><a class="btn sm" href="{% url 'resource_add' week.number %}">Add mine</a>{% if user.is_staff %}<a class="btn sm" href="{% url 'resource_add' week.number %}?official=1">Add official</a>{% endif %}</span></div>
-    <div class="list">
-      {% for r in resources %}
-      <div class="li"><span>{% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}{% if r.note %} <span class="mute small">· {{ r.note }}</span>{% endif %}</span>
-        <span class="row"><span class="tag {% if r.kind == 'core' %}core{% endif %}">{% if r.owner %}Mine · {% endif %}{{ r.get_kind_display }}</span>{% if r.owner == user or not r.owner and user.is_staff %}<a class="small mute" href="{% url 'resource_edit' r.pk %}">Edit</a><a class="small mute" href="{% url 'resource_delete' r.pk %}">Delete</a>{% endif %}</span></div>
-      {% endfor %}
-    </div>
-  </section>
-  <section class="card">
-    <h2>Submissions this week</h2>
-    <div class="list">
-      {% for s in submissions %}<div class="li"><a href="{{ s.get_absolute_url }}"><b>{{ s.user.username }}</b> · {{ s.title }}</a><span class="tag status-{{ s.status }}">{{ s.get_status_display }}</span></div>
-      {% empty %}<p class="mute small" style="margin:0">None yet. Submit from a day's page.</p>{% endfor %}
-    </div>
-  </section>
-</div>
-
-<div class="grid2" style="margin-top:16px">
-  <section class="card">
-    <h2>README</h2>
-    <div class="md" style="margin-top:10px">{{ week.readme|markdown }}</div>
-  </section>
-  <section class="card">
-    <h2>Scorecard</h2>
-    <form method="post" action="{% url 'scorecard' week.number %}" class="stack" style="margin-top:10px;gap:10px">{% csrf_token %}
-      <label class="row">{{ score_form.shipped }} {{ score_form.shipped.label|capfirst }}</label>
-      <label class="row">{{ score_form.paper }} {{ score_form.paper.label|capfirst }}</label>
-      <div class="row" style="flex-wrap:nowrap"><label style="flex:1">Posts {{ score_form.posts }}</label><label style="flex:1">Applications {{ score_form.applications }}</label><label style="flex:1">Hours {{ score_form.hours }}</label></div>
-      <label>{{ score_form.blocker.label|capfirst }} {{ score_form.blocker }}</label>
-      <button class="primary" type="submit">Save my scorecard</button>
+    <div class="hd"><h2>Check-ins</h2><span class="mute small">What everyone got done this week</span></div>
+    <form method="post" class="stack" style="gap:8px">{% csrf_token %}
+      {{ checkin_form.text }}
+      <div class="row"><div style="flex:2;min-width:200px">{{ checkin_form.link }}</div><div style="flex:1;min-width:160px">{{ checkin_form.visibility }}</div><button class="primary">Post</button></div>
     </form>
-    {% for s in scorecards %}<p class="small" style="margin:10px 0 0"><b>{{ s.user.username }}</b>: shipped {{ s.shipped|yesno }} · paper note {{ s.paper|yesno }} · {{ s.posts }} posts · {{ s.applications }} applications · {{ s.hours }} h{% if s.blocker %} · {{ s.blocker }}{% endif %}</p>{% endfor %}
+    <div class="list" style="margin-top:14px">
+      {% for c in checkins %}
+      <div class="li" style="display:block"><div class="row between"><b>{{ c.user.username }}</b><span class="tag">{{ c.created|timesince }} ago{% if c.visibility == 'public' %} · public{% endif %}{% if c.user == user or user.is_staff %} · <form method="post" action="{% url 'checkin_delete' c.pk %}" style="display:inline">{% csrf_token %}<button class="btn sm ghost" style="min-height:0;padding:0">Delete</button></form>{% endif %}</span></div>
+        <div class="md">{{ c.text|markdown }}</div>{% if c.link %}<a class="small" href="{{ c.link }}" target="_blank" rel="noopener">{{ c.link }}</a>{% endif %}</div>
+      {% empty %}<p class="mute small" style="margin:0">No check-ins yet. Post what you've built, where you're stuck, and what's next.</p>{% endfor %}
+    </div>
   </section>
+
+  <div class="grid2">
+    <section class="card">
+      <div class="hd"><h2>Resources</h2><span class="row"><a class="btn sm" href="{% url 'resource_add' week.number %}">Add mine</a>{% if user.is_staff %}<a class="btn sm" href="{% url 'resource_add' week.number %}?official=1">Add official</a>{% endif %}</span></div>
+      <div class="list">
+        {% for r in resources %}
+        <div class="li"><span>{% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}</span>
+          <span class="row"><span class="tag {% if r.kind == 'core' %}core{% endif %}">{% if r.owner %}mine · {% endif %}{{ r.get_kind_display|lower }}</span>{% if r.owner == user or not r.owner and user.is_staff %}<a class="small mute" href="{% url 'resource_edit' r.pk %}">Edit</a>{% endif %}</span></div>
+        {% endfor %}
+      </div>
+      <p class="small" style="margin:14px 0 0"><span class="mute">Paper of the week:</span> {% if week.paper_url %}<a href="{{ week.paper_url }}" target="_blank" rel="noopener">{{ week.paper_title }}</a>{% elif week.paper_title %}{{ week.paper_title }}{% else %}<span class="mute">from week 6</span>{% endif %}</p>
+    </section>
+    <section class="card">
+      <h2>About this week</h2>
+      <p style="margin-top:0">{{ week.why }}</p>
+      <div class="small list">
+        <div class="li"><span class="mute">Spend time on</span><span style="text-align:right">{{ week.spend }}</span></div>
+        <div class="li"><span class="mute">Skim</span><span style="text-align:right">{{ week.skim }}</span></div>
+        <div class="li"><span class="mute">Skip</span><span style="text-align:right">{{ week.skip }}</span></div>
+      </div>
+      <p class="small" style="margin:12px 0 0"><span class="mute">You'll be able to:</span> {{ week.outcomes }}</p>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Submissions this week</h2>
+      <div class="list">
+        {% for s in submissions %}<div class="li"><a href="{{ s.get_absolute_url }}">{{ s.user.username }} · {{ s.title }}</a><span class="st st-{{ s.status }}">{{ s.get_status_display }}</span></div>
+        {% empty %}<p class="mute small" style="margin:0">None yet. Submit from a day's page.</p>{% endfor %}
+      </div>
+    </section>
+    <section class="card">
+      <h2>Your scorecard</h2>
+      <form method="post" action="{% url 'scorecard' week.number %}" class="stack" style="gap:10px">{% csrf_token %}
+        <label class="check-row">{{ score_form.shipped }} {{ score_form.shipped.label|capfirst }}</label>
+        <label class="check-row">{{ score_form.paper }} {{ score_form.paper.label|capfirst }}</label>
+        <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label>Posts</label>{{ score_form.posts }}</div><div style="flex:1"><label>Applications</label>{{ score_form.applications }}</div><div style="flex:1"><label>Hours</label>{{ score_form.hours }}</div></div>
+        <div><label>{{ score_form.blocker.label|capfirst }}</label>{{ score_form.blocker }}</div>
+        <div><button class="primary">Save scorecard</button></div>
+      </form>
+      {% for s in scorecards %}{% if s.user != user %}<p class="small" style="margin:10px 0 0"><b>{{ s.user.username }}</b> <span class="mute">shipped {{ s.shipped|yesno }} · {{ s.hours }} h · {{ s.posts }} posts{% if s.blocker %} · “{{ s.blocker }}”{% endif %}</span></p>{% endif %}{% endfor %}
+    </section>
+  </div>
+
+  {% if week.readme %}<section class="card"><h2>README</h2><div class="md">{{ week.readme|markdown }}</div></section>{% endif %}
 </div>
 {% endblock %}

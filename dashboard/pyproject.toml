@@ -1,0 +1,12 @@
+[tool.ruff]
+line-length = 160
+target-version = "py312"
+extend-exclude = ["tracker/migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "S"]
+ignore = ["S101", "S308", "DJ001", "DJ012", "UP031"]
+
+[tool.ruff.lint.per-file-ignores]
+"tracker/tests/*" = ["S106"]
+"gcr/settings.py" = ["S105"]

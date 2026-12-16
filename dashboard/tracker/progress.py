@@ -1,5 +1,5 @@
 """Progress maths per learner: levels per day, streaks, heatmap. Each learner has their own start date."""
-from .models import Buddy, Day, Profile, Task, Tick
+from .models import Day, Profile, Task, Tick
 
 
 def profile_of(user):
@@ -60,15 +60,21 @@ def stats(user, days):
             "date": prof.date_of(d)}
     return {"user": user, "profile": prof, "streak": streak, "longest": longest, "days_done": sum(done),
             "hours": round(sum(d.hours * fr[d.pk] for d in days)), "percent": round(ticked / total * 100),
-            "today_index": ti, "today_level": level(fr[days[ti].pk]), "grid": grid, "fractions": fr,
+            "today_index": ti, "week_now": ti // 7 + 1, "today_level": level(fr[days[ti].pk]), "grid": grid, "fractions": fr,
             "weeks": nweeks}
 
 
 def circle(user):
-    """You first, then your mutual buddies."""
-    from django.contrib.auth import get_user_model
-    ids = Buddy.mutual_ids(user)
-    return [user] + list(get_user_model().objects.filter(pk__in=ids, is_active=True).order_by("username"))
+    """You first, then the rest of your study group."""
+    group = profile_of(user).group
+    if not group:
+        return [user]
+    return [user] + [u for u in group.members if u.pk != user.pk]
+
+
+def same_group(a, b):
+    ga, gb = profile_of(a).group_id, profile_of(b).group_id
+    return ga is not None and ga == gb
 
 
 def circle_stats(user, days=None):

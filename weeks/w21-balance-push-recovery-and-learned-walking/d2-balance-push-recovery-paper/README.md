@@ -1,0 +1,19 @@
+# Balance: push recovery + paper
+
+Week 21 · Day 2 · 3 hours
+
+## Learn
+
+Paper of the week
+
+## Do
+
+Calibrated pushes; ankle, hip and stepping strategies.
+
+## Plus
+
+Coding interview practice: 2 problems
+
+## Your work
+
+Fork this repo and put your code and notes in this folder. Track your progress on the dashboard.

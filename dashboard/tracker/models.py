@@ -90,10 +90,36 @@ class Day(models.Model):
         return [i for i in items if i[2]]
 
 
+class StudyGroup(models.Model):
+    """A small group (up to MAX_MEMBERS) who see each other's progress and review each other's work."""
+    MAX_MEMBERS = 4
+    name = models.CharField(max_length=60)
+    code = models.CharField(max_length=12, unique=True)
+    created_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name="+")
+    created = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def members(self):
+        from django.contrib.auth import get_user_model
+        return get_user_model().objects.filter(profile__group=self, is_active=True).order_by("username")
+
+    @staticmethod
+    def new_code():
+        import secrets
+        return secrets.token_urlsafe(6)[:8].replace("-", "x").replace("_", "y")
+
+
 class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
     start_date = models.DateField(default=timezone.localdate, help_text="Your Day 1")
     github = models.CharField("GitHub username", max_length=40, blank=True)
+    group = models.ForeignKey(StudyGroup, on_delete=models.SET_NULL, null=True, blank=True, related_name="profiles")
+    email_updates = models.BooleanField("email me about curriculum changes", default=False)
+    show_in_community = models.BooleanField("show my username, week and streak on the community page", default=False)
+    consented_at = models.DateTimeField(null=True, blank=True)
 
     def __str__(self):
         return f"{self.user}"
@@ -104,22 +130,6 @@ class Profile(models.Model):
     def today_index(self, total):
         i = (timezone.localdate() - self.start_date).days
         return max(0, min(i, total - 1))
-
-
-class Buddy(models.Model):
-    """A one-way request. Two rows (A->B and B->A) make a buddy pair who can see each other's progress."""
-    from_user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="buddies_out")
-    to_user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="buddies_in")
-    created = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        constraints = [models.UniqueConstraint(fields=["from_user", "to_user"], name="one_request")]
-
-    @staticmethod
-    def mutual_ids(user):
-        out = set(Buddy.objects.filter(from_user=user).values_list("to_user_id", flat=True))
-        back = set(Buddy.objects.filter(to_user=user).values_list("from_user_id", flat=True))
-        return out & back
 
 
 class Task(models.Model):
@@ -173,6 +183,9 @@ class Note(models.Model):
     class Meta:
         constraints = [models.UniqueConstraint(fields=["user", "day"], name="one_note_per_day")]
 
+    def __str__(self):
+        return f"{self.user} · {self.day}"
+
 
 class Tick(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="ticks")
@@ -183,6 +196,9 @@ class Tick(models.Model):
     class Meta:
         constraints = [models.UniqueConstraint(fields=["user", "day", "item"], name="one_tick_per_item")]
 
+    def __str__(self):
+        return f"{self.user} · {self.day} · {self.item}"
+
 
 class Submission(models.Model):
     STATUS = [("submitted", "Submitted"), ("changes", "Needs changes"), ("approved", "Approved")]
@@ -192,7 +208,9 @@ class Submission(models.Model):
     link = models.URLField("link (PR, commit, repo or video)", blank=True)
     notes = models.TextField("notes: what you did, what broke, what's next", blank=True)
     file = models.FileField(upload_to="submissions/%Y/%m/", blank=True, help_text="Optional, up to 10 MB")
+    VISIBILITY = [("group", "My study group"), ("public", "Everyone (community hub)")]
     status = models.CharField(max_length=10, choices=STATUS, default="submitted")
+    visibility = models.CharField("who can see it", max_length=10, choices=VISIBILITY, default="group")
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
 
@@ -215,6 +233,9 @@ class Comment(models.Model):
     class Meta:
         ordering = ["created"]
 
+    def __str__(self):
+        return f"{self.user} on {self.submission}"
+
 
 class Scorecard(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="scorecards")
@@ -229,3 +250,23 @@ class Scorecard(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["user", "week"], name="one_scorecard_per_week")]
+
+    def __str__(self):
+        return f"{self.user} · week {self.week.number}"
+
+
+class CheckIn(models.Model):
+    """A weekly check-in: "this is what I've done this week"."""
+    VISIBILITY = Submission.VISIBILITY
+    week = models.ForeignKey(Week, on_delete=models.CASCADE, related_name="checkins")
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="checkins")
+    text = models.TextField("what you did this week")
+    link = models.URLField(blank=True)
+    visibility = models.CharField(max_length=10, choices=VISIBILITY, default="group")
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created"]
+
+    def __str__(self):
+        return f"{self.user} · week {self.week.number}"

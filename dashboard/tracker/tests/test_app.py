@@ -7,7 +7,7 @@ from django.utils import timezone
 
 from tracker import progress
 from tracker.curriculum_io import export_curriculum, import_curriculum, load
-from tracker.models import Buddy, Day, Resource, Submission, Task, Tick
+from tracker.models import CheckIn, Day, Resource, StudyGroup, Submission, Task, Tick, Week
 
 User = get_user_model()
 
@@ -18,7 +18,7 @@ class Base(TestCase):
         import_curriculum(load())
 
     def make(self, name, staff=False, start=None):
-        u = User.objects.create_user(name, password="pass12345!", is_staff=staff)
+        u = User.objects.create_user(name, email=f"{name}@example.com", password="pass12345!", is_staff=staff)
         p = progress.profile_of(u)
         p.start_date = start or timezone.localdate()
         p.save()
@@ -27,7 +27,8 @@ class Base(TestCase):
 
 class CurriculumTests(Base):
     def test_full_plan_loaded(self):
-        self.assertEqual(Day.objects.count(), 140)
+        self.assertEqual(Day.objects.count(), Week.objects.count() * 7)
+        self.assertTrue(Week.objects.filter(title__icontains="cybersecurity").exists())
 
     def test_export_round_trip(self):
         data, exported = load(), export_curriculum()
@@ -42,11 +43,17 @@ class CurriculumTests(Base):
 
 class FlowTests(Base):
     def test_signup_is_open_and_lands_on_day_one(self):
-        r = self.client.post(reverse("signup"), {"username": "ada", "password1": "pass12345!xyz",
-                                                 "password2": "pass12345!xyz", "start_date": timezone.localdate()})
+        r = self.client.post(reverse("signup"), {"username": "ada", "email": "ada@example.com", "password1": "Robots-are-fun-42",
+                                                 "password2": "Robots-are-fun-42", "start_date": timezone.localdate(), "agree": "on"})
         self.assertRedirects(r, reverse("today"))
         r = self.client.get(reverse("today"))
         self.assertContains(r, Day.objects.get(week__number=1, position=1).title)
+
+    def test_signup_requires_privacy_consent(self):
+        r = self.client.post(reverse("signup"), {"username": "bad", "email": "b@example.com", "password1": "Robots-are-fun-42",
+                                                 "password2": "Robots-are-fun-42", "start_date": timezone.localdate()})
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(User.objects.filter(username="bad").exists())
 
     def test_today_follows_start_date(self):
         u = self.make("bo", start=timezone.localdate() - datetime.timedelta(days=9))
@@ -96,35 +103,69 @@ class PermissionTests(Base):
         d = Day.objects.first()
         self.assertEqual(self.client.get(reverse("day_edit", args=[d.pk])).status_code, 200)
 
-    def test_submissions_visible_only_to_mutual_buddies(self):
-        a, b, c = self.make("amy"), self.make("bob"), self.make("cat")
-        sub = Submission.objects.create(day=Day.objects.first(), user=a, title="EKF", link="https://github.com/x/y/pull/1")
-        Buddy.objects.create(from_user=a, to_user=b)
-        self.client.force_login(b)
-        self.assertEqual(self.client.get(sub.get_absolute_url()).status_code, 404)  # one-way only
-        Buddy.objects.create(from_user=b, to_user=a)
-        self.assertEqual(self.client.get(sub.get_absolute_url()).status_code, 200)
-        self.client.force_login(c)
-        self.assertEqual(self.client.get(sub.get_absolute_url()).status_code, 404)
+    def group_of(self, *users):
+        g = StudyGroup.objects.create(name="crew", code=StudyGroup.new_code())
+        for u in users:
+            p = progress.profile_of(u)
+            p.group = g
+            p.save()
+        return g
 
-    def test_buddy_can_review_but_not_own_work(self):
-        a, b = self.make("ali"), self.make("bea")
-        Buddy.objects.create(from_user=a, to_user=b)
-        Buddy.objects.create(from_user=b, to_user=a)
-        sub = Submission.objects.create(day=Day.objects.first(), user=a, title="PID", notes="done")
-        self.client.force_login(a)
-        self.client.post(sub.get_absolute_url(), {"status": "approved"})
-        sub.refresh_from_db()
-        self.assertEqual(sub.status, "submitted")
+    def test_group_submissions_private_public_ones_shared(self):
+        a, b, c = self.make("amy"), self.make("bob"), self.make("cat")
+        self.group_of(a, b)
+        private = Submission.objects.create(day=Day.objects.first(), user=a, title="EKF", link="https://github.com/x/y/pull/1")
+        public = Submission.objects.create(day=Day.objects.first(), user=a, title="PID", notes="x", visibility="public")
+        self.client.force_login(b)
+        self.assertEqual(self.client.get(private.get_absolute_url()).status_code, 200)
+        self.client.force_login(c)
+        self.assertEqual(self.client.get(private.get_absolute_url()).status_code, 404)
+        self.assertEqual(self.client.get(public.get_absolute_url()).status_code, 200)
+
+    def test_only_group_members_review(self):
+        a, b, c = self.make("ali"), self.make("bea"), self.make("cal")
+        self.group_of(a, b)
+        sub = Submission.objects.create(day=Day.objects.first(), user=a, title="PID", notes="done", visibility="public")
+        for who in (a, c):  # author and outsider can't approve
+            self.client.force_login(who)
+            self.client.post(sub.get_absolute_url(), {"status": "approved"})
+            sub.refresh_from_db()
+            self.assertEqual(sub.status, "submitted")
         self.client.force_login(b)
         self.client.post(sub.get_absolute_url(), {"status": "approved", "text": "Nice tuning"})
         sub.refresh_from_db()
-        self.assertEqual(sub.status, "approved")
-        self.assertEqual(sub.comments.count(), 1)
+        self.assertEqual((sub.status, sub.comments.count()), ("approved", 1))
+
+    def test_group_is_capped_at_four(self):
+        users = [self.make(f"u{i}") for i in range(5)]
+        g = self.group_of(*users[:4])
+        self.client.force_login(users[4])
+        self.client.post(reverse("group_join", args=[g.code]))
+        self.assertIsNone(progress.profile_of(users[4]).group)
+
+    def test_checkins_respect_visibility(self):
+        a, b = self.make("ann2"), self.make("ben2")
+        w = Week.objects.get(number=1)
+        CheckIn.objects.create(week=w, user=a, text="secret group update")
+        CheckIn.objects.create(week=w, user=a, text="public update", visibility="public")
+        self.client.force_login(b)
+        r = self.client.get(w.get_absolute_url())
+        self.assertNotContains(r, "secret group update")
+        self.assertContains(r, "public update")
+
+    def test_export_and_delete_account(self):
+        u = self.make("gone")
+        self.client.force_login(u)
+        self.assertEqual(self.client.get(reverse("export_data")).status_code, 200)
+        self.client.post(reverse("delete_account"), {"password": "pass12345!"})
+        self.assertFalse(User.objects.filter(username="gone").exists())
+
+    def test_health(self):
+        self.assertEqual(self.client.get("/healthz").json(), {"status": "ok"})
 
     def test_pages_render(self):
         u = self.make("zed")
         self.client.force_login(u)
-        for name, args in [("today", []), ("weeks", []), ("week", [1]), ("progress", []), ("submissions", []),
-                           ("account", []), ("submission_add", [Day.objects.first().pk])]:
+        for name, args in [("today", []), ("weeks", []), ("week", [1]), ("progress", []), ("hub", []), ("group", []),
+                           ("account", []), ("guide", []), ("privacy", []), ("submission_add", [Day.objects.first().pk])]:
             self.assertEqual(self.client.get(reverse(name, args=args)).status_code, 200, name)

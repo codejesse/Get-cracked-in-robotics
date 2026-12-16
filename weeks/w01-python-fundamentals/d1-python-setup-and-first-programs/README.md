@@ -12,7 +12,7 @@ Install Python 3.12, VS Code and Git (Homebrew). Create the shared GitHub repo g
 
 ## Plus
 
-LinkedIn kick-off post: you're starting a 20-week robotics plan
+LinkedIn kick-off post: you're starting a 22-week robotics plan
 
 ## Your work
 

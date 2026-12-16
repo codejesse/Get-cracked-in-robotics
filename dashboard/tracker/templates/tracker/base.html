@@ -3,28 +3,42 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}Get Cracked Robotics{% endblock %}</title>
+<meta name="description" content="A free, open 22-week path from programming foundations to job-ready robotics software engineering.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'tracker/app.css' %}">
 </head>
 <body>
 {% if user.is_authenticated %}
-<nav class="nav"><div class="wrap">
-  <a class="logo" href="{% url 'today' %}">Get <b>Cracked</b> Robotics</a>
+<div class="shell">
+<nav class="side" aria-label="Main">
+  <a class="brand" href="{% url 'today' %}"><i></i>Get Cracked Robotics</a>
   {% with n=request.resolver_match.url_name %}
-  <a class="l {% if n == 'today' or n == 'day' %}on{% endif %}" href="{% url 'today' %}">Today</a>
-  <a class="l {% if n == 'weeks' or n == 'week' %}on{% endif %}" href="{% url 'weeks' %}">Weeks</a>
-  <a class="l {% if n == 'progress' %}on{% endif %}" href="{% url 'progress' %}">Progress</a>
-  <a class="l {% if 'submission' in n %}on{% endif %}" href="{% url 'submissions' %}">Submissions</a>
+  <a class="n {% if n == 'today' or n == 'day' %}on{% endif %}" href="{% url 'today' %}">Today</a>
+  <a class="n {% if n == 'weeks' or n == 'week' %}on{% endif %}" href="{% url 'weeks' %}">Curriculum</a>
+  <a class="n {% if n == 'progress' %}on{% endif %}" href="{% url 'progress' %}">Progress</a>
+  <a class="n {% if 'group' in n %}on{% endif %}" href="{% url 'group' %}">Study group</a>
+  <a class="n {% if n == 'hub' or 'submission' in n %}on{% endif %}" href="{% url 'hub' %}">Hub</a>
+  <a class="n {% if n == 'guide' %}on{% endif %}" href="{% url 'guide' %}">How to submit</a>
   {% endwith %}
-  <span class="me"><a href="{% url 'account' %}">{{ user.username }}</a>{% if user.is_staff %} · <a href="{% url 'admin:index' %}">Admin</a>{% endif %} ·
-    <form method="post" action="{% url 'logout' %}" style="display:inline">{% csrf_token %}<button class="btn sm" type="submit">Log out</button></form></span>
-</div></nav>
-{% endif %}
-<main><div class="wrap">
-  {% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}
+  <div class="foot">
+    <a href="{% url 'account' %}">{{ user.username }}{% if user.is_staff %} · maintainer{% endif %}</a>
+    {% if user.is_staff %}<a href="{% url 'admin:index' %}">Admin</a>{% endif %}
+    <a href="https://github.com/{{ github_repo }}">GitHub</a>
+    <a href="{% url 'privacy' %}">Privacy</a>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn sm ghost" style="padding:0">Log out</button></form>
+  </div>
+</nav>
+<main>
+  {% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
   {% block content %}{% endblock %}
-</div></main>
-<footer class="wrap mute small" style="padding-bottom:30px">Open source · <a href="https://github.com/{{ github_repo }}">github.com/{{ github_repo }}</a> · Curriculum CC BY 4.0</footer>
+</main>
+</div>
+{% else %}
+<main style="margin:0 auto">
+  {% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
+  {% block public %}{% endblock %}
+</main>
+{% endif %}
 </body>
 </html>

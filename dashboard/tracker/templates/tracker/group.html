@@ -1,0 +1,37 @@
+{% extends "tracker/base.html" %}
+{% block title %}Study group · Get Cracked Robotics{% endblock %}
+{% block content %}
+{% if group %}
+<div class="head"><span class="crumb">Study group</span><h1>{{ group.name }}</h1><div class="meta">{{ people|length }} of 4 members. You see each other's progress and review each other's submissions.</div></div>
+<div class="stack">
+  <section class="card">
+    <div class="hd"><h2>Invite</h2><span class="mute small">Code <span class="num">{{ group.code }}</span></span></div>
+    <div class="row"><input id="invite" value="{{ invite }}" readonly style="flex:1;min-width:220px" aria-label="Invite link"><button class="primary" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('invite').value).then(()=>this.textContent='Copied')">Copy link</button></div>
+  </section>
+  <section class="card" style="padding:0">
+    <div class="scroll"><table>
+      <tr><th style="padding-left:20px">Member</th><th>Today</th><th>Streak</th><th>Days done</th><th>Plan</th></tr>
+      {% for p in people %}<tr><td style="padding-left:20px"><b>{{ p.user.username }}</b>{% if p.user == user %} <span class="mute">(you)</span>{% endif %}{% if p.profile.github %} · <a class="mute small" href="https://github.com/{{ p.profile.github }}">GitHub</a>{% endif %}</td>
+        <td>{% if p.today_level == 4 %}<span class="st st-approved">Done</span>{% elif p.today_level %}<span class="st st-submitted">In progress</span>{% else %}<span class="mute small">Not started</span>{% endif %}</td>
+        <td class="num">{{ p.streak }}</td><td class="num">{{ p.days_done }}</td><td style="min-width:120px"><div class="bar"><i style="width:{{ p.percent }}%"></i></div></td></tr>{% endfor %}
+    </table></div>
+  </section>
+  <section class="card">
+    <h2>Waiting for your review</h2>
+    <div class="list">
+      {% for s in to_review %}<div class="li"><a href="{{ s.get_absolute_url }}">{{ s.user.username }} · {{ s.title }}</a><span class="tag">{{ s.created|timesince }} ago</span></div>
+      {% empty %}<p class="mute small" style="margin:0">Nothing to review right now.</p>{% endfor %}
+    </div>
+  </section>
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="leave"><button class="btn sm ghost">Leave group</button></form>
+</div>
+{% else %}
+<div class="head"><h1>Study group</h1><div class="meta">Learn with up to 3 others: see each other's streaks and progress, and review each other's code before it ships.</div></div>
+<div class="grid2">
+  <section class="card"><h2>Start a group</h2>
+    <form method="post" class="stack" style="gap:10px">{% csrf_token %}<input type="hidden" name="action" value="create"><div>{{ gform.name.label_tag }}{{ gform.name }}</div><div><button class="primary">Create group</button></div></form></section>
+  <section class="card"><h2>Join with a code</h2>
+    <form method="post" class="stack" style="gap:10px">{% csrf_token %}<input type="hidden" name="action" value="join"><div>{{ jform.code.label_tag }}{{ jform.code }}</div><div><button>Join</button></div></form></section>
+</div>
+{% endif %}
+{% endblock %}

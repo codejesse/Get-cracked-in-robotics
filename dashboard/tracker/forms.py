@@ -4,13 +4,26 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
 from django.utils import timezone
 
-from .models import Comment, Day, Note, Profile, Resource, Scorecard, Submission, Task, Week
+from .models import CheckIn, Comment, Day, Note, Profile, Resource, Scorecard, Submission, Task, Week
 
 
 class SignupForm(UserCreationForm):
+    email = forms.EmailField(help_text="Used to recover your account and, only if you tick the box below, for curriculum updates. Never sold or shared.")
     start_date = forms.DateField(initial=timezone.localdate, widget=forms.DateInput(attrs={"type": "date"}),
                                  help_text="Your Day 1. Today is fine; you can change it later.")
+    email_updates = forms.BooleanField(required=False, label="Email me when the curriculum changes (a few times a year)")
+    show_in_community = forms.BooleanField(required=False, label="Show my username, current week and streak on the community page")
+    agree = forms.BooleanField(label="I've read the privacy notice")
     invite_code = forms.CharField(required=False, help_text="Only needed if this site asks for one.")
+
+    class Meta(UserCreationForm.Meta):
+        fields = ["username", "email"]
+
+    def clean_email(self):
+        email = self.cleaned_data["email"].strip().lower()
+        if get_user_model().objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError("There's already an account with that email.")
+        return email
 
     def clean_invite_code(self):
         code = self.cleaned_data.get("invite_code", "").strip()
@@ -64,7 +77,7 @@ class NoteForm(forms.ModelForm):
 class SubmissionForm(forms.ModelForm):
     class Meta:
         model = Submission
-        fields = ["title", "link", "notes", "file"]
+        fields = ["title", "link", "notes", "file", "visibility"]
         widgets = {"notes": forms.Textarea(attrs={"rows": 5})}
 
     def __init__(self, *a, **kw):
@@ -97,19 +110,30 @@ class ScorecardForm(forms.ModelForm):
 
 
 class ProfileForm(forms.ModelForm):
+    email = forms.EmailField()
+
     class Meta:
         model = Profile
-        fields = ["start_date", "github"]
+        fields = ["start_date", "github", "email_updates", "show_in_community"]
         widgets = {"start_date": forms.DateInput(attrs={"type": "date"})}
         help_texts = {"start_date": "Moving this shifts which day counts as today. Your ticks stay put."}
 
 
-class BuddyForm(forms.Form):
-    username = forms.CharField(label="Add a buddy by username")
+class CheckInForm(forms.ModelForm):
+    class Meta:
+        model = CheckIn
+        fields = ["text", "link", "visibility"]
+        labels = {"text": "What did you do this week?"}
+        widgets = {"text": forms.Textarea(attrs={"rows": 3, "placeholder": "Built…, got stuck on…, next week I'll…"})}
 
-    def clean_username(self):
-        name = self.cleaned_data["username"].strip()
-        try:
-            return get_user_model().objects.get(username__iexact=name, is_active=True)
-        except get_user_model().DoesNotExist:
-            raise forms.ValidationError("No one with that username.")
+
+class GroupForm(forms.Form):
+    name = forms.CharField(max_length=60, label="Group name")
+
+
+class JoinForm(forms.Form):
+    code = forms.CharField(max_length=12, label="Group code")
+
+
+class DeleteAccountForm(forms.Form):
+    password = forms.CharField(widget=forms.PasswordInput, label="Your password, to confirm")

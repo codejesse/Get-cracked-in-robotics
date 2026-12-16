@@ -1,11 +1,11 @@
 {% extends "tracker/base.html" %}
 {% block content %}
-<div class="hero"><a class="mute small" href="{{ back }}">← Back</a><h1>{{ heading }}</h1>{% if note %}<p class="mute" style="margin:0">{{ note }}</p>{% endif %}</div>
-<form method="post" enctype="multipart/form-data" class="card stack" style="max-width:720px;gap:12px">{% csrf_token %}
-  {% if form.non_field_errors %}<div class="msg">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+<div class="head"><span class="crumb"><a href="{{ back }}">← Back</a></span><h1>{{ heading }}</h1>{% if note %}<div class="meta">{{ note }}</div>{% endif %}</div>
+<form method="post" enctype="multipart/form-data" class="card stack" style="max-width:680px;gap:14px">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="msg error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
   {% for f in form %}
-  <div>{% if f.field.widget.input_type == 'checkbox' %}<label class="row">{{ f }} {{ f.label }}</label>{% else %}<label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% endif %}
-    {% if f.help_text %}<div class="mute small">{{ f.help_text }}</div>{% endif %}{% for e in f.errors %}<div class="small" style="color:var(--acc)">{{ e }}</div>{% endfor %}</div>
+  <div>{% if f.field.widget.input_type == 'checkbox' %}<label class="check-row">{{ f }} {{ f.label }}</label>{% else %}<label for="{{ f.id_for_label }}">{{ f.label|capfirst }}</label>{{ f }}{% endif %}
+    {% if f.help_text %}<div class="mute small" style="margin-top:4px">{{ f.help_text }}</div>{% endif %}{% for e in f.errors %}<div class="err">{{ e }}</div>{% endfor %}</div>
   {% endfor %}
   <div class="row"><button class="primary" type="submit">Save</button><a class="btn" href="{{ back }}">Cancel</a></div>
 </form>

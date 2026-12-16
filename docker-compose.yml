@@ -1,0 +1,28 @@
+# Local production-like stack: Postgres + the app.  docker compose up --build  ->  http://localhost:8000
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: gcr
+      POSTGRES_USER: gcr
+      POSTGRES_PASSWORD: gcr-local-only
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gcr"]
+      interval: 5s
+      retries: 10
+  web:
+    build: { context: ., dockerfile: dashboard/Dockerfile }
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["8000:8000"]
+    environment:
+      DEBUG: "0"
+      SECRET_KEY: local-compose-key-change-me-0123456789abcdef
+      DATABASE_URL: postgresql://gcr:gcr-local-only@db:5432/gcr
+      ALLOWED_HOSTS: localhost,127.0.0.1
+      CSRF_TRUSTED_ORIGINS: http://localhost:8000
+      SECURE_SSL_REDIRECT: "0"
+      SECURE_HSTS_SECONDS: "0"
+      MAINTAINERS: ${MAINTAINERS:-}
+volumes:
+  pgdata:

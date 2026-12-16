@@ -1,0 +1,6 @@
+# Language stats on GitHub: count the Python app, not templates or curriculum docs.
+*.html linguist-detectable=false
+weeks/** linguist-documentation
+docs/** linguist-documentation
+dashboard/tracker/migrations/** linguist-generated
+* text=auto eol=lf

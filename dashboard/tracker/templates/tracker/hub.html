@@ -1,0 +1,40 @@
+{% extends "tracker/base.html" %}
+{% block title %}Hub · Get Cracked Robotics{% endblock %}
+{% block content %}
+<div class="head"><h1>Hub</h1><div class="meta">Everyone's shared work, your group's reviews, and who's active.</div></div>
+<div class="stats" style="margin-bottom:20px">
+  <div><b class="num">{{ stats.learners }}</b><span>learners</span></div>
+  <div><b class="num">{{ stats.active }}</b><span>active this week</span></div>
+  <div><b class="num">{{ stats.submissions }}</b><span>submissions this week</span></div>
+  <div><b class="num">{{ stats.groups }}</b><span>study groups</span></div>
+</div>
+<div class="day">
+  <div>
+    <nav class="tabs">
+      <a class="{% if tab == 'group' %}on{% endif %}" href="?tab=group">My group{% if to_review %} · {{ to_review }} to review{% endif %}</a>
+      <a class="{% if tab == 'public' %}on{% endif %}" href="?tab=public">Community</a>
+      {% if user.is_staff %}<a class="{% if tab == 'all' %}on{% endif %}" href="?tab=all">All (maintainers)</a>{% endif %}
+    </nav>
+    <form method="get" class="row" style="margin-bottom:12px"><input type="hidden" name="tab" value="{{ tab }}">
+      <select name="week" aria-label="Week" style="width:auto"><option value="">All weeks</option>{% for w in weeks %}<option value="{{ w.number }}" {% if w.number|stringformat:"s" == week %}selected{% endif %}>Week {{ w.number }}: {{ w.short|default:w.title }}</option>{% endfor %}</select>
+      <button>Filter</button></form>
+    <section class="card" style="padding:4px 20px">
+      <div class="list">
+      {% for s in submissions %}
+        <div class="li" style="padding:12px 0"><span><a href="{{ s.get_absolute_url }}" style="font-weight:500">{{ s.title }}</a><br><span class="mute small">{{ s.user.username }} · week {{ s.day.week.number }} · {{ s.created|timesince }} ago{% with n=s.comments.all|length %}{% if n %} · {{ n }} comment{{ n|pluralize }}{% endif %}{% endwith %}</span></span>
+          <span class="st st-{{ s.status }}">{{ s.get_status_display }}</span></div>
+      {% empty %}<p class="mute small" style="padding:12px 0;margin:0">Nothing here yet.{% if tab == 'public' %} Choose "Everyone" when you submit to share your work here.{% endif %}</p>{% endfor %}
+      </div>
+    </section>
+  </div>
+  <aside>
+    <section class="card">
+      <h2>Active learners</h2>
+      <div class="list">
+        {% for p in learners %}<div class="li"><span>{{ p.user.username }} <span class="mute small">· week {{ p.week_now }}</span></span><span class="tag num">{{ p.streak }}d</span></div>
+        {% empty %}<p class="mute small" style="margin:0">Learners appear here when they opt in from their account page.</p>{% endfor %}
+      </div>
+    </section>
+  </aside>
+</div>
+{% endblock %}

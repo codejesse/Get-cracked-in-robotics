@@ -8,7 +8,7 @@ Re-read your notes from this week; keep the core resource open.
 
 ## Do
 
-Give the robot a simple CAD look, compute its inertias, add all sensors, and package it in Docker so your buddy runs it with one command.
+Give the robot a simple CAD look, compute its inertias, add all sensors, and package it in Docker so your study group can run it with one command.
 
 ## Your work
 

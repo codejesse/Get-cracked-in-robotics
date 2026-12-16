@@ -107,7 +107,8 @@ def render_readmes(data, root):
         wdir = root / f"weeks/w{w['number']:02d}-{slug(w['title'])}"
         wdir.mkdir(parents=True, exist_ok=True)
         rows = "\n".join(f"| {d['position']} | [{d['title']}]({d['folder'].split('/')[-1]}/) | {d['hours']} h |" for d in w["days"])
-        res = lambda kind: "\n".join(f"- [{R[k]['name']}]({R[k]['url']})" for k in w["resources"].get(kind, [])) or "- none"
+        def res(kind, w=w):
+            return "\n".join(f"- [{R[k]['name']}]({R[k]['url']})" for k in w["resources"].get(kind, [])) or "- none"
         p = w.get("paper", {})
         paper = f"[{p['title']}]({p['url']})" if p.get("url") else (p.get("title") or "Papers start in week 6.")
         (wdir / "README.md").write_text(f"""# Week {w['number']}: {w['title']}

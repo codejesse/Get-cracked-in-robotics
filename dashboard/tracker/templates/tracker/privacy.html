@@ -1,0 +1,4 @@
+{% extends "tracker/base.html" %}
+{% block title %}Privacy · Get Cracked Robotics{% endblock %}
+{% block content %}{% include "tracker/_privacy.html" %}{% endblock %}
+{% block public %}<div style="max-width:760px;margin:0 auto">{% include "tracker/_privacy.html" %}<p><a href="{% url 'signup' %}">← Back to sign up</a></p></div>{% endblock %}

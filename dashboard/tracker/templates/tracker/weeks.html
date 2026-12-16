@@ -1,16 +1,18 @@
 {% extends "tracker/base.html" %}
-{% block title %}Weeks · Get Cracked Robotics{% endblock %}
+{% block title %}Curriculum · Get Cracked Robotics{% endblock %}
 {% block content %}
-<div class="hero"><h1>{{ phases|length }} phases, foundations to hired</h1><p class="mute" style="margin:0">Each bar shows how much of that week each person has ticked off.</p></div>
+<div class="head"><h1>Curriculum</h1><div class="meta">{{ total }} weeks, foundations to hired. Bars show how much of each week you{% if phases.0.weeks.0.people|length > 1 %} and your group{% endif %} have ticked off.</div></div>
 {% for ph in phases %}
-<div class="phase"><h2>{{ ph.name }}</h2>
+<div class="phase"><h3>{{ ph.name }}</h3>
+  <div class="card" style="padding:0">
   {% for r in ph.weeks %}
   <a class="wk {% if r.current %}cur{% endif %}" href="{{ r.week.get_absolute_url }}">
-    <span class="n">W{{ r.week.number }}</span>
-    <span><b>{{ r.week.title }}</b><br><span class="mute small">{{ r.start|date:"j M" }} · {{ r.week.fun_name }}{% if r.current %} · this week{% endif %}</span></span>
-    <span class="ppl">{% for u, pct in r.people %}<div><span>{{ u.username }}</span><span class="bar"><i style="width:{{ pct }}%"></i></span><span class="mute">{{ pct }}%</span></div>{% endfor %}</span>
+    <span class="n num">{{ r.week.number|stringformat:"02d" }}</span>
+    <span><span style="font-weight:500">{{ r.week.title }}</span><br><span class="mute small">{{ r.start|date:"j M" }} · {{ r.week.fun_name }}{% if r.current %} · <b style="color:var(--go);font-weight:500">this week</b>{% endif %}</span></span>
+    <span class="ppl">{% for u, pct in r.people %}<div><span>{{ u.username }}</span><span class="bar"><i style="width:{{ pct }}%"></i></span><span class="num">{{ pct }}%</span></div>{% endfor %}</span>
   </a>
   {% endfor %}
+  </div>
 </div>
 {% endfor %}
 {% endblock %}

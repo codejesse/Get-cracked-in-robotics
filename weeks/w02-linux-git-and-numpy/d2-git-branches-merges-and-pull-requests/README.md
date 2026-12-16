@@ -8,7 +8,7 @@ Missing Semester Lecture 6 (version control) + Pro Git chapter 3
 
 ## Do
 
-Make a merge conflict on purpose with your buddy, resolve it, then review each other's pull request.
+Make a merge conflict on purpose with someone in your study group, resolve it, then review each other's pull request.
 
 ## Your work
 

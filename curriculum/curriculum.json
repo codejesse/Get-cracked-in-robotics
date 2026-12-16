@@ -2,7 +2,7 @@
   "name": "Get Cracked Robotics",
   "version": 1,
   "license": "CC BY 4.0",
-  "about": "A 20-week path from programming foundations to job-ready robotics software engineering. Edit this file and open a pull request to improve it.",
+  "about": "A 22-week path from programming foundations to job-ready robotics software engineering. Edit this file and open a pull request to improve it.",
   "resources": {
     "cs50p": {
       "name": "CS50P: Python (Harvard)",
@@ -215,6 +215,66 @@
     "lp": {
       "name": "Amazon Leadership Principles",
       "url": "https://www.amazon.jobs/content/en/our-workplace/leadership-principles"
+    },
+    "rostest": {
+      "name": "ROS 2 testing tutorials (gtest, pytest, launch_testing)",
+      "url": "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Testing/Testing-Main.html"
+    },
+    "arci": {
+      "name": "action-ros-ci (build and test ROS 2 in GitHub Actions)",
+      "url": "https://github.com/ros-tooling/action-ros-ci"
+    },
+    "setupros": {
+      "name": "setup-ros GitHub Action",
+      "url": "https://github.com/ros-tooling/setup-ros"
+    },
+    "bag": {
+      "name": "ROS 2: recording and playing back data (rosbag2)",
+      "url": "https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html"
+    },
+    "rosdocker": {
+      "name": "Official ROS Docker images",
+      "url": "https://hub.docker.com/_/ros"
+    },
+    "lfs": {
+      "name": "Git LFS (large files like rosbags)",
+      "url": "https://git-lfs.com/"
+    },
+    "ghcr": {
+      "name": "GitHub Container Registry",
+      "url": "https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry"
+    },
+    "precommit": {
+      "name": "pre-commit hooks",
+      "url": "https://pre-commit.com/"
+    },
+    "devguide": {
+      "name": "ROS 2 Developer Guide (quality practices)",
+      "url": "https://docs.ros.org/en/jazzy/The-ROS2-Project/Contributing/Developer-Guide.html"
+    },
+    "sros": {
+      "name": "ROS 2 security tutorials (SROS2, keystores, enclaves)",
+      "url": "https://docs.ros.org/en/jazzy/Tutorials/Advanced/Security/Introducing-ros2-security.html"
+    },
+    "srosdeploy": {
+      "name": "ROS 2 security deployment guidelines",
+      "url": "https://docs.ros.org/en/jazzy/Tutorials/Advanced/Security/Deployment-Guidelines.html"
+    },
+    "rsf": {
+      "name": "Robot Security Framework (RSF) paper",
+      "url": "https://arxiv.org/abs/1806.04042"
+    },
+    "rvd": {
+      "name": "Robot Vulnerability Database (RVD) paper",
+      "url": "https://arxiv.org/abs/1912.11299"
+    },
+    "owasptm": {
+      "name": "OWASP threat modelling",
+      "url": "https://owasp.org/www-community/Threat_Modeling"
+    },
+    "dependabot": {
+      "name": "GitHub Dependabot and secret scanning",
+      "url": "https://docs.github.com/en/code-security"
     }
   },
   "weeks": [
@@ -253,7 +313,7 @@
           "hours": 3,
           "learn": "CS50P Lecture 0: functions and variables",
           "do": "Install Python 3.12, VS Code and Git (Homebrew). Create the shared GitHub repo get-cracked-robotics. Solve CS50P Problem Set 0 and push it.",
-          "plus": "LinkedIn kick-off post: you're starting a 20-week robotics plan",
+          "plus": "LinkedIn kick-off post: you're starting a 22-week robotics plan",
           "folder": "weeks/w01-python-fundamentals/d1-python-setup-and-first-programs"
         },
         {
@@ -302,7 +362,7 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
           "folder": "weeks/w01-python-fundamentals/d6-weekly-review-and-scorecard"
         },
@@ -364,7 +424,7 @@
           "kind": "day",
           "hours": 3,
           "learn": "Missing Semester Lecture 6 (version control) + Pro Git chapter 3",
-          "do": "Make a merge conflict on purpose with your buddy, resolve it, then review each other's pull request.",
+          "do": "Make a merge conflict on purpose with someone in your study group, resolve it, then review each other's pull request.",
           "plus": "",
           "folder": "weeks/w02-linux-git-and-numpy/d2-git-branches-merges-and-pull-requests"
         },
@@ -404,7 +464,7 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
           "folder": "weeks/w02-linux-git-and-numpy/d6-weekly-review-and-scorecard"
         },
@@ -505,7 +565,7 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
           "folder": "weeks/w03-c-fundamentals/d6-weekly-review-and-scorecard"
         },
@@ -606,7 +666,7 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
           "folder": "weeks/w04-cpp-fundamentals/d6-weekly-review-and-scorecard"
         },
@@ -709,7 +769,7 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
           "folder": "weeks/w05-maths-for-robotics-vectors-matrices-transforms/d6-weekly-review-and-scorecard"
         },
@@ -808,7 +868,7 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
           "folder": "weeks/w06-ros-2-core/d6-weekly-review-and-scorecard"
         },
@@ -898,7 +958,7 @@
           "kind": "project",
           "hours": 5,
           "learn": "Re-read your notes from this week; keep the core resource open.",
-          "do": "Give the robot a simple CAD look, compute its inertias, add all sensors, and package it in Docker so your buddy runs it with one command.",
+          "do": "Give the robot a simple CAD look, compute its inertias, add all sensors, and package it in Docker so your study group can run it with one command.",
           "plus": "",
           "folder": "weeks/w07-robot-modelling-and-simulation-urdf-and-gazebo/d5-project-p1-starts-your-robot-in-your-roo"
         },
@@ -908,7 +968,7 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
           "folder": "weeks/w07-robot-modelling-and-simulation-urdf-and-gazebo/d6-weekly-review-and-scorecard"
         },
@@ -923,7 +983,7 @@
           "folder": "weeks/w07-robot-modelling-and-simulation-urdf-and-gazebo/d7-simulation-checkpoint"
         }
       ],
-      "project": "Give the robot a simple CAD look, compute its inertias, add all sensors, and package it in Docker so your buddy runs it with one command."
+      "project": "Give the robot a simple CAD look, compute its inertias, add all sensors, and package it in Docker so your study group can run it with one command."
     },
     {
       "number": 8,
@@ -1010,7 +1070,7 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
           "folder": "weeks/w08-control-i-pid-control/d6-weekly-review-and-scorecard"
         },
@@ -1110,7 +1170,7 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
           "folder": "weeks/w09-state-estimation-kalman-filters-and-slam/d6-weekly-review-and-scorecard"
         },
@@ -1211,7 +1271,7 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
           "folder": "weeks/w10-path-planning-and-navigation-with-nav2/d6-weekly-review-and-scorecard"
         },
@@ -1230,6 +1290,112 @@
     },
     {
       "number": 11,
+      "title": "Robot software engineering: testing, CI/CD and deployment",
+      "fun_name": "Ship it like a pro",
+      "short": "DevOps",
+      "phase": "Robot software",
+      "why": "Teams hire people whose code they can trust. Tests, CI, versioned data and reproducible builds are how you prove it.",
+      "done_when": "P1 release: green CI, tests, Docker image and a rosbag",
+      "project": "Green CI, tests on the core algorithms, a Docker image on GHCR, and a tagged v1.0 release with the rosbag and demo video attached.",
+      "outcomes": "Write unit and integration tests for ROS 2, run them in GitHub Actions, version rosbags, and ship a Docker image and a tagged release",
+      "spend": "Tests that catch real bugs, CI that runs on every push",
+      "skim": "Release tooling like bloom",
+      "skip": "Kubernetes and cloud robotics platforms",
+      "paper": {
+        "title": "ROS 2 Developer Guide: quality practices (reading)",
+        "url": "https://docs.ros.org/en/jazzy/The-ROS2-Project/Contributing/Developer-Guide.html"
+      },
+      "resources": {
+        "core": [
+          "rostest",
+          "arci"
+        ],
+        "reference": [
+          "bag",
+          "rosdocker",
+          "lfs",
+          "setupros"
+        ],
+        "optional": [
+          "precommit",
+          "ghcr"
+        ]
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "Testing ROS 2: unit tests",
+          "kind": "day",
+          "hours": 3,
+          "learn": "ROS 2 testing tutorials: gtest and pytest",
+          "do": "Add unit tests to your A* planner plugin and your EKF. Run them with colcon test and read the results.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w11-robot-software-engineering-testing-ci-cd-and-dep/d1-testing-ros-2-unit-tests"
+        },
+        {
+          "position": 2,
+          "title": "Testing ROS 2: integration tests + reading",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Reading of the week + ROS 2 launch_testing tutorial",
+          "do": "Write a launch_testing test that starts your robot headless in Gazebo and checks it reaches a goal.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w11-robot-software-engineering-testing-ci-cd-and-dep/d2-testing-ros-2-integration-tests-reading"
+        },
+        {
+          "position": 3,
+          "title": "CI for ROS 2 with GitHub Actions",
+          "kind": "day",
+          "hours": 3,
+          "learn": "action-ros-ci and setup-ros READMEs",
+          "do": "A workflow that builds and tests your workspace on every push and pull request, with ament linters and a status badge.",
+          "plus": "Send 2 job applications",
+          "folder": "weeks/w11-robot-software-engineering-testing-ci-cd-and-dep/d3-ci-for-ros-2-with-github-actions"
+        },
+        {
+          "position": 4,
+          "title": "Data and releases: rosbags, Git LFS, Docker",
+          "kind": "day",
+          "hours": 3,
+          "learn": "rosbag2 tutorial, Git LFS, official ROS Docker images",
+          "do": "Record a rosbag of your demo; keep small bags in Git LFS and big ones as release assets. Build a Docker image of P1 and push it to GitHub Container Registry from CI.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w11-robot-software-engineering-testing-ci-cd-and-dep/d4-data-and-releases-rosbags-git-lfs-docker"
+        },
+        {
+          "position": 5,
+          "title": "Project: ship P1 properly",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Your notes from this week",
+          "do": "Green CI, tests on the core algorithms, a Docker image on GHCR, and a tagged v1.0 release with the rosbag and demo video attached.",
+          "plus": "",
+          "folder": "weeks/w11-robot-software-engineering-testing-ci-cd-and-dep/d5-project-ship-p1-properly"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
+          "plus": "",
+          "folder": "weeks/w11-robot-software-engineering-testing-ci-cd-and-dep/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "Code review swap",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Your group's repos",
+          "do": "Review a group member's repo against a checklist: builds from scratch, tests pass, README explains how to run it. Then explain your CI pipeline in 5 minutes.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w11-robot-software-engineering-testing-ci-cd-and-dep/d7-code-review-swap"
+        }
+      ]
+    },
+    {
+      "number": 12,
       "title": "Robot arm kinematics",
       "fun_name": "Arms that reach",
       "short": "Kinematics",
@@ -1264,7 +1430,7 @@
           "learn": "Robot Academy kinematics masterclass + Corke RVC ch. 7",
           "do": "FK of a 2-link arm by hand, then a 6-DoF arm in Python, checked with the Robotics Toolbox.",
           "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
-          "folder": "weeks/w11-robot-arm-kinematics/d1-kinematics-forward-kinematics"
+          "folder": "weeks/w12-robot-arm-kinematics/d1-kinematics-forward-kinematics"
         },
         {
           "position": 2,
@@ -1274,7 +1440,7 @@
           "learn": "Paper of the week + Robot Academy inverse kinematics",
           "do": "Numerical IK with pseudoinverse and damped least squares.",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w11-robot-arm-kinematics/d2-kinematics-inverse-kinematics-paper"
+          "folder": "weeks/w12-robot-arm-kinematics/d2-kinematics-inverse-kinematics-paper"
         },
         {
           "position": 3,
@@ -1284,7 +1450,7 @@
           "learn": "Corke RVC ch. 8",
           "do": "Compute the Jacobian and manipulability; show what happens near a singularity.",
           "plus": "Send 2 job applications",
-          "folder": "weeks/w11-robot-arm-kinematics/d3-kinematics-jacobian-and-singularities"
+          "folder": "weeks/w12-robot-arm-kinematics/d3-kinematics-jacobian-and-singularities"
         },
         {
           "position": 4,
@@ -1294,7 +1460,7 @@
           "learn": "Eigen docs",
           "do": "FK and damped-least-squares IK in C++, tested against Python.",
           "plus": "LinkedIn post: one thing you learned this week, in plain words",
-          "folder": "weeks/w11-robot-arm-kinematics/d4-kinematics-in-cpp"
+          "folder": "weeks/w12-robot-arm-kinematics/d4-kinematics-in-cpp"
         },
         {
           "position": 5,
@@ -1304,7 +1470,7 @@
           "learn": "Re-read your notes from this week; keep the core resource open.",
           "do": "Turn the letters of your name into a 3D path; IK follows it; record an animation or RViz video.",
           "plus": "",
-          "folder": "weeks/w11-robot-arm-kinematics/d5-project-an-arm-that-writes-your-name"
+          "folder": "weeks/w12-robot-arm-kinematics/d5-project-an-arm-that-writes-your-name"
         },
         {
           "position": 6,
@@ -1312,9 +1478,9 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
-          "folder": "weeks/w11-robot-arm-kinematics/d6-weekly-review-and-scorecard"
+          "folder": "weeks/w12-robot-arm-kinematics/d6-weekly-review-and-scorecard"
         },
         {
           "position": 7,
@@ -1324,13 +1490,13 @@
           "learn": "Optional: Modern Robotics ch. 4-6",
           "do": "Derive 2-link FK and IK on paper in 10 minutes.",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w11-robot-arm-kinematics/d7-kinematics-checkpoint"
+          "folder": "weeks/w12-robot-arm-kinematics/d7-kinematics-checkpoint"
         }
       ],
       "project": "Turn the letters of your name into a 3D path; IK follows it; record an animation or RViz video."
     },
     {
-      "number": 12,
+      "number": 13,
       "title": "Control II: dynamics, state space and LQR",
       "fun_name": "Balance the impossible",
       "short": "LQR",
@@ -1366,7 +1532,7 @@
           "learn": "Brunton Control Bootcamp: first lectures",
           "do": "Simulate cart-pole equations in Python.",
           "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
-          "folder": "weeks/w12-control-ii-dynamics-state-space-and-lqr/d1-control-state-space-models"
+          "folder": "weeks/w13-control-ii-dynamics-state-space-and-lqr/d1-control-state-space-models"
         },
         {
           "position": 2,
@@ -1376,7 +1542,7 @@
           "learn": "Paper of the week + Brunton LQR lecture",
           "do": "An LQR that balances the cart-pole; tune Q and R.",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w12-control-ii-dynamics-state-space-and-lqr/d2-control-lqr-paper"
+          "folder": "weeks/w13-control-ii-dynamics-state-space-and-lqr/d2-control-lqr-paper"
         },
         {
           "position": 3,
@@ -1386,7 +1552,7 @@
           "learn": "Underactuated Robotics: cart-pole chapter",
           "do": "Energy-based swing-up that hands over to LQR to catch the pole.",
           "plus": "Send 2 job applications",
-          "folder": "weeks/w12-control-ii-dynamics-state-space-and-lqr/d3-control-swing-up"
+          "folder": "weeks/w13-control-ii-dynamics-state-space-and-lqr/d3-control-swing-up"
         },
         {
           "position": 4,
@@ -1396,7 +1562,7 @@
           "learn": "Brunton Kalman lecture + Brian Douglas MPC video",
           "do": "LQG with noisy sensors; a small MPC with cvxpy.",
           "plus": "LinkedIn post: one thing you learned this week, in plain words",
-          "folder": "weeks/w12-control-ii-dynamics-state-space-and-lqr/d4-control-observers-and-mpc"
+          "folder": "weeks/w13-control-ii-dynamics-state-space-and-lqr/d4-control-observers-and-mpc"
         },
         {
           "position": 5,
@@ -1406,7 +1572,7 @@
           "learn": "Re-read your notes from this week; keep the core resource open.",
           "do": "Video of the pole swinging up and balancing, plus a push-test plot of PID vs LQR.",
           "plus": "",
-          "folder": "weeks/w12-control-ii-dynamics-state-space-and-lqr/d5-project-swing-up-and-catch"
+          "folder": "weeks/w13-control-ii-dynamics-state-space-and-lqr/d5-project-swing-up-and-catch"
         },
         {
           "position": 6,
@@ -1414,9 +1580,9 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
-          "folder": "weeks/w12-control-ii-dynamics-state-space-and-lqr/d6-weekly-review-and-scorecard"
+          "folder": "weeks/w13-control-ii-dynamics-state-space-and-lqr/d6-weekly-review-and-scorecard"
         },
         {
           "position": 7,
@@ -1426,13 +1592,13 @@
           "learn": "Corke RVC ch. 9 as reference",
           "do": "Explain controllability and what Q and R mean.",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w12-control-ii-dynamics-state-space-and-lqr/d7-control-checkpoint"
+          "folder": "weeks/w13-control-ii-dynamics-state-space-and-lqr/d7-control-checkpoint"
         }
       ],
       "project": "Video of the pole swinging up and balancing, plus a push-test plot of PID vs LQR."
     },
     {
-      "number": 13,
+      "number": 14,
       "title": "Computer vision and MoveIt 2",
       "fun_name": "Eyes for the arm",
       "short": "Vision",
@@ -1469,7 +1635,7 @@
           "learn": "OpenCV core and imgproc tutorials",
           "do": "Colour masks and contours on your webcam.",
           "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
-          "folder": "weeks/w13-computer-vision-and-moveit-2/d1-vision-opencv-basics"
+          "folder": "weeks/w14-computer-vision-and-moveit-2/d1-vision-opencv-basics"
         },
         {
           "position": 2,
@@ -1479,7 +1645,7 @@
           "learn": "Paper of the week + OpenCV calibration and ArUco tutorials",
           "do": "Calibrate your webcam and estimate ArUco marker poses.",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w13-computer-vision-and-moveit-2/d2-vision-calibration-and-aruco-paper"
+          "folder": "weeks/w14-computer-vision-and-moveit-2/d2-vision-calibration-and-aruco-paper"
         },
         {
           "position": 3,
@@ -1489,7 +1655,7 @@
           "learn": "MoveIt 2 getting started + Move Group C++",
           "do": "Plan the simulated arm to target poses.",
           "plus": "Send 2 job applications",
-          "folder": "weeks/w13-computer-vision-and-moveit-2/d3-manipulation-moveit-2"
+          "folder": "weeks/w14-computer-vision-and-moveit-2/d3-manipulation-moveit-2"
         },
         {
           "position": 4,
@@ -1499,7 +1665,7 @@
           "learn": "Corke RVC ch. 11-13 as reference",
           "do": "Detect a block, transform its pose to the arm base with tf2, pick it with MoveIt.",
           "plus": "LinkedIn post: one thing you learned this week, in plain words",
-          "folder": "weeks/w13-computer-vision-and-moveit-2/d4-manipulation-camera-to-gripper"
+          "folder": "weeks/w14-computer-vision-and-moveit-2/d4-manipulation-camera-to-gripper"
         },
         {
           "position": 5,
@@ -1509,7 +1675,7 @@
           "learn": "Re-read your notes from this week; keep the core resource open.",
           "do": "The arm sorts marked blocks into bins by ID. 20 trials, success rate, video.",
           "plus": "",
-          "folder": "weeks/w13-computer-vision-and-moveit-2/d5-project-p2-done-tidy-up-arm"
+          "folder": "weeks/w14-computer-vision-and-moveit-2/d5-project-p2-done-tidy-up-arm"
         },
         {
           "position": 6,
@@ -1517,9 +1683,9 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
-          "folder": "weeks/w13-computer-vision-and-moveit-2/d6-weekly-review-and-scorecard"
+          "folder": "weeks/w14-computer-vision-and-moveit-2/d6-weekly-review-and-scorecard"
         },
         {
           "position": 7,
@@ -1529,13 +1695,13 @@
           "learn": "Your own notes",
           "do": "Explain intrinsics vs extrinsics and chain every transform from camera to gripper.",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w13-computer-vision-and-moveit-2/d7-vision-checkpoint"
+          "folder": "weeks/w14-computer-vision-and-moveit-2/d7-vision-checkpoint"
         }
       ],
       "project": "The arm sorts marked blocks into bins by ID. 20 trials, success rate, video."
     },
     {
-      "number": 14,
+      "number": 15,
       "title": "Machine learning foundations",
       "fun_name": "Teach the machine",
       "short": "ML",
@@ -1572,7 +1738,7 @@
           "learn": "Andrew Ng course 1, weeks 1-2",
           "do": "Linear regression from scratch in NumPy.",
           "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
-          "folder": "weeks/w14-machine-learning-foundations/d1-ml-linear-regression"
+          "folder": "weeks/w15-machine-learning-foundations/d1-ml-linear-regression"
         },
         {
           "position": 2,
@@ -1582,7 +1748,7 @@
           "learn": "Ng week 3 + paper of the week",
           "do": "Logistic regression; derive backprop for a 2-layer network on paper.",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w14-machine-learning-foundations/d2-ml-logistic-regression-and-backprop-pape"
+          "folder": "weeks/w15-machine-learning-foundations/d2-ml-logistic-regression-and-backprop-pape"
         },
         {
           "position": 3,
@@ -1592,7 +1758,7 @@
           "learn": "Karpathy: micrograd video",
           "do": "Build your own tiny autograd engine; test gradients against PyTorch.",
           "plus": "Send 2 job applications",
-          "folder": "weeks/w14-machine-learning-foundations/d3-ml-build-micrograd"
+          "folder": "weeks/w15-machine-learning-foundations/d3-ml-build-micrograd"
         },
         {
           "position": 4,
@@ -1602,7 +1768,7 @@
           "learn": "PyTorch: Learn the Basics",
           "do": "An MLP on MNIST; overfit it on purpose, then fix it.",
           "plus": "LinkedIn post: one thing you learned this week, in plain words",
-          "folder": "weeks/w14-machine-learning-foundations/d4-ml-pytorch"
+          "folder": "weeks/w15-machine-learning-foundations/d4-ml-pytorch"
         },
         {
           "position": 5,
@@ -1612,7 +1778,7 @@
           "learn": "Re-read your notes from this week; keep the core resource open.",
           "do": "Train an MLP to do your arm's IK and show a heat map of where it fails compared with your analytic IK.",
           "plus": "",
-          "folder": "weeks/w14-machine-learning-foundations/d5-project-learned-inverse-kinematics"
+          "folder": "weeks/w15-machine-learning-foundations/d5-project-learned-inverse-kinematics"
         },
         {
           "position": 6,
@@ -1620,9 +1786,9 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
-          "folder": "weeks/w14-machine-learning-foundations/d6-weekly-review-and-scorecard"
+          "folder": "weeks/w15-machine-learning-foundations/d6-weekly-review-and-scorecard"
         },
         {
           "position": 7,
@@ -1632,13 +1798,13 @@
           "learn": "Optional: 3Blue1Brown neural networks",
           "do": "Explain overfitting, learning rate and backprop on a whiteboard.",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w14-machine-learning-foundations/d7-ml-checkpoint"
+          "folder": "weeks/w15-machine-learning-foundations/d7-ml-checkpoint"
         }
       ],
       "project": "Train an MLP to do your arm's IK and show a heat map of where it fails compared with your analytic IK."
     },
     {
-      "number": 15,
+      "number": 16,
       "title": "CNNs, synthetic data and deployment",
       "fun_name": "Sim-trained eyes",
       "short": "CNNs",
@@ -1675,7 +1841,7 @@
           "learn": "CS231n notes on convolutional networks",
           "do": "A small CNN on CIFAR-10.",
           "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
-          "folder": "weeks/w15-cnns-synthetic-data-and-deployment/d1-deep-learning-cnns"
+          "folder": "weeks/w16-cnns-synthetic-data-and-deployment/d1-deep-learning-cnns"
         },
         {
           "position": 2,
@@ -1685,7 +1851,7 @@
           "learn": "Paper of the week",
           "do": "Script Gazebo to save randomised images of your objects.",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w15-cnns-synthetic-data-and-deployment/d2-perception-synthetic-data-paper"
+          "folder": "weeks/w16-cnns-synthetic-data-and-deployment/d2-perception-synthetic-data-paper"
         },
         {
           "position": 3,
@@ -1695,7 +1861,7 @@
           "learn": "PyTorch transfer learning tutorial",
           "do": "Fine-tune ResNet-18 on your simulated images.",
           "plus": "Send 2 job applications",
-          "folder": "weeks/w15-cnns-synthetic-data-and-deployment/d3-perception-transfer-learning"
+          "folder": "weeks/w16-cnns-synthetic-data-and-deployment/d3-perception-transfer-learning"
         },
         {
           "position": 4,
@@ -1705,7 +1871,7 @@
           "learn": "ONNX Runtime docs",
           "do": "Export to ONNX and run it in a C++ ROS 2 node; measure latency.",
           "plus": "LinkedIn post: one thing you learned this week, in plain words",
-          "folder": "weeks/w15-cnns-synthetic-data-and-deployment/d4-perception-deploying-on-the-robot"
+          "folder": "weeks/w16-cnns-synthetic-data-and-deployment/d4-perception-deploying-on-the-robot"
         },
         {
           "position": 5,
@@ -1715,7 +1881,7 @@
           "learn": "Re-read your notes from this week; keep the core resource open.",
           "do": "Test on real webcam photos; chart accuracy with and without randomisation; plug the model into the tidy-up arm.",
           "plus": "",
-          "folder": "weeks/w15-cnns-synthetic-data-and-deployment/d5-project-p3-done-sim-to-real-test"
+          "folder": "weeks/w16-cnns-synthetic-data-and-deployment/d5-project-p3-done-sim-to-real-test"
         },
         {
           "position": 6,
@@ -1723,9 +1889,9 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
-          "folder": "weeks/w15-cnns-synthetic-data-and-deployment/d6-weekly-review-and-scorecard"
+          "folder": "weeks/w16-cnns-synthetic-data-and-deployment/d6-weekly-review-and-scorecard"
         },
         {
           "position": 7,
@@ -1735,13 +1901,13 @@
           "learn": "Your own notes",
           "do": "Explain domain randomisation and defend your accuracy numbers.",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w15-cnns-synthetic-data-and-deployment/d7-perception-checkpoint"
+          "folder": "weeks/w16-cnns-synthetic-data-and-deployment/d7-perception-checkpoint"
         }
       ],
       "project": "Test on real webcam photos; chart accuracy with and without randomisation; plug the model into the tidy-up arm."
     },
     {
-      "number": 16,
+      "number": 17,
       "title": "Reinforcement learning with MuJoCo",
       "fun_name": "Control vs AI",
       "short": "RL",
@@ -1778,7 +1944,7 @@
           "learn": "Spinning Up: introduction to RL",
           "do": "Gymnasium CartPole: random agent, then PPO with Stable-Baselines3.",
           "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
-          "folder": "weeks/w16-reinforcement-learning-with-mujoco/d1-rl-basics"
+          "folder": "weeks/w17-reinforcement-learning-with-mujoco/d1-rl-basics"
         },
         {
           "position": 2,
@@ -1788,7 +1954,7 @@
           "learn": "Paper of the week + MuJoCo modelling guide",
           "do": "Write a cart-pole MJCF file yourself.",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w16-reinforcement-learning-with-mujoco/d2-mujoco-modelling-paper"
+          "folder": "weeks/w17-reinforcement-learning-with-mujoco/d2-mujoco-modelling-paper"
         },
         {
           "position": 3,
@@ -1798,17 +1964,17 @@
           "learn": "Gymnasium docs: custom environments",
           "do": "Wrap your MJCF as an environment; train PPO over 3 seeds.",
           "plus": "Send 2 job applications",
-          "folder": "weeks/w16-reinforcement-learning-with-mujoco/d3-rl-your-own-environment"
+          "folder": "weeks/w17-reinforcement-learning-with-mujoco/d3-rl-your-own-environment"
         },
         {
           "position": 4,
           "title": "Control in MuJoCo",
           "kind": "day",
           "hours": 3,
-          "learn": "Your Week 12 code",
+          "learn": "Your Week 13 code",
           "do": "Run your LQR in the same MuJoCo model.",
           "plus": "LinkedIn post: one thing you learned this week, in plain words",
-          "folder": "weeks/w16-reinforcement-learning-with-mujoco/d4-control-in-mujoco"
+          "folder": "weeks/w17-reinforcement-learning-with-mujoco/d4-control-in-mujoco"
         },
         {
           "position": 5,
@@ -1818,7 +1984,7 @@
           "learn": "Re-read your notes from this week; keep the core resource open.",
           "do": "Randomise mass, friction and noise; plot success rate for LQR vs PPO; record a video.",
           "plus": "",
-          "folder": "weeks/w16-reinforcement-learning-with-mujoco/d5-project-p4-done-classical-vs-rl"
+          "folder": "weeks/w17-reinforcement-learning-with-mujoco/d5-project-p4-done-classical-vs-rl"
         },
         {
           "position": 6,
@@ -1826,9 +1992,9 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
-          "folder": "weeks/w16-reinforcement-learning-with-mujoco/d6-weekly-review-and-scorecard"
+          "folder": "weeks/w17-reinforcement-learning-with-mujoco/d6-weekly-review-and-scorecard"
         },
         {
           "position": 7,
@@ -1838,13 +2004,117 @@
           "learn": "Optional: PINN taster with DeepXDE",
           "do": "Defend when you would choose classical control over RL.",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w16-reinforcement-learning-with-mujoco/d7-rl-checkpoint"
+          "folder": "weeks/w17-reinforcement-learning-with-mujoco/d7-rl-checkpoint"
         }
       ],
       "project": "Randomise mass, friction and noise; plot success rate for LQR vs PPO; record a video."
     },
     {
-      "number": 17,
+      "number": 18,
+      "title": "Robot cybersecurity",
+      "fun_name": "Lock it down",
+      "short": "Security",
+      "phase": "Robot security",
+      "why": "Robots move in the real world, so an attacker can cause physical harm. Security is now part of robotics job descriptions, and few candidates can show it.",
+      "done_when": "Before-and-after attack video, threat model and security checks in CI",
+      "project": "A security page in your README: threat model, before-and-after attack video, SROS2 setup and the security checks in CI.",
+      "outcomes": "Threat-model a robot, show a real attack on an insecure ROS 2 graph, lock it down with SROS2, and secure your supply chain",
+      "spend": "Threat modelling and SROS2 access control",
+      "skim": "Cryptography internals",
+      "skip": "Attacking any system you don't own (only ever test your own robot)",
+      "paper": {
+        "title": "Mayoral-Vilches et al. 2022, SROS2: Usable Cyber Security Tools for ROS 2",
+        "url": "https://arxiv.org/abs/2208.02615"
+      },
+      "resources": {
+        "core": [
+          "sros",
+          "rsf"
+        ],
+        "reference": [
+          "srosdeploy",
+          "rvd",
+          "owasptm"
+        ],
+        "optional": [
+          "dependabot"
+        ]
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "Security: threat modelling a robot",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Robot Security Framework paper (physical, network, firmware, application layers) + OWASP threat modelling",
+          "do": "Write a threat model for your P1 robot: assets, entry points, attackers and a STRIDE table.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w18-robot-cybersecurity/d1-security-threat-modelling-a-robot"
+        },
+        {
+          "position": 2,
+          "title": "Security: attack your own robot + paper",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Paper of the week (SROS2)",
+          "do": "In simulation only: show that an unauthenticated node can publish to /cmd_vel and take over your robot. Record it.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w18-robot-cybersecurity/d2-security-attack-your-own-robot-paper"
+        },
+        {
+          "position": 3,
+          "title": "Security: SROS2 keystores, enclaves and access control",
+          "kind": "day",
+          "hours": 3,
+          "learn": "ROS 2 security tutorials",
+          "do": "Enable DDS security in Enforce mode with per-node permissions so only your navigation node may publish /cmd_vel. Show the attack now fails.",
+          "plus": "Send 2 job applications",
+          "folder": "weeks/w18-robot-cybersecurity/d3-security-sros2-keystores-enclaves-and-ac"
+        },
+        {
+          "position": 4,
+          "title": "Security: supply chain and secrets",
+          "kind": "day",
+          "hours": 3,
+          "learn": "GitHub code security docs (Dependabot, secret scanning)",
+          "do": "Turn on Dependabot and secret scanning, pin your Docker base images, scan the image for known vulnerabilities in CI, and remove any secrets from history.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w18-robot-cybersecurity/d4-security-supply-chain-and-secrets"
+        },
+        {
+          "position": 5,
+          "title": "Project: secure P1",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Your notes from this week",
+          "do": "A security page in your README: threat model, before-and-after attack video, SROS2 setup and the security checks in CI.",
+          "plus": "",
+          "folder": "weeks/w18-robot-cybersecurity/d5-project-secure-p1"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
+          "plus": "",
+          "folder": "weeks/w18-robot-cybersecurity/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "Security: checkpoint",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Your own notes",
+          "do": "Explain DDS security's three parts (authentication, access control, encryption) and walk your group through your threat model in 5 minutes.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w18-robot-cybersecurity/d7-security-checkpoint"
+        }
+      ]
+    },
+    {
+      "number": 19,
       "title": "Humanoid modelling in MuJoCo",
       "fun_name": "Humanoid from scratch",
       "short": "Humanoid",
@@ -1878,7 +2148,7 @@
           "learn": "Underactuated Robotics: simple models of walking",
           "do": "Choose about 19 joints, proportions and masses; sketch the design.",
           "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
-          "folder": "weeks/w17-humanoid-modelling-in-mujoco/d1-humanoid-design"
+          "folder": "weeks/w19-humanoid-modelling-in-mujoco/d1-humanoid-design"
         },
         {
           "position": 2,
@@ -1888,7 +2158,7 @@
           "learn": "Paper of the week",
           "do": "Write the pelvis and legs in MJCF.",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w17-humanoid-modelling-in-mujoco/d2-humanoid-legs-paper"
+          "folder": "weeks/w19-humanoid-modelling-in-mujoco/d2-humanoid-legs-paper"
         },
         {
           "position": 3,
@@ -1898,7 +2168,7 @@
           "learn": "MuJoCo docs: actuators and sensors",
           "do": "Actuators with limits, foot force sensors and an IMU.",
           "plus": "Send 2 job applications",
-          "folder": "weeks/w17-humanoid-modelling-in-mujoco/d3-humanoid-torso-arms-and-sensors"
+          "folder": "weeks/w19-humanoid-modelling-in-mujoco/d3-humanoid-torso-arms-and-sensors"
         },
         {
           "position": 4,
@@ -1908,7 +2178,7 @@
           "learn": "Corke RVC ch. 9 as reference",
           "do": "PD control with gravity compensation so it stands.",
           "plus": "LinkedIn post: one thing you learned this week, in plain words",
-          "folder": "weeks/w17-humanoid-modelling-in-mujoco/d4-humanoid-standing"
+          "folder": "weeks/w19-humanoid-modelling-in-mujoco/d4-humanoid-standing"
         },
         {
           "position": 5,
@@ -1918,7 +2188,7 @@
           "learn": "Re-read your notes from this week; keep the core resource open.",
           "do": "It stands for 60 seconds while you push it; mirror it in RViz through ROS 2.",
           "plus": "",
-          "folder": "weeks/w17-humanoid-modelling-in-mujoco/d5-project-poke-test"
+          "folder": "weeks/w19-humanoid-modelling-in-mujoco/d5-project-poke-test"
         },
         {
           "position": 6,
@@ -1926,9 +2196,9 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
-          "folder": "weeks/w17-humanoid-modelling-in-mujoco/d6-weekly-review-and-scorecard"
+          "folder": "weeks/w19-humanoid-modelling-in-mujoco/d6-weekly-review-and-scorecard"
         },
         {
           "position": 7,
@@ -1938,13 +2208,13 @@
           "learn": "Your own notes",
           "do": "Explain why a humanoid is underactuated.",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w17-humanoid-modelling-in-mujoco/d7-humanoid-checkpoint"
+          "folder": "weeks/w19-humanoid-modelling-in-mujoco/d7-humanoid-checkpoint"
         }
       ],
       "project": "It stands for 60 seconds while you push it; mirror it in RViz through ROS 2."
     },
     {
-      "number": 18,
+      "number": 20,
       "title": "Humanoid walking with ZMP control",
       "fun_name": "First steps",
       "short": "Walking",
@@ -1977,7 +2247,7 @@
           "learn": "Underactuated Robotics walking chapter",
           "do": "Simulate the linear inverted pendulum in Python.",
           "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
-          "folder": "weeks/w18-humanoid-walking-with-zmp-control/d1-walking-inverted-pendulum-and-zmp"
+          "folder": "weeks/w20-humanoid-walking-with-zmp-control/d1-walking-inverted-pendulum-and-zmp"
         },
         {
           "position": 2,
@@ -1987,17 +2257,17 @@
           "learn": "Paper of the week",
           "do": "Implement ZMP preview control in Python.",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w18-humanoid-walking-with-zmp-control/d2-walking-preview-control-paper"
+          "folder": "weeks/w20-humanoid-walking-with-zmp-control/d2-walking-preview-control-paper"
         },
         {
           "position": 3,
           "title": "Walking: feet and leg IK",
           "kind": "day",
           "hours": 3,
-          "learn": "Your Week 11 IK code",
+          "learn": "Your Week 12 IK code",
           "do": "Swing-foot trajectories; leg IK to joint targets.",
           "plus": "Send 2 job applications",
-          "folder": "weeks/w18-humanoid-walking-with-zmp-control/d3-walking-feet-and-leg-ik"
+          "folder": "weeks/w20-humanoid-walking-with-zmp-control/d3-walking-feet-and-leg-ik"
         },
         {
           "position": 4,
@@ -2007,7 +2277,7 @@
           "learn": "MuJoCo docs",
           "do": "Run the full walker in MuJoCo.",
           "plus": "LinkedIn post: one thing you learned this week, in plain words",
-          "folder": "weeks/w18-humanoid-walking-with-zmp-control/d4-walking-integration"
+          "folder": "weeks/w20-humanoid-walking-with-zmp-control/d4-walking-integration"
         },
         {
           "position": 5,
@@ -2017,7 +2287,7 @@
           "learn": "Re-read your notes from this week; keep the core resource open.",
           "do": "The humanoid walks 10 m; plot the ZMP staying inside the support polygon.",
           "plus": "",
-          "folder": "weeks/w18-humanoid-walking-with-zmp-control/d5-project-first-10-metres"
+          "folder": "weeks/w20-humanoid-walking-with-zmp-control/d5-project-first-10-metres"
         },
         {
           "position": 6,
@@ -2025,9 +2295,9 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
-          "folder": "weeks/w18-humanoid-walking-with-zmp-control/d6-weekly-review-and-scorecard"
+          "folder": "weeks/w20-humanoid-walking-with-zmp-control/d6-weekly-review-and-scorecard"
         },
         {
           "position": 7,
@@ -2037,13 +2307,13 @@
           "learn": "Your own notes",
           "do": "Explain ZMP and the support polygon with a sketch.",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w18-humanoid-walking-with-zmp-control/d7-walking-checkpoint"
+          "folder": "weeks/w20-humanoid-walking-with-zmp-control/d7-walking-checkpoint"
         }
       ],
       "project": "The humanoid walks 10 m; plot the ZMP staying inside the support polygon."
     },
     {
-      "number": 19,
+      "number": 21,
       "title": "Balance, push recovery and learned walking",
       "fun_name": "Kick it, it won't fall",
       "short": "Balance",
@@ -2077,7 +2347,7 @@
           "learn": "Underactuated Robotics + Pratt paper",
           "do": "Compute the capture point from the CoM state.",
           "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
-          "folder": "weeks/w19-balance-push-recovery-and-learned-walking/d1-balance-capture-point"
+          "folder": "weeks/w21-balance-push-recovery-and-learned-walking/d1-balance-capture-point"
         },
         {
           "position": 2,
@@ -2087,7 +2357,7 @@
           "learn": "Paper of the week",
           "do": "Calibrated pushes; ankle, hip and stepping strategies.",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w19-balance-push-recovery-and-learned-walking/d2-balance-push-recovery-paper"
+          "folder": "weeks/w21-balance-push-recovery-and-learned-walking/d2-balance-push-recovery-paper"
         },
         {
           "position": 3,
@@ -2097,7 +2367,7 @@
           "learn": "Stable-Baselines3 docs + Peng paper",
           "do": "Wrap the walker as an environment; PPO learns corrections on top of it.",
           "plus": "Send 2 job applications",
-          "folder": "weeks/w19-balance-push-recovery-and-learned-walking/d3-learning-residual-policy"
+          "folder": "weeks/w21-balance-push-recovery-and-learned-walking/d3-learning-residual-policy"
         },
         {
           "position": 4,
@@ -2107,7 +2377,7 @@
           "learn": "Peng paper",
           "do": "Randomise mass, friction and motor strength; train again.",
           "plus": "LinkedIn post: one thing you learned this week, in plain words",
-          "folder": "weeks/w19-balance-push-recovery-and-learned-walking/d4-learning-domain-randomisation"
+          "folder": "weeks/w21-balance-push-recovery-and-learned-walking/d4-learning-domain-randomisation"
         },
         {
           "position": 5,
@@ -2117,7 +2387,7 @@
           "learn": "Re-read your notes from this week; keep the core resource open.",
           "do": "Video of push recovery, plus a table of classical vs classical-plus-learning on robustness, speed and energy.",
           "plus": "",
-          "folder": "weeks/w19-balance-push-recovery-and-learned-walking/d5-project-p5-done-kick-test"
+          "folder": "weeks/w21-balance-push-recovery-and-learned-walking/d5-project-p5-done-kick-test"
         },
         {
           "position": 6,
@@ -2125,9 +2395,9 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
-          "folder": "weeks/w19-balance-push-recovery-and-learned-walking/d6-weekly-review-and-scorecard"
+          "folder": "weeks/w21-balance-push-recovery-and-learned-walking/d6-weekly-review-and-scorecard"
         },
         {
           "position": 7,
@@ -2137,18 +2407,18 @@
           "learn": "Your own notes",
           "do": "Present the whole humanoid project to each other in 5 minutes.",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w19-balance-push-recovery-and-learned-walking/d7-humanoid-checkpoint"
+          "folder": "weeks/w21-balance-push-recovery-and-learned-walking/d7-humanoid-checkpoint"
         }
       ],
       "project": "Video of push recovery, plus a table of classical vs classical-plus-learning on robustness, speed and energy."
     },
     {
-      "number": 20,
+      "number": 22,
       "title": "Portfolio, interviews and launch",
       "fun_name": "Get hired",
       "short": "Hired",
       "phase": "Get hired",
-      "why": "Turning 19 weeks of work into offers: clear write-ups, interview practice, and visibility.",
+      "why": "Turning 21 weeks of work into offers: clear write-ups, interview practice, and visibility.",
       "done_when": "Portfolio live, report published, applications out",
       "outcomes": "Present your work clearly and interview with confidence",
       "spend": "Mock interviews and clear project write-ups",
@@ -2177,7 +2447,7 @@
           "learn": "Overleaf LaTeX templates",
           "do": "A 4-6 page report on the humanoid project.",
           "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
-          "folder": "weeks/w20-portfolio-interviews-and-launch/d1-write-up-technical-report"
+          "folder": "weeks/w22-portfolio-interviews-and-launch/d1-write-up-technical-report"
         },
         {
           "position": 2,
@@ -2187,7 +2457,7 @@
           "learn": "GitHub Pages docs",
           "do": "One page linking all five projects with videos.",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w20-portfolio-interviews-and-launch/d2-portfolio-site"
+          "folder": "weeks/w22-portfolio-interviews-and-launch/d2-portfolio-site"
         },
         {
           "position": 3,
@@ -2197,7 +2467,7 @@
           "learn": "Tech Interview Handbook",
           "do": "Two mock rounds each: a warehouse robot, a pick-and-place cell.",
           "plus": "Send 2 job applications",
-          "folder": "weeks/w20-portfolio-interviews-and-launch/d3-mock-interviews-robotics-system-design"
+          "folder": "weeks/w22-portfolio-interviews-and-launch/d3-mock-interviews-robotics-system-design"
         },
         {
           "position": 4,
@@ -2205,9 +2475,9 @@
           "kind": "day",
           "hours": 3,
           "learn": "Amazon Leadership Principles",
-          "do": "Write 6 STAR stories from these 20 weeks.",
+          "do": "Write 6 STAR stories from these 22 weeks.",
           "plus": "LinkedIn post: one thing you learned this week, in plain words",
-          "folder": "weeks/w20-portfolio-interviews-and-launch/d4-behavioural-interviews"
+          "folder": "weeks/w22-portfolio-interviews-and-launch/d4-behavioural-interviews"
         },
         {
           "position": 5,
@@ -2217,7 +2487,7 @@
           "learn": "Re-read your notes from this week; keep the core resource open.",
           "do": "A 3-minute video of the whole journey; LinkedIn launch post; send to 10 target companies.",
           "plus": "",
-          "folder": "weeks/w20-portfolio-interviews-and-launch/d5-launch"
+          "folder": "weeks/w22-portfolio-interviews-and-launch/d5-launch"
         },
         {
           "position": 6,
@@ -2225,9 +2495,9 @@
           "kind": "review",
           "hours": 1,
           "learn": "Look back over the week's notes and submissions.",
-          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "do": "Fill in your scorecard, review your group's submissions, post your weekly check-in.",
           "plus": "",
-          "folder": "weeks/w20-portfolio-interviews-and-launch/d6-weekly-review-and-scorecard"
+          "folder": "weeks/w22-portfolio-interviews-and-launch/d6-weekly-review-and-scorecard"
         },
         {
           "position": 7,
@@ -2235,9 +2505,9 @@
           "kind": "day",
           "hours": 3,
           "learn": "Your scorecards",
-          "do": "What worked, what didn't; plan the next 20 weeks (hardware?).",
+          "do": "What worked, what didn't; plan what comes next (hardware?).",
           "plus": "Coding interview practice: 2 problems",
-          "folder": "weeks/w20-portfolio-interviews-and-launch/d7-retrospective"
+          "folder": "weeks/w22-portfolio-interviews-and-launch/d7-retrospective"
         }
       ],
       "project": "A 3-minute video of the whole journey; LinkedIn launch post; send to 10 target companies."

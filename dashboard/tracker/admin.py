@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Buddy, Comment, Day, Note, Profile, Resource, Scorecard, Submission, Task, Tick, Week
+from .models import CheckIn, Comment, Day, Note, Profile, Resource, Scorecard, StudyGroup, Submission, Task, Tick, Week
 
 
 class DayInline(admin.TabularInline):
@@ -31,14 +31,25 @@ class ResourceAdmin(admin.ModelAdmin):
 
 @admin.register(Submission)
 class SubmissionAdmin(admin.ModelAdmin):
-    list_display = ["title", "user", "day", "status", "created"]
-    list_filter = ["status"]
+    list_display = ["title", "user", "day", "status", "visibility", "created"]
+    list_filter = ["status", "visibility"]
 
 
 @admin.register(Profile)
 class ProfileAdmin(admin.ModelAdmin):
-    list_display = ["user", "start_date", "github"]
+    list_display = ["user", "start_date", "group", "github", "email_updates", "show_in_community"]
+    list_filter = ["email_updates", "show_in_community"]
 
 
-admin.site.register([Task, Tick, Comment, Scorecard, Note, Buddy])
+@admin.register(StudyGroup)
+class StudyGroupAdmin(admin.ModelAdmin):
+    list_display = ["name", "code", "created_by", "created"]
+
+
+@admin.register(CheckIn)
+class CheckInAdmin(admin.ModelAdmin):
+    list_display = ["user", "week", "visibility", "created"]
+
+
+admin.site.register([Task, Tick, Comment, Scorecard, Note])
 admin.site.site_header = "Get Cracked Robotics admin"

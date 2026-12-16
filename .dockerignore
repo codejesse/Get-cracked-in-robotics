@@ -1,0 +1,9 @@
+.git
+**/__pycache__
+**/*.pyc
+dashboard/db.sqlite3
+dashboard/media
+dashboard/staticfiles
+.env
+weeks
+docs

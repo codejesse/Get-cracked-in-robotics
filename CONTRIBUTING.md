@@ -26,15 +26,16 @@ Each week lists resources by key under `core`, `reference` and `optional`; the k
 
 ```bash
 cd dashboard
-pip install -r requirements.txt
-python manage.py migrate && python manage.py seed_curriculum
-python manage.py test tracker
+pip install -r requirements-dev.txt
+python manage.py migrate && python manage.py createcachetable && python manage.py seed_curriculum
+ruff check . && python manage.py test tracker
 python manage.py runserver
 ```
 
 - Keep it simple: server-rendered Django templates, one CSS file, no build step.
 - Add a test for anything involving permissions or progress maths.
-- Learners' data is private by default. Only mutual buddies see each other's progress and submissions. Keep it that way.
+- Learners' data is private by default: only their study group (or everyone, if they choose) sees it. Keep it that way, and add a test for any new visibility rule.
+- Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) first.
 
 ## Pull requests
 

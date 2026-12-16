@@ -1,30 +1,27 @@
 {% extends "tracker/base.html" %}{% load md %}
 {% block title %}{{ sub.title }} · Get Cracked Robotics{% endblock %}
 {% block content %}
-<div class="hero">
-  <div class="kick"><a href="{{ sub.day.get_absolute_url }}">{{ sub.day.title }}</a> · Week {{ sub.day.week.number }}</div>
+<div class="head">
+  <span class="crumb"><a href="{{ sub.day.get_absolute_url }}">Week {{ sub.day.week.number }} · {{ sub.day.title }}</a></span>
   <h1>{{ sub.title }}</h1>
-  <div class="row"><span class="tag status-{{ sub.status }}">{{ sub.get_status_display }}</span><span class="mute small">by {{ sub.user.username }} · {{ sub.created|date:"D j M, H:i" }}</span>
-    {% if sub.user == user %}<a class="btn sm" href="{% url 'submission_edit' sub.pk %}">Edit</a><a class="btn sm" href="{% url 'submission_delete' sub.pk %}">Delete</a>{% endif %}</div>
+  <div class="row"><span class="st st-{{ sub.status }}">{{ sub.get_status_display }}</span><span class="mute small">by {{ sub.user.username }} · {{ sub.created|date:"j M, H:i" }} · {{ sub.get_visibility_display }}</span>
+    {% if sub.user == user %}<a class="btn sm" href="{% url 'submission_edit' sub.pk %}">Edit</a><a class="btn sm ghost" href="{% url 'submission_delete' sub.pk %}">Delete</a>{% endif %}</div>
 </div>
 <div class="grid2">
   <section class="card">
     <h2>Work</h2>
-    {% if sub.link %}<p><a href="{{ sub.link }}" target="_blank" rel="noopener">{{ sub.link }}</a></p>{% endif %}
+    {% if sub.link %}<p style="margin-top:0"><a href="{{ sub.link }}" target="_blank" rel="noopener">{{ sub.link }}</a></p>{% endif %}
     {% if sub.file %}<p><a href="{{ sub.file.url }}">Download attached file</a></p>{% endif %}
     <div class="md">{{ sub.notes|markdown }}</div>
   </section>
   <section class="card">
     <h2>Review</h2>
-    {% if sub.user != user %}
-    <form method="post" class="row" style="margin-top:10px">{% csrf_token %}
-      {% for k, v in statuses %}{% if k != 'submitted' %}<button name="status" value="{{ k }}" class="{% if k == 'approved' %}primary{% endif %}">{{ v }}</button>{% endif %}{% endfor %}
-    </form>
-    {% else %}<p class="mute small">Your buddy reviews this one.</p>{% endif %}
-    <div class="list" style="margin-top:14px">
-      {% for c in sub.comments.all %}<div class="li" style="display:block"><b>{{ c.user.username }}</b> <span class="mute small">{{ c.created|date:"D j M, H:i" }}</span><div class="md">{{ c.text|markdown }}</div></div>{% endfor %}
+    {% if reviewer %}<form method="post" class="row" style="margin-bottom:12px">{% csrf_token %}<button name="status" value="approved" class="primary">Approve</button><button name="status" value="changes">Ask for changes</button></form>
+    {% elif sub.user == user %}<p class="mute small" style="margin-top:0">Your study group reviews this.</p>{% endif %}
+    <div class="list">
+      {% for c in sub.comments.all %}<div class="li" style="display:block"><b>{{ c.user.username }}</b> <span class="mute small">{{ c.created|timesince }} ago</span><div class="md">{{ c.text|markdown }}</div></div>{% endfor %}
     </div>
-    <form method="post" class="stack" style="margin-top:12px;gap:8px">{% csrf_token %}{{ form.text }}<button type="submit">Add feedback</button></form>
+    <form method="post" class="stack" style="gap:8px;margin-top:12px">{% csrf_token %}{{ form.text }}<div><button>Comment</button></div></form>
   </section>
 </div>
 {% endblock %}
