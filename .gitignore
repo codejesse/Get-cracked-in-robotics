@@ -6,13 +6,16 @@ venv/
 .pytest_cache/
 .ipynb_checkpoints/
 *.egg-info/
+# Django
+dashboard/db.sqlite3
+dashboard/media/
+dashboard/staticfiles/
+.env
 # C / C++ / CMake
 build/
 cmake-build-*/
 *.o
 *.out
-*.a
-*.so
 compile_commands.json
 # ROS 2
 install/
@@ -21,12 +24,8 @@ log/
 *.pt
 *.pth
 *.onnx
-data/
 runs/
 wandb/
-# Node / Cloudflare
-node_modules/
-.wrangler/
 # OS / editors
 .DS_Store
 .vscode/

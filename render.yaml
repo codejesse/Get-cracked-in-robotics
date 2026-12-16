@@ -1,0 +1,29 @@
+# One-click deploy on Render: New > Blueprint > pick this repo.
+# Database: create a free Postgres on Neon (or Supabase) and paste its URL as DATABASE_URL when asked.
+services:
+  - type: web
+    name: get-cracked-robotics
+    runtime: python
+    plan: free
+    rootDir: dashboard
+    buildCommand: ./build.sh
+    startCommand: gunicorn gcr.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: CSRF_TRUSTED_ORIGINS
+        value: "https://*.onrender.com"
+      - key: ALLOW_UPLOADS
+        value: "0"
+      - key: MAINTAINERS
+        value: "codejesse"
+      - key: GITHUB_REPO
+        value: "codejesse/Get-cracked-in-robotics"

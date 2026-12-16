@@ -1,0 +1,14 @@
+{% extends "tracker/base.html" %}
+{% block content %}
+<div class="card" style="max-width:420px;margin:8vh auto 0">
+  <div class="logo" style="font-size:20px">Get <b style="color:var(--acc)">Cracked</b> Robotics</div>
+  <h1 style="font-size:28px;margin-top:10px">Log in</h1>
+  <form method="post" class="stack" style="gap:10px;margin-top:14px">{% csrf_token %}
+    {% if form.errors %}<div class="msg">Wrong username or password.</div>{% endif %}
+    <label for="id_username">Username</label>{{ form.username }}
+    <label for="id_password">Password</label>{{ form.password }}
+    <button class="primary" type="submit">Log in</button>
+  </form>
+  <p class="mute small">New here? <a href="{% url 'signup' %}">Join with an invite code</a></p>
+</div>
+{% endblock %}

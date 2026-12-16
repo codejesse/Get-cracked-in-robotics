@@ -1,0 +1,13 @@
+{% extends "tracker/base.html" %}
+{% block content %}
+<div class="card" style="max-width:460px;margin:6vh auto 0">
+  <div class="logo" style="font-size:20px">Get <b style="color:var(--acc)">Cracked</b> Robotics</div>
+  <h1 style="font-size:28px;margin-top:10px">Join</h1>
+  <p class="mute small">20 weeks from Python to hired. One task a day; your progress is visible to the group.</p>
+  <form method="post" class="stack" style="gap:10px">{% csrf_token %}
+    {% for f in form %}<div><label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% for e in f.errors %}<div class="small" style="color:var(--acc)">{{ e }}</div>{% endfor %}</div>{% endfor %}
+    <button class="primary" type="submit">Create account</button>
+  </form>
+  <p class="mute small">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+</div>
+{% endblock %}

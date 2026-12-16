@@ -1,0 +1,25 @@
+name: Curriculum suggestion
+description: A better resource, a dead link, a clearer task, or something missing
+labels: [curriculum]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Week and day, e.g. "Week 8, day 2"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change
+      options: [Dead or wrong link, Better resource, Task unclear or too big, Missing topic, Something else]
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change, and why
+      description: If it's a resource, include the link and say whether you've used it.
+    validations:
+      required: true

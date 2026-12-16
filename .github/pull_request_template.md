@@ -1,12 +1,8 @@
-## What I did
-<!-- Week and day, what you built -->
+## What changes
 
-## Proof
-<!-- Plot, screenshot, numbers or video link -->
-
-## What I learned / what broke
+## Why it's better
 
 ## Checklist
-- [ ] Work is inside my own folder
-- [ ] Tests pass locally (`pytest` / `ctest`)
-- [ ] Notes written
+- [ ] Curriculum change: I ran `python manage.py render_readmes` in `dashboard/`
+- [ ] Dashboard change: `python manage.py test tracker` passes
+- [ ] Any resource I added is free and I've used it

@@ -1,8 +1,41 @@
-# Working in this repo
+# Contributing
 
-- **Branches:** `wNN-dN-<name>`, e.g. `w03-d2-jesse`. One branch per day.
-- **Folders:** only write inside `weeks/<week>/<day>/<your-name>/` (and `papers/<your-name>.md`). Never edit files that start with the GENERATED marker; change `curriculum/curriculum.json` instead.
-- **Pull requests:** small, one day each. The other person reviews within 24 hours. Use the PR template.
-- **Python:** put tests in `test_*.py` next to your code; CI runs `pytest` on every push.
-- **C / C++:** give each project a `CMakeLists.txt`; CI builds every one it finds.
-- **Commits:** present tense, what changed: `Add EKF predict step`.
+Thanks for helping. There are two kinds of contribution.
+
+## 1. The curriculum
+
+The whole plan is in [`curriculum/curriculum.json`](curriculum/curriculum.json).
+
+**Good changes:** a dead link fixed; a clearer or more current free resource; a task that's too vague made specific; a missing foundation added; a fix to a wrong fact or date.
+
+**Please don't:** add paid courses as core resources; add a resource you haven't used; add several alternatives for the same thing (one core course per topic is the rule).
+
+How:
+
+1. Small idea? [Open a curriculum suggestion](../../issues/new?template=curriculum.yml).
+2. Ready to edit? Change `curriculum/curriculum.json`, then rebuild the READMEs:
+   ```bash
+   cd dashboard && python manage.py render_readmes
+   ```
+3. Open a pull request saying why the change is better. CI checks that the JSON loads and the READMEs match.
+
+Each day has `title`, `kind` (`day`, `project`, `review`), `hours`, `learn`, `do`, `plus` and `folder`.
+Each week lists resources by key under `core`, `reference` and `optional`; the keys are defined once in `resources` at the top.
+
+## 2. The dashboard (Django)
+
+```bash
+cd dashboard
+pip install -r requirements.txt
+python manage.py migrate && python manage.py seed_curriculum
+python manage.py test tracker
+python manage.py runserver
+```
+
+- Keep it simple: server-rendered Django templates, one CSS file, no build step.
+- Add a test for anything involving permissions or progress maths.
+- Learners' data is private by default. Only mutual buddies see each other's progress and submissions. Keep it that way.
+
+## Pull requests
+
+Small and focused, with a clear title. Be kind in reviews. See the [Code of Conduct](CODE_OF_CONDUCT.md).

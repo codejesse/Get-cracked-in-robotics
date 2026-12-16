@@ -1,69 +1,66 @@
 # Get Cracked Robotics
 
-A 20-week plan to go from Python foundations to a job-ready robotics software engineer: Python, Linux, C, C++, maths, ROS 2, simulation, control, state estimation, navigation, manipulation, vision, ML, RL, and a humanoid capstone. One task a day, about 3 hours, done in the morning or at night.
+**A free, open 20-week path from programming foundations to job-ready robotics software engineering.**
 
-**Dashboard:** `https://get-cracked-robotics.<your-subdomain>.workers.dev` (see [Deploy the dashboard](#deploy-the-dashboard))
+Python → Linux and Git → C → C++ → maths → ROS 2 → simulation → control → state estimation → navigation → manipulation → computer vision → machine learning → reinforcement learning → a humanoid you build from scratch.
 
-## How it's organised
+One task a day, about 3 hours, morning or night. Every week ends with something you can show.
 
-```
-curriculum/curriculum.json   the whole plan: weeks, days, resources, papers (single source of truth)
-weeks/
-  w01-python-fundamentals/
-    README.md                week goal, resources (core / reference / optional), spend-skim-skip, done-when
-    d1-tue-python-setup-and-first-programs/
-      README.md              that day's learn / do / plus, time options, checklist
-      jesse/                 your work goes in a folder with your name
-    ...
-    d5-sat-project-...       the week's project
-    d6-sun-weekly-review-... scorecard
-    d7-mon-...               checkpoint
-    papers/                  paper notes (from week 6)
-  ...
-  w20-portfolio-interviews-and-launch/
-dashboard/                   Cloudflare Worker + D1 dashboard (progress, heatmaps, streaks, edits)
-scripts/generate.py          rebuilds week READMEs and the dashboard from the curriculum
-CURRICULUM.md                one-page index of all 20 weeks
-```
+- **Browse the curriculum:** [weeks/](weeks/)
+- **Track your progress:** the dashboard (link coming soon). Sign up, pick your start date, tick off each day, submit your work, and see your streak and heatmap.
+- **Learn with friends:** add each other as buddies to see each other's progress and review each other's submissions.
 
-## Daily workflow
+## How it works
 
-1. Open the dashboard. It shows today's task and how long to clock (morning 09:30–12:30 or night 22:00–01:00).
-2. Open the day's folder (the dashboard links straight to it).
-3. Make a branch: `git switch -c w01-d1-<your-name>`.
-4. Work inside `weeks/<week>/<day>/<your-name>/`. Add a 3-line `notes.md`: what you learned, what broke, what's next.
-5. Push, open a pull request, and ask your buddy to review it.
-6. Tick the day on the dashboard and paste the PR or commit link as proof.
+| | |
+| --- | --- |
+| **20 weeks** | Foundations (1–5), robot software (6–10), manipulation (11–13), AI for robots (14–16), humanoid capstone (17–19), getting hired (20) |
+| **7 days a week** | 4 study days (3 h), a project day (5 h), a review day (1 h), a checkpoint (3 h) |
+| **Each day** | What to learn (with the best free resource), what to build, and a short extra task such as a LinkedIn post or interview practice |
+| **Each week** | Core, reference and optional resources; what to spend time on, skim and skip; a paper to read from week 6; a clear "done when" |
 
-Sunday: fill in the scorecard on the dashboard. Tuesday and Friday: LinkedIn post.
+## Start learning
 
-## Changing the plan
+1. **Fork this repo.** Your work goes in your fork, in each day's folder.
+2. **Make an account on the dashboard** and set your start date.
+3. Each day: open today's task, do it, push your code, tick it off, and submit the link.
 
-- **Small changes** (swap a tutorial for one day, add a task, add a resource): use **Edit** on the dashboard. Everyone sees it straight away.
-- **Permanent changes** (new week, different course, reorder): edit `curriculum/curriculum.json`, then run:
+You can also follow along with only the READMEs in [weeks/](weeks/). The dashboard just makes it easier to stay consistent.
 
-  ```bash
-  python3 scripts/generate.py
-  ```
+## Improve the curriculum
 
-  This refreshes the generated READMEs (files starting with the GENERATED marker) and rebuilds the dashboard. Your own files are never touched. Commit, push, and redeploy the dashboard.
+Robotics moves fast, and the curriculum should keep up. Everything lives in one file: [`curriculum/curriculum.json`](curriculum/curriculum.json).
 
-## Deploy the dashboard
+- **Spotted a dead link or a better course?** [Suggest a change](../../issues/new?template=curriculum.yml), or edit the JSON and open a pull request.
+- **Want to personalise it for yourself?** Use the dashboard. Your own tasks, resources and notes only change your view.
 
-Free on Cloudflare (Workers + D1). In `dashboard/`:
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Run the dashboard yourself
 
 ```bash
-npx wrangler login
-npx wrangler d1 create gcr-db            # paste the database_id into dashboard/wrangler.toml
-npx wrangler deploy
+cd dashboard
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_curriculum
+python manage.py createsuperuser   # this account can edit the official curriculum
+python manage.py runserver
 ```
 
-The first person to open the URL sets it up. Use **Invite** to copy the join link for everyone else.
-Optional: add `CLOUDFLARE_API_TOKEN` as a GitHub Actions secret and every push to `main` redeploys the dashboard.
+Host it for free with Render and Neon: see [docs/DEPLOY.md](docs/DEPLOY.md).
 
-## Rules we hold ourselves to
+## Repo layout
 
-- No zero days: on a bad day, 25 minutes and one commit.
-- The core algorithm each week is written by hand. AI tools are fine for boilerplate and debugging.
-- Every week ships something you can show: a plot, a number or a video.
-- One core course per topic. No tutorial-hopping.
+```
+curriculum/curriculum.json   the whole plan, in one file you can edit
+weeks/                       a README for every week and day (built from the JSON)
+dashboard/                   Django app: accounts, progress, submissions, resources
+docs/                        deploying, maintaining
+```
+
+## License
+
+Code: [MIT](LICENSE). Curriculum content (`curriculum/` and `weeks/`): [CC BY 4.0](curriculum/LICENSE.md). Share it, adapt it, credit it.
+
+Maintained by [@codejesse](https://github.com/codejesse) and contributors.

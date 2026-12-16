@@ -1,0 +1,16 @@
+{% extends "tracker/base.html" %}
+{% block title %}Weeks · Get Cracked Robotics{% endblock %}
+{% block content %}
+<div class="hero"><h1>{{ phases|length }} phases, foundations to hired</h1><p class="mute" style="margin:0">Each bar shows how much of that week each person has ticked off.</p></div>
+{% for ph in phases %}
+<div class="phase"><h2>{{ ph.name }}</h2>
+  {% for r in ph.weeks %}
+  <a class="wk {% if r.current %}cur{% endif %}" href="{{ r.week.get_absolute_url }}">
+    <span class="n">W{{ r.week.number }}</span>
+    <span><b>{{ r.week.title }}</b><br><span class="mute small">{{ r.start|date:"j M" }} · {{ r.week.fun_name }}{% if r.current %} · this week{% endif %}</span></span>
+    <span class="ppl">{% for u, pct in r.people %}<div><span>{{ u.username }}</span><span class="bar"><i style="width:{{ pct }}%"></i></span><span class="mute">{{ pct }}%</span></div>{% endfor %}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endfor %}
+{% endblock %}

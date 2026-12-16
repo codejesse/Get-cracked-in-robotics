@@ -1,0 +1,25 @@
+{% extends "tracker/base.html" %}
+{% block title %}Account · Get Cracked Robotics{% endblock %}
+{% block content %}
+<div class="hero"><h1>{{ user.username }}</h1></div>
+<div class="grid2">
+  <section class="card">
+    <h2>Your plan</h2>
+    <form method="post" class="stack" style="gap:10px;margin-top:10px">{% csrf_token %}<input type="hidden" name="form" value="profile">
+      {% for f in pform %}<div><label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% if f.help_text %}<div class="mute small">{{ f.help_text }}</div>{% endif %}{% for e in f.errors %}<div class="small" style="color:var(--acc)">{{ e }}</div>{% endfor %}</div>{% endfor %}
+      <button class="primary" type="submit">Save</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Buddies</h2>
+    <p class="mute small">Buddies see each other's progress, streaks and submissions. Both of you need to add each other.</p>
+    <form method="post" class="row">{% csrf_token %}<input type="hidden" name="form" value="buddy">{{ bform.username }}<button type="submit">Add</button></form>
+    {% for e in bform.username.errors %}<div class="small" style="color:var(--acc)">{{ e }}</div>{% endfor %}
+    <div class="list">
+      {% for u in mutual %}<form method="post" class="li">{% csrf_token %}<span><b>{{ u.username }}</b> <span class="tag status-approved">Buddy</span></span><button class="btn sm" name="remove" value="{{ u.pk }}">Remove</button></form>{% endfor %}
+      {% for u in pending_in %}<form method="post" class="li">{% csrf_token %}<input type="hidden" name="form" value="buddy"><input type="hidden" name="username" value="{{ u.username }}"><span><b>{{ u.username }}</b> wants to be buddies</span><button class="btn sm primary" type="submit">Accept</button></form>{% endfor %}
+      {% for u in pending_out %}<form method="post" class="li">{% csrf_token %}<span>{{ u.username }} <span class="tag">Waiting for them</span></span><button class="btn sm" name="remove" value="{{ u.pk }}">Cancel</button></form>{% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

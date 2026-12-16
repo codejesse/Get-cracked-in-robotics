@@ -1,0 +1,9 @@
+<div class="glance">
+  {% for p in people %}
+  <span class="person" title="{{ p.user.username }}: {{ p.percent }}% of the plan">
+    <span class="dot l{{ p.today_level }}">{% if p.today_level == 4 %}✓{% else %}{{ p.user.username|first|upper }}{% endif %}</span>
+    <b>{{ p.user.username }}{% if p.user == user %} (you){% endif %}</b>
+    <span class="mute">{% if p.today_level == 4 %}done today{% elif p.today_level %}in progress{% else %}not started{% endif %} · {{ p.streak }}-day streak · {{ p.percent }}%</span>
+  </span>
+  {% endfor %}
+</div>

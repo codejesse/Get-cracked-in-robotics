@@ -4,40 +4,21 @@ on:
   pull_request:
 
 jobs:
-  python:
+  dashboard:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dashboard
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install -r requirements-dev.txt
-      - run: pytest -q
-
-  cpp:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build every CMake project
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: dashboard/requirements.txt }
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: python manage.py test tracker
+      - name: Curriculum loads
+        run: python manage.py migrate --noinput -v0 && python manage.py seed_curriculum
+      - name: Week READMEs match curriculum.json
         run: |
-          set -e
-          for f in $(find weeks -name CMakeLists.txt -not -path "*/build/*"); do
-            d=$(dirname "$f")
-            # skip nested CMake subdirectories; build top-level projects only
-            if [ -f "$(dirname "$d")/CMakeLists.txt" ]; then continue; fi
-            echo "::group::$d"
-            cmake -S "$d" -B "$d/build" && cmake --build "$d/build" && (cd "$d/build" && ctest --output-on-failure || true)
-            echo "::endgroup::"
-          done
-
-  deploy-dashboard:
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    needs: python
-    runs-on: ubuntu-latest
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: Deploy (skipped until the CLOUDFLARE_API_TOKEN secret is set)
-        if: env.CLOUDFLARE_API_TOKEN != ''
-        working-directory: dashboard
-        run: npx wrangler@3 deploy
+          python manage.py render_readmes
+          git diff --exit-code -- ../weeks || (echo "Run 'python manage.py render_readmes' in dashboard/ and commit the result." && exit 1)

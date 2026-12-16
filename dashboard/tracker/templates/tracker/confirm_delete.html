@@ -1,0 +1,5 @@
+{% extends "tracker/base.html" %}
+{% block content %}
+<div class="card" style="max-width:560px"><h1 style="font-size:28px">Delete “{{ object }}”?</h1><p class="mute">This can't be undone.</p>
+<form method="post" class="row">{% csrf_token %}<button class="primary" type="submit">Delete</button><a class="btn" href="javascript:history.back()">Cancel</a></form></div>
+{% endblock %}

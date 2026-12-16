@@ -1,1459 +1,2246 @@
 {
- "R": {
-  "cs50p": [
-   "CS50P: Python (Harvard)",
-   "https://cs50.harvard.edu/python/"
-  ],
-  "ms": [
-   "MIT Missing Semester",
-   "https://missing.csail.mit.edu/"
-  ],
-  "atbs": [
-   "Automate the Boring Stuff",
-   "https://automatetheboringstuff.com/"
-  ],
-  "pydoc": [
-   "Official Python tutorial",
-   "https://docs.python.org/3/tutorial/"
-  ],
-  "np": [
-   "NumPy: absolute beginners",
-   "https://numpy.org/doc/stable/user/absolute_beginners.html"
-  ],
-  "mpl": [
-   "Matplotlib quick start",
-   "https://matplotlib.org/stable/users/explain/quick_start.html"
-  ],
-  "progit": [
-   "Pro Git book",
-   "https://git-scm.com/book/en/v2"
-  ],
-  "gha": [
-   "GitHub Actions quickstart",
-   "https://docs.github.com/en/actions/writing-workflows/quickstart"
-  ],
-  "cs50x": [
-   "CS50x: C weeks 1-5 (Harvard)",
-   "https://cs50.harvard.edu/x/"
-  ],
-  "beej": [
-   "Beej's Guide to C",
-   "https://beej.us/guide/bgc/"
-  ],
-  "gfgc": [
-   "GeeksforGeeks C pointers",
-   "https://www.geeksforgeeks.org/c/c-pointers/"
-  ],
-  "lcpp": [
-   "learncpp.com",
-   "https://www.learncpp.com/"
-  ],
-  "cmake": [
-   "CMake tutorial",
-   "https://cmake.org/cmake/help/latest/guide/tutorial/index.html"
-  ],
-  "gtest": [
-   "GoogleTest primer",
-   "https://google.github.io/googletest/primer.html"
-  ],
-  "cppref": [
-   "cppreference (lookup)",
-   "https://en.cppreference.com/"
-  ],
-  "b3": [
-   "3Blue1Brown: Essence of Linear Algebra",
-   "https://www.3blue1brown.com/topics/linear-algebra"
-  ],
-  "ra": [
-   "QUT Robot Academy (Peter Corke)",
-   "https://robotacademy.net.au"
-  ],
-  "rvc": [
-   "Corke, Robotics, Vision and Control (3rd ed.)",
-   "https://link.springer.com/book/10.1007/978-3-031-06469-2"
-  ],
-  "mml": [
-   "Mathematics for Machine Learning",
-   "https://mml-book.github.io/"
-  ],
-  "eigen": [
-   "Eigen getting started",
-   "https://eigen.tuxfamily.org/dox/GettingStarted.html"
-  ],
-  "neet": [
-   "NeetCode roadmap",
-   "https://neetcode.io/roadmap"
-  ],
-  "ros": [
-   "ROS 2 Jazzy tutorials",
-   "https://docs.ros.org/en/jazzy/Tutorials.html"
-  ],
-  "ar": [
-   "Articulated Robotics",
-   "https://articulatedrobotics.xyz/"
-  ],
-  "gz": [
-   "Gazebo Harmonic docs",
-   "https://gazebosim.org/docs/harmonic/getstarted/"
-  ],
-  "bd": [
-   "Brian Douglas: control videos",
-   "https://www.youtube.com/@BrianDouglas"
-  ],
-  "pyc": [
-   "python-control",
-   "https://python-control.readthedocs.io/"
-  ],
-  "mw": [
-   "MATLAB + Simulink Onramps (free)",
-   "https://matlabacademy.mathworks.com/"
-  ],
-  "kf": [
-   "Kalman and Bayesian Filters in Python",
-   "https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python"
-  ],
-  "cs": [
-   "Cyrill Stachniss: SLAM lectures",
-   "https://www.youtube.com/@CyrillStachniss"
-  ],
-  "rb": [
-   "Red Blob Games: A* explained",
-   "https://www.redblobgames.com/pathfinding/a-star/introduction.html"
-  ],
-  "pr": [
-   "PythonRobotics",
-   "https://github.com/AtsushiSakai/PythonRobotics"
-  ],
-  "nav": [
-   "Nav2 docs",
-   "https://docs.nav2.org/"
-  ],
-  "mr": [
-   "Modern Robotics (Lynch & Park)",
-   "https://hades.mech.northwestern.edu/index.php/Modern_Robotics"
-  ],
-  "rtb": [
-   "Robotics Toolbox for Python",
-   "https://github.com/petercorke/robotics-toolbox-python"
-  ],
-  "br": [
-   "Steve Brunton: Control Bootcamp",
-   "https://www.youtube.com/@Eigensteve"
-  ],
-  "ua": [
-   "Underactuated Robotics (Tedrake)",
-   "https://underactuated.csail.mit.edu/"
-  ],
-  "cv": [
-   "OpenCV tutorials",
-   "https://docs.opencv.org/4.x/d9/df8/tutorial_root.html"
-  ],
-  "mv": [
-   "MoveIt 2 tutorials",
-   "https://moveit.picknik.ai/main/index.html"
-  ],
-  "manip": [
-   "Robotic Manipulation (Tedrake)",
-   "https://manipulation.csail.mit.edu/"
-  ],
-  "ng": [
-   "Andrew Ng: ML Specialization (audit free)",
-   "https://www.coursera.org/specializations/machine-learning-introduction"
-  ],
-  "kp": [
-   "Karpathy: Zero to Hero",
-   "https://karpathy.ai/zero-to-hero.html"
-  ],
-  "pt": [
-   "PyTorch tutorials",
-   "https://pytorch.org/tutorials/"
-  ],
-  "b3nn": [
-   "3Blue1Brown: neural networks",
-   "https://www.3blue1brown.com/topics/neural-networks"
-  ],
-  "c231": [
-   "CS231n notes",
-   "https://cs231n.github.io/"
-  ],
-  "d2l": [
-   "Dive into Deep Learning",
-   "https://d2l.ai/"
-  ],
-  "onnx": [
-   "ONNX Runtime docs",
-   "https://onnxruntime.ai/docs/"
-  ],
-  "su": [
-   "OpenAI Spinning Up",
-   "https://spinningup.openai.com/"
-  ],
-  "mj": [
-   "MuJoCo docs",
-   "https://mujoco.readthedocs.io/"
-  ],
-  "sb3": [
-   "Stable-Baselines3",
-   "https://stable-baselines3.readthedocs.io/"
-  ],
-  "hfrl": [
-   "Hugging Face Deep RL course",
-   "https://huggingface.co/learn/deep-rl-course"
-  ],
-  "dxde": [
-   "DeepXDE (PINNs)",
-   "https://github.com/lululxvi/deepxde"
-  ],
-  "tih": [
-   "Tech Interview Handbook",
-   "https://www.techinterviewhandbook.org/"
-  ],
-  "lp": [
-   "Amazon Leadership Principles",
-   "https://www.amazon.jobs/content/en/our-workplace/leadership-principles"
+  "name": "Get Cracked Robotics",
+  "version": 1,
+  "license": "CC BY 4.0",
+  "about": "A 20-week path from programming foundations to job-ready robotics software engineering. Edit this file and open a pull request to improve it.",
+  "resources": {
+    "cs50p": {
+      "name": "CS50P: Python (Harvard)",
+      "url": "https://cs50.harvard.edu/python/"
+    },
+    "ms": {
+      "name": "MIT Missing Semester",
+      "url": "https://missing.csail.mit.edu/"
+    },
+    "atbs": {
+      "name": "Automate the Boring Stuff",
+      "url": "https://automatetheboringstuff.com/"
+    },
+    "pydoc": {
+      "name": "Official Python tutorial",
+      "url": "https://docs.python.org/3/tutorial/"
+    },
+    "np": {
+      "name": "NumPy: absolute beginners",
+      "url": "https://numpy.org/doc/stable/user/absolute_beginners.html"
+    },
+    "progit": {
+      "name": "Pro Git book",
+      "url": "https://git-scm.com/book/en/v2"
+    },
+    "mpl": {
+      "name": "Matplotlib quick start",
+      "url": "https://matplotlib.org/stable/users/explain/quick_start.html"
+    },
+    "gha": {
+      "name": "GitHub Actions quickstart",
+      "url": "https://docs.github.com/en/actions/writing-workflows/quickstart"
+    },
+    "cs50x": {
+      "name": "CS50x: C weeks 1-5 (Harvard)",
+      "url": "https://cs50.harvard.edu/x/"
+    },
+    "gfgc": {
+      "name": "GeeksforGeeks C pointers",
+      "url": "https://www.geeksforgeeks.org/c/c-pointers/"
+    },
+    "beej": {
+      "name": "Beej's Guide to C",
+      "url": "https://beej.us/guide/bgc/"
+    },
+    "lcpp": {
+      "name": "learncpp.com",
+      "url": "https://www.learncpp.com/"
+    },
+    "cmake": {
+      "name": "CMake tutorial",
+      "url": "https://cmake.org/cmake/help/latest/guide/tutorial/index.html"
+    },
+    "gtest": {
+      "name": "GoogleTest primer",
+      "url": "https://google.github.io/googletest/primer.html"
+    },
+    "cppref": {
+      "name": "cppreference (lookup)",
+      "url": "https://en.cppreference.com/"
+    },
+    "b3": {
+      "name": "3Blue1Brown: Essence of Linear Algebra",
+      "url": "https://www.3blue1brown.com/topics/linear-algebra"
+    },
+    "ra": {
+      "name": "QUT Robot Academy (Peter Corke)",
+      "url": "https://robotacademy.net.au"
+    },
+    "mml": {
+      "name": "Mathematics for Machine Learning",
+      "url": "https://mml-book.github.io/"
+    },
+    "rvc": {
+      "name": "Corke, Robotics, Vision and Control (3rd ed.)",
+      "url": "https://link.springer.com/book/10.1007/978-3-031-06469-2"
+    },
+    "eigen": {
+      "name": "Eigen getting started",
+      "url": "https://eigen.tuxfamily.org/dox/GettingStarted.html"
+    },
+    "ros": {
+      "name": "ROS 2 Jazzy tutorials",
+      "url": "https://docs.ros.org/en/jazzy/Tutorials.html"
+    },
+    "ar": {
+      "name": "Articulated Robotics",
+      "url": "https://articulatedrobotics.xyz/"
+    },
+    "gz": {
+      "name": "Gazebo Harmonic docs",
+      "url": "https://gazebosim.org/docs/harmonic/getstarted/"
+    },
+    "bd": {
+      "name": "Brian Douglas: control videos",
+      "url": "https://www.youtube.com/@BrianDouglas"
+    },
+    "pyc": {
+      "name": "python-control",
+      "url": "https://python-control.readthedocs.io/"
+    },
+    "mw": {
+      "name": "MATLAB + Simulink Onramps (free)",
+      "url": "https://matlabacademy.mathworks.com/"
+    },
+    "kf": {
+      "name": "Kalman and Bayesian Filters in Python",
+      "url": "https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python"
+    },
+    "cs": {
+      "name": "Cyrill Stachniss: SLAM lectures",
+      "url": "https://www.youtube.com/@CyrillStachniss"
+    },
+    "rb": {
+      "name": "Red Blob Games: A* explained",
+      "url": "https://www.redblobgames.com/pathfinding/a-star/introduction.html"
+    },
+    "nav": {
+      "name": "Nav2 docs",
+      "url": "https://docs.nav2.org/"
+    },
+    "pr": {
+      "name": "PythonRobotics",
+      "url": "https://github.com/AtsushiSakai/PythonRobotics"
+    },
+    "rtb": {
+      "name": "Robotics Toolbox for Python",
+      "url": "https://github.com/petercorke/robotics-toolbox-python"
+    },
+    "mr": {
+      "name": "Modern Robotics (Lynch & Park)",
+      "url": "https://hades.mech.northwestern.edu/index.php/Modern_Robotics"
+    },
+    "br": {
+      "name": "Steve Brunton: Control Bootcamp",
+      "url": "https://www.youtube.com/@Eigensteve"
+    },
+    "ua": {
+      "name": "Underactuated Robotics (Tedrake)",
+      "url": "https://underactuated.csail.mit.edu/"
+    },
+    "cv": {
+      "name": "OpenCV tutorials",
+      "url": "https://docs.opencv.org/4.x/d9/df8/tutorial_root.html"
+    },
+    "mv": {
+      "name": "MoveIt 2 tutorials",
+      "url": "https://moveit.picknik.ai/main/index.html"
+    },
+    "manip": {
+      "name": "Robotic Manipulation (Tedrake)",
+      "url": "https://manipulation.csail.mit.edu/"
+    },
+    "ng": {
+      "name": "Andrew Ng: ML Specialization (audit free)",
+      "url": "https://www.coursera.org/specializations/machine-learning-introduction"
+    },
+    "kp": {
+      "name": "Karpathy: Zero to Hero",
+      "url": "https://karpathy.ai/zero-to-hero.html"
+    },
+    "pt": {
+      "name": "PyTorch tutorials",
+      "url": "https://pytorch.org/tutorials/"
+    },
+    "b3nn": {
+      "name": "3Blue1Brown: neural networks",
+      "url": "https://www.3blue1brown.com/topics/neural-networks"
+    },
+    "c231": {
+      "name": "CS231n notes",
+      "url": "https://cs231n.github.io/"
+    },
+    "d2l": {
+      "name": "Dive into Deep Learning",
+      "url": "https://d2l.ai/"
+    },
+    "onnx": {
+      "name": "ONNX Runtime docs",
+      "url": "https://onnxruntime.ai/docs/"
+    },
+    "su": {
+      "name": "OpenAI Spinning Up",
+      "url": "https://spinningup.openai.com/"
+    },
+    "mj": {
+      "name": "MuJoCo docs",
+      "url": "https://mujoco.readthedocs.io/"
+    },
+    "hfrl": {
+      "name": "Hugging Face Deep RL course",
+      "url": "https://huggingface.co/learn/deep-rl-course"
+    },
+    "dxde": {
+      "name": "DeepXDE (PINNs)",
+      "url": "https://github.com/lululxvi/deepxde"
+    },
+    "sb3": {
+      "name": "Stable-Baselines3",
+      "url": "https://stable-baselines3.readthedocs.io/"
+    },
+    "neet": {
+      "name": "NeetCode roadmap",
+      "url": "https://neetcode.io/roadmap"
+    },
+    "tih": {
+      "name": "Tech Interview Handbook",
+      "url": "https://www.techinterviewhandbook.org/"
+    },
+    "lp": {
+      "name": "Amazon Leadership Principles",
+      "url": "https://www.amazon.jobs/content/en/our-workplace/leadership-principles"
+    }
+  },
+  "weeks": [
+    {
+      "number": 1,
+      "title": "Python fundamentals",
+      "fun_name": "Speak Python",
+      "short": "Python",
+      "phase": "Foundations",
+      "why": "Python is the glue of every robotics team: tooling, ML, prototypes. Intern listings ask for one language done properly, plus data structures and OOP.",
+      "done_when": "Robot log analyser on GitHub with tests and a plot",
+      "outcomes": "Write, test and structure Python programs; work from the terminal; read data and plot it",
+      "spend": "CS50P problem sets: doing them is the learning",
+      "skim": "CS50P regex lecture",
+      "skip": "Web frameworks, async, packaging rabbit holes",
+      "paper": {
+        "title": "",
+        "url": ""
+      },
+      "resources": {
+        "core": [
+          "cs50p",
+          "ms"
+        ],
+        "reference": [],
+        "optional": [
+          "atbs",
+          "pydoc"
+        ]
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "Python: setup and first programs",
+          "kind": "day",
+          "hours": 3,
+          "learn": "CS50P Lecture 0: functions and variables",
+          "do": "Install Python 3.12, VS Code and Git (Homebrew). Create the shared GitHub repo get-cracked-robotics. Solve CS50P Problem Set 0 and push it.",
+          "plus": "LinkedIn kick-off post: you're starting a 20-week robotics plan",
+          "folder": "weeks/w01-python-fundamentals/d1-python-setup-and-first-programs"
+        },
+        {
+          "position": 2,
+          "title": "Python: conditionals and loops",
+          "kind": "day",
+          "hours": 3,
+          "learn": "CS50P Lectures 1 and 2",
+          "do": "Problem Sets 1 and 2. Write a script that prints a robot's grid path from moves like N, E, S, W.",
+          "plus": "",
+          "folder": "weeks/w01-python-fundamentals/d2-python-conditionals-and-loops"
+        },
+        {
+          "position": 3,
+          "title": "Python: exceptions, libraries and files",
+          "kind": "day",
+          "hours": 3,
+          "learn": "CS50P Lectures 3, 4 and 6",
+          "do": "Problem Set 3. Write a parser for a CSV robot log (t, x, y) that computes distance travelled and average speed.",
+          "plus": "",
+          "folder": "weeks/w01-python-fundamentals/d3-python-exceptions-libraries-and-files"
+        },
+        {
+          "position": 4,
+          "title": "Python: unit tests and the shell",
+          "kind": "day",
+          "hours": 3,
+          "learn": "CS50P Lecture 5 + Missing Semester Lecture 1 (the shell)",
+          "do": "Write pytest tests for your log parser. Do everything from the terminal today.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w01-python-fundamentals/d4-python-unit-tests-and-the-shell"
+        },
+        {
+          "position": 5,
+          "title": "Project: robot log analyser",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "A command-line tool that loads a CSV of robot poses, computes distance, speed and stop times, plots the path with Matplotlib, has passing tests and a README with a screenshot.",
+          "plus": "",
+          "folder": "weeks/w01-python-fundamentals/d5-project-robot-log-analyser"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w01-python-fundamentals/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "Python: object-oriented programming",
+          "kind": "day",
+          "hours": 3,
+          "learn": "CS50P Lecture 8: classes and objects",
+          "do": "Refactor the analyser into Pose and Trajectory classes. Explain lists vs dicts vs classes to each other in 5 minutes.",
+          "plus": "",
+          "folder": "weeks/w01-python-fundamentals/d7-python-object-oriented-programming"
+        }
+      ],
+      "project": "A command-line tool that loads a CSV of robot poses, computes distance, speed and stop times, plots the path with Matplotlib, has passing tests and a README with a screenshot."
+    },
+    {
+      "number": 2,
+      "title": "Linux, Git and NumPy",
+      "fun_name": "Terminal and arrays",
+      "short": "Linux/Git",
+      "phase": "Foundations",
+      "why": "Every robotics job runs on Linux and Git. NumPy is how robotics maths is written in Python.",
+      "done_when": "Animated robot GIF and a green CI badge",
+      "outcomes": "Script the terminal, collaborate through Git, vectorise with NumPy, plot and animate",
+      "spend": "Git branching, pull requests, NumPy vectorisation",
+      "skim": "Vim beyond the basics",
+      "skip": "Fancy shell themes and dotfile tinkering",
+      "paper": {
+        "title": "",
+        "url": ""
+      },
+      "resources": {
+        "core": [
+          "ms",
+          "np"
+        ],
+        "reference": [],
+        "optional": [
+          "progit",
+          "mpl",
+          "gha"
+        ]
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "Linux: shell scripting",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Missing Semester Lecture 2 (shell tools and scripting)",
+          "do": "Write a bash script that creates a project folder, Python virtual environment and Git repo in one command.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w02-linux-git-and-numpy/d1-linux-shell-scripting"
+        },
+        {
+          "position": 2,
+          "title": "Git: branches, merges and pull requests",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Missing Semester Lecture 6 (version control) + Pro Git chapter 3",
+          "do": "Make a merge conflict on purpose with your buddy, resolve it, then review each other's pull request.",
+          "plus": "",
+          "folder": "weeks/w02-linux-git-and-numpy/d2-git-branches-merges-and-pull-requests"
+        },
+        {
+          "position": 3,
+          "title": "NumPy: arrays and vectorisation",
+          "kind": "day",
+          "hours": 3,
+          "learn": "NumPy absolute beginners guide",
+          "do": "Rewrite your log analyser's maths with NumPy arrays and no loops. Time both versions.",
+          "plus": "",
+          "folder": "weeks/w02-linux-git-and-numpy/d3-numpy-arrays-and-vectorisation"
+        },
+        {
+          "position": 4,
+          "title": "Matplotlib: plotting and animation (Christmas: optional)",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Matplotlib quick start",
+          "do": "Animate your robot's path from the log file.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w02-linux-git-and-numpy/d4-matplotlib-plotting-and-animation-christ"
+        },
+        {
+          "position": 5,
+          "title": "Project: differential-drive robot simulator",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "Simulate a two-wheeled robot in NumPy from wheel speeds (v, w to x, y, heading), animate it and export a GIF.",
+          "plus": "",
+          "folder": "weeks/w02-linux-git-and-numpy/d5-project-differential-drive-robot-simulat"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w02-linux-git-and-numpy/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "Git + CI: tidy and automate",
+          "kind": "day",
+          "hours": 3,
+          "learn": "GitHub Actions quickstart",
+          "do": "Add README, requirements.txt and a GitHub Actions workflow that runs your tests on every push.",
+          "plus": "",
+          "folder": "weeks/w02-linux-git-and-numpy/d7-git-ci-tidy-and-automate"
+        }
+      ],
+      "project": "Simulate a two-wheeled robot in NumPy from wheel speeds (v, w to x, y, heading), animate it and export a GIF."
+    },
+    {
+      "number": 3,
+      "title": "C fundamentals",
+      "fun_name": "Talk to the metal",
+      "short": "C",
+      "phase": "Foundations",
+      "why": "C teaches memory and pointers, which C++, embedded robotics and real-time code all depend on. One week is enough.",
+      "done_when": "Ring buffer repo with tests",
+      "outcomes": "Compile C, use pointers and memory safely, build data structures, reason about Big-O",
+      "spend": "Pointers, memory, structs",
+      "skim": "printf and string formatting trivia",
+      "skip": "C standard trivia, writing your own allocator",
+      "paper": {
+        "title": "",
+        "url": ""
+      },
+      "resources": {
+        "core": [
+          "cs50x"
+        ],
+        "reference": [
+          "beej"
+        ],
+        "optional": [
+          "gfgc"
+        ]
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "C: syntax and compiling",
+          "kind": "day",
+          "hours": 3,
+          "learn": "CS50x Week 1",
+          "do": "Compile with gcc from the terminal. Write a small units converter and a Makefile.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w03-c-fundamentals/d1-c-syntax-and-compiling"
+        },
+        {
+          "position": 2,
+          "title": "C: arrays and algorithms",
+          "kind": "day",
+          "hours": 3,
+          "learn": "CS50x Weeks 2 and 3",
+          "do": "Implement binary search and merge sort; count steps and explain Big-O.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w03-c-fundamentals/d2-c-arrays-and-algorithms"
+        },
+        {
+          "position": 3,
+          "title": "C: memory and pointers",
+          "kind": "day",
+          "hours": 3,
+          "learn": "CS50x Week 4",
+          "do": "Pointer exercises, malloc and free. Find a bug with AddressSanitizer.",
+          "plus": "",
+          "folder": "weeks/w03-c-fundamentals/d3-c-memory-and-pointers"
+        },
+        {
+          "position": 4,
+          "title": "C: data structures",
+          "kind": "day",
+          "hours": 3,
+          "learn": "CS50x Week 5",
+          "do": "Write a linked list and a small hash table in C.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w03-c-fundamentals/d4-c-data-structures"
+        },
+        {
+          "position": 5,
+          "title": "Project: sensor ring buffer in C",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "A fixed-size ring buffer for IMU readings: struct, push, pop, moving average, unit tests, Makefile.",
+          "plus": "",
+          "folder": "weeks/w03-c-fundamentals/d5-project-sensor-ring-buffer-in-c"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w03-c-fundamentals/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "C: memory checkpoint + start interview practice",
+          "kind": "day",
+          "hours": 3,
+          "learn": "NeetCode roadmap: arrays and hashing",
+          "do": "Draw stack vs heap for your linked list and explain it. Solve 3 NeetCode problems in Python.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w03-c-fundamentals/d7-c-memory-checkpoint-start-interview-prac"
+        }
+      ],
+      "project": "A fixed-size ring buffer for IMU readings: struct, push, pop, moving average, unit tests, Makefile."
+    },
+    {
+      "number": 4,
+      "title": "C++ fundamentals",
+      "fun_name": "C++ without fear",
+      "short": "C++",
+      "phase": "Foundations",
+      "why": "C++ is the main language of robot software: ROS 2 nodes, control loops, perception pipelines.",
+      "done_when": "geom2d library with tests in CI",
+      "outcomes": "Write modern C++ with classes, STL and smart pointers; build with CMake; test with GoogleTest",
+      "spend": "Classes, RAII, references, STL containers, smart pointers, CMake",
+      "skim": "Operator overloading details",
+      "skip": "Template metaprogramming, multiple inheritance",
+      "paper": {
+        "title": "",
+        "url": ""
+      },
+      "resources": {
+        "core": [
+          "lcpp",
+          "cmake"
+        ],
+        "reference": [
+          "gtest",
+          "cppref"
+        ],
+        "optional": []
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "C++: from C to C++",
+          "kind": "day",
+          "hours": 3,
+          "learn": "learncpp.com chapters 1-12 (skim fast, you know C now)",
+          "do": "Port your ring buffer to a C++ class.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w04-cpp-fundamentals/d1-cpp-from-c-to-cpp"
+        },
+        {
+          "position": 2,
+          "title": "C++: classes and RAII",
+          "kind": "day",
+          "hours": 3,
+          "learn": "learncpp.com chapters on classes and constructors",
+          "do": "Write Pose2D and Vector2D classes with operators and const-correct methods.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w04-cpp-fundamentals/d2-cpp-classes-and-raii"
+        },
+        {
+          "position": 3,
+          "title": "C++: STL and smart pointers",
+          "kind": "day",
+          "hours": 3,
+          "learn": "learncpp.com: std::vector, std::array, unique_ptr, move semantics",
+          "do": "A Trajectory class built on std::vector of Pose2D, with no raw new or delete.",
+          "plus": "",
+          "folder": "weeks/w04-cpp-fundamentals/d3-cpp-stl-and-smart-pointers"
+        },
+        {
+          "position": 4,
+          "title": "C++: CMake and unit tests",
+          "kind": "day",
+          "hours": 3,
+          "learn": "CMake tutorial steps 1-3 + GoogleTest primer",
+          "do": "A CMake project with a library target and a test target.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w04-cpp-fundamentals/d4-cpp-cmake-and-unit-tests"
+        },
+        {
+          "position": 5,
+          "title": "Project: C++ geometry library",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "geom2d: Vector2D, Pose2D and Trajectory with compose and inverse, built with CMake, tested with GoogleTest, run in GitHub Actions. You reuse this later.",
+          "plus": "",
+          "folder": "weeks/w04-cpp-fundamentals/d5-project-cpp-geometry-library"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w04-cpp-fundamentals/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "C++: checkpoint",
+          "kind": "day",
+          "hours": 3,
+          "learn": "learncpp.com review of references vs pointers",
+          "do": "Explain RAII, references vs pointers and unique_ptr. Solve 3 NeetCode two-pointer problems in C++.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w04-cpp-fundamentals/d7-cpp-checkpoint"
+        }
+      ],
+      "project": "geom2d: Vector2D, Pose2D and Trajectory with compose and inverse, built with CMake, tested with GoogleTest, run in GitHub Actions. You reuse this later."
+    },
+    {
+      "number": 5,
+      "title": "Maths for robotics: vectors, matrices, transforms",
+      "fun_name": "See the matrix",
+      "short": "Maths",
+      "phase": "Foundations",
+      "why": "Every robot frame, camera and joint is a transform. Get this right and the rest of robotics makes sense.",
+      "done_when": "Frames visualiser and SE(3) in C++",
+      "outcomes": "Use rotation matrices, homogeneous transforms and quaternions; move points between frames",
+      "spend": "Rotation matrices, homogeneous transforms, frames",
+      "skim": "Eigenvalues (you need them for control later)",
+      "skip": "Proofs",
+      "paper": {
+        "title": "",
+        "url": ""
+      },
+      "resources": {
+        "core": [
+          "b3",
+          "ra"
+        ],
+        "reference": [
+          "rvc",
+          "eigen"
+        ],
+        "optional": [
+          "mml"
+        ]
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "Maths: vectors and matrices",
+          "kind": "day",
+          "hours": 3,
+          "learn": "3Blue1Brown linear algebra episodes 1-4",
+          "do": "Write matrix multiplication by hand in Python and check it against NumPy.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w05-maths-for-robotics-vectors-matrices-transforms/d1-maths-vectors-and-matrices"
+        },
+        {
+          "position": 2,
+          "title": "Maths: 2D rotations and transforms",
+          "kind": "day",
+          "hours": 3,
+          "learn": "3Blue1Brown episodes 5-9 + Robot Academy 2D geometry + Corke RVC ch. 2 (2D)",
+          "do": "SE(2) transforms in Python: compose, invert, plot frames.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w05-maths-for-robotics-vectors-matrices-transforms/d2-maths-2d-rotations-and-transforms"
+        },
+        {
+          "position": 3,
+          "title": "Maths: 3D rotations and quaternions",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Robot Academy 3D geometry + Corke RVC ch. 2 (3D)",
+          "do": "Plot 3D frames; show gimbal lock with Euler angles; convert to quaternions.",
+          "plus": "Send 2 job applications",
+          "folder": "weeks/w05-maths-for-robotics-vectors-matrices-transforms/d3-maths-3d-rotations-and-quaternions"
+        },
+        {
+          "position": 4,
+          "title": "C++: transforms with Eigen",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Eigen getting started",
+          "do": "Add SE(2) and SE(3) to geom2d with Eigen; test against your Python results.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w05-maths-for-robotics-vectors-matrices-transforms/d4-cpp-transforms-with-eigen"
+        },
+        {
+          "position": 5,
+          "title": "Project: frames visualiser",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "An interactive tool: a chain of frames (base, arm, camera), sliders change angles, and it shows each frame and what the camera sees.",
+          "plus": "",
+          "folder": "weeks/w05-maths-for-robotics-vectors-matrices-transforms/d5-project-frames-visualiser"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w05-maths-for-robotics-vectors-matrices-transforms/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "Maths: checkpoint",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Your own notes",
+          "do": "Derive a 2D rotation matrix and a homogeneous transform on paper without notes. Solve 3 NeetCode stack problems.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w05-maths-for-robotics-vectors-matrices-transforms/d7-maths-checkpoint"
+        }
+      ],
+      "project": "An interactive tool: a chain of frames (base, arm, camera), sliders change angles, and it shows each frame and what the camera sees."
+    },
+    {
+      "number": 6,
+      "title": "ROS 2 core",
+      "fun_name": "Robots that talk",
+      "short": "ROS 2",
+      "phase": "Robot software",
+      "why": "ROS 2 is the standard middleware in UK robotics listings. From here on, every build runs on it.",
+      "done_when": "Click-to-drive demo GIF",
+      "outcomes": "Build, launch and debug ROS 2 packages in Python and C++; use tf2 and rosbag",
+      "spend": "Nodes, topics, services, actions, parameters, launch, tf2",
+      "skim": "DDS internals",
+      "skip": "ROS 1 (anything with catkin or roscore)",
+      "paper": {
+        "title": "Macenski et al. 2022, Robot Operating System 2",
+        "url": "https://arxiv.org/abs/2211.07752"
+      },
+      "resources": {
+        "core": [
+          "ros"
+        ],
+        "reference": [
+          "ar"
+        ],
+        "optional": []
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "ROS 2: install and command-line tools",
+          "kind": "day",
+          "hours": 3,
+          "learn": "ROS 2 Jazzy tutorials: CLI tools (turtlesim, nodes, topics, services, parameters, actions, launch, rosbag)",
+          "do": "Set up an Ubuntu 24.04 VM in UTM on your Mac with ROS 2 Jazzy. Complete every CLI tutorial.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w06-ros-2-core/d1-ros-2-install-and-command-line-tools"
+        },
+        {
+          "position": 2,
+          "title": "ROS 2: Python nodes + paper",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Paper of the week (3-pass read) + tutorials: publisher, subscriber, service and client in Python",
+          "do": "Write a keyboard teleop node for turtlesim.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w06-ros-2-core/d2-ros-2-python-nodes-paper"
+        },
+        {
+          "position": 3,
+          "title": "ROS 2: C++ nodes and custom messages",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Tutorials: C++ publisher and subscriber, custom msg and srv, parameters",
+          "do": "Rewrite your nodes in C++ using geom2d.",
+          "plus": "Send 2 job applications",
+          "folder": "weeks/w06-ros-2-core/d3-ros-2-cpp-nodes-and-custom-messages"
+        },
+        {
+          "position": 4,
+          "title": "ROS 2: launch files and tf2",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Tutorials: launch files and tf2 (broadcaster, listener)",
+          "do": "Two turtles: one follows the other using tf2.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w06-ros-2-core/d4-ros-2-launch-files-and-tf2"
+        },
+        {
+          "position": 5,
+          "title": "Project: click-to-drive turtle",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "A C++ GoToPose action server and Python client: click a point in RViz and the turtle drives there. Record and replay it with rosbag.",
+          "plus": "",
+          "folder": "weeks/w06-ros-2-core/d5-project-click-to-drive-turtle"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w06-ros-2-core/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "ROS 2: checkpoint",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Your own notes",
+          "do": "Draw the node graph from memory. Explain when to use a topic, service or action.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w06-ros-2-core/d7-ros-2-checkpoint"
+        }
+      ],
+      "project": "A C++ GoToPose action server and Python client: click a point in RViz and the turtle drives there. Record and replay it with rosbag."
+    },
+    {
+      "number": 7,
+      "title": "Robot modelling and simulation: URDF and Gazebo",
+      "fun_name": "Build a robot from nothing",
+      "short": "Sim",
+      "phase": "Robot software",
+      "why": "Simulation is where robotics software gets built and tested before hardware.",
+      "done_when": "docker run shows your robot in your room with sensors",
+      "outcomes": "Model robots in URDF, simulate sensors in Gazebo, containerise a robotics stack",
+      "spend": "URDF and xacro, sensors, ros_gz_bridge",
+      "skim": "CAD (simple shapes in Onshape or FreeCAD are enough)",
+      "skip": "Photoreal rendering, Gazebo Classic",
+      "paper": {
+        "title": "Koenig and Howard 2004, Gazebo design paradigms",
+        "url": ""
+      },
+      "resources": {
+        "core": [
+          "ar",
+          "gz"
+        ],
+        "reference": [
+          "rvc"
+        ],
+        "optional": []
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "URDF and xacro",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Articulated Robotics: URDF episodes",
+          "do": "Write a URDF for a two-wheeled robot and view it in RViz.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w07-robot-modelling-and-simulation-urdf-and-gazebo/d1-urdf-and-xacro"
+        },
+        {
+          "position": 2,
+          "title": "Gazebo: spawn and drive + paper",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Paper of the week + Gazebo Harmonic get-started",
+          "do": "Spawn your robot in Gazebo and drive it with teleop through ros_gz_bridge.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w07-robot-modelling-and-simulation-urdf-and-gazebo/d2-gazebo-spawn-and-drive-paper"
+        },
+        {
+          "position": 3,
+          "title": "Simulated sensors",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Articulated Robotics: lidar and camera episodes",
+          "do": "Add a lidar, camera and IMU and see them in RViz.",
+          "plus": "Send 2 job applications",
+          "folder": "weeks/w07-robot-modelling-and-simulation-urdf-and-gazebo/d3-simulated-sensors"
+        },
+        {
+          "position": 4,
+          "title": "Gazebo worlds",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Gazebo docs: building worlds (SDF)",
+          "do": "Measure your room and build it as a Gazebo world.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w07-robot-modelling-and-simulation-urdf-and-gazebo/d4-gazebo-worlds"
+        },
+        {
+          "position": 5,
+          "title": "Project P1 starts: your robot in your room",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "Give the robot a simple CAD look, compute its inertias, add all sensors, and package it in Docker so your buddy runs it with one command.",
+          "plus": "",
+          "folder": "weeks/w07-robot-modelling-and-simulation-urdf-and-gazebo/d5-project-p1-starts-your-robot-in-your-roo"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w07-robot-modelling-and-simulation-urdf-and-gazebo/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "Simulation: checkpoint",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Corke RVC ch. 4 (mobile robot vehicles) as reference",
+          "do": "Explain URDF vs SDF and what inertia values do in a simulator.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w07-robot-modelling-and-simulation-urdf-and-gazebo/d7-simulation-checkpoint"
+        }
+      ],
+      "project": "Give the robot a simple CAD look, compute its inertias, add all sensors, and package it in Docker so your buddy runs it with one command."
+    },
+    {
+      "number": 8,
+      "title": "Control I: PID control",
+      "fun_name": "Make it drive smooth",
+      "short": "PID",
+      "phase": "Robot software",
+      "why": "Control is how robots actually move. UK control roles ask for PID, state estimation and MPC.",
+      "done_when": "PID showdown video with metrics",
+      "outcomes": "Tune and justify a PID, use ros2_control, drive a robot to a goal",
+      "spend": "Tuning by experiment and plotting step responses",
+      "skim": "Laplace transform maths",
+      "skip": "Bode and Nyquist proofs",
+      "paper": {
+        "title": "Åström and Hägglund 2001, The future of PID control",
+        "url": ""
+      },
+      "resources": {
+        "core": [
+          "bd",
+          "pyc"
+        ],
+        "reference": [
+          "rvc"
+        ],
+        "optional": [
+          "mw"
+        ]
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "Control: PID intuition",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Brian Douglas: Understanding PID Control",
+          "do": "PID in Python on a simulated motor (first-order model); plot step responses for different gains.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w08-control-i-pid-control/d1-control-pid-intuition"
+        },
+        {
+          "position": 2,
+          "title": "Control: windup and filtering + paper",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Paper of the week",
+          "do": "Add anti-windup and a derivative filter; show the difference on plots.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w08-control-i-pid-control/d2-control-windup-and-filtering-paper"
+        },
+        {
+          "position": 3,
+          "title": "Control: ros2_control",
+          "kind": "day",
+          "hours": 3,
+          "learn": "ros2_control docs + Articulated Robotics ros2_control episode",
+          "do": "Run the diff_drive_controller on your robot.",
+          "plus": "Send 2 job applications",
+          "folder": "weeks/w08-control-i-pid-control/d3-control-ros2-control"
+        },
+        {
+          "position": 4,
+          "title": "Control: driving to a goal",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Corke RVC ch. 4: moving to a point and a pose",
+          "do": "A C++ node that drives your robot to a goal pose with your PID.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w08-control-i-pid-control/d4-control-driving-to-a-goal"
+        },
+        {
+          "position": 5,
+          "title": "Project: PID tuning showdown",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "Three tunings side by side (bad, Ziegler-Nichols, hand-tuned) on your robot, with a metrics table (rise time, overshoot, settling time) and a video.",
+          "plus": "",
+          "folder": "weeks/w08-control-i-pid-control/d5-project-pid-tuning-showdown"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w08-control-i-pid-control/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "Control: checkpoint",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Optional: MATLAB and Simulink Onramps",
+          "do": "Explain P, I and D with a sketch, and explain integral windup.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w08-control-i-pid-control/d7-control-checkpoint"
+        }
+      ],
+      "project": "Three tunings side by side (bad, Ziegler-Nichols, hand-tuned) on your robot, with a metrics table (rise time, overshoot, settling time) and a video."
+    },
+    {
+      "number": 9,
+      "title": "State estimation: Kalman filters and SLAM",
+      "fun_name": "Where am I?",
+      "short": "Kalman",
+      "phase": "Robot software",
+      "why": "Localisation and sensor fusion are core skills in autonomous vehicle and warehouse robot roles.",
+      "done_when": "Error plot and relocalisation video",
+      "outcomes": "Derive and tune a Kalman filter and EKF; build and use maps",
+      "spend": "Writing a Kalman filter and EKF yourself",
+      "skim": "Particle filter maths",
+      "skip": "Writing your own full SLAM back end",
+      "paper": {
+        "title": "Durrant-Whyte and Bailey 2006, SLAM Part I",
+        "url": ""
+      },
+      "resources": {
+        "core": [
+          "kf"
+        ],
+        "reference": [
+          "rvc",
+          "cs"
+        ],
+        "optional": []
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "Estimation: Bayes and the 1D Kalman filter",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Kalman and Bayesian Filters in Python chapters 1-4",
+          "do": "A 1D Kalman filter tracking a noisy position.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w09-state-estimation-kalman-filters-and-slam/d1-estimation-bayes-and-the-1d-kalman-filte"
+        },
+        {
+          "position": 2,
+          "title": "Estimation: multivariate Kalman filter + paper",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Chapters 5-8 + paper of the week",
+          "do": "A 2D Kalman filter on your robot's odometry.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w09-state-estimation-kalman-filters-and-slam/d2-estimation-multivariate-kalman-filter-pa"
+        },
+        {
+          "position": 3,
+          "title": "Estimation: the extended Kalman filter",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Corke RVC ch. 6: EKF localisation",
+          "do": "An EKF in C++ fusing wheel odometry and IMU.",
+          "plus": "Send 2 job applications",
+          "folder": "weeks/w09-state-estimation-kalman-filters-and-slam/d3-estimation-the-extended-kalman-filter"
+        },
+        {
+          "position": 4,
+          "title": "SLAM: mapping with SLAM Toolbox",
+          "kind": "day",
+          "hours": 3,
+          "learn": "SLAM Toolbox docs + Cyrill Stachniss SLAM intro",
+          "do": "Map your room world and save the map.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w09-state-estimation-kalman-filters-and-slam/d4-slam-mapping-with-slam-toolbox"
+        },
+        {
+          "position": 5,
+          "title": "Project: kidnapped robot",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "Plot your EKF vs robot_localization vs ground truth. Then teleport the robot and relocalise it with AMCL on your map. Record a video.",
+          "plus": "",
+          "folder": "weeks/w09-state-estimation-kalman-filters-and-slam/d5-project-kidnapped-robot"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w09-state-estimation-kalman-filters-and-slam/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "Estimation: checkpoint",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Your own notes",
+          "do": "Explain predict and update, and what Q and R do.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w09-state-estimation-kalman-filters-and-slam/d7-estimation-checkpoint"
+        }
+      ],
+      "project": "Plot your EKF vs robot_localization vs ground truth. Then teleport the robot and relocalise it with AMCL on your map. Record a video."
+    },
+    {
+      "number": 10,
+      "title": "Path planning and navigation with Nav2",
+      "fun_name": "Go there, avoid that",
+      "short": "Nav2",
+      "phase": "Robot software",
+      "why": "Navigation is the heart of mobile robots in warehouses, hospitals and delivery.",
+      "done_when": "P1 complete: video, README, CI",
+      "outcomes": "Implement and compare planners; configure and extend Nav2",
+      "spend": "A* by hand, costmaps",
+      "skim": "Behaviour tree internals",
+      "skip": "Writing your own local planner",
+      "paper": {
+        "title": "Macenski et al. 2020, The Marathon 2",
+        "url": "https://arxiv.org/abs/2003.00368"
+      },
+      "resources": {
+        "core": [
+          "rb",
+          "nav"
+        ],
+        "reference": [
+          "pr",
+          "rvc"
+        ],
+        "optional": []
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "Planning: graph search and A*",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Red Blob Games A* + PythonRobotics",
+          "do": "Dijkstra and A* in Python on a grid, with expansions visualised.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w10-path-planning-and-navigation-with-nav2/d1-planning-graph-search-and-a"
+        },
+        {
+          "position": 2,
+          "title": "Navigation: Nav2 + paper",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Paper of the week + Nav2 getting started",
+          "do": "Nav2 running on your robot with your saved map.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w10-path-planning-and-navigation-with-nav2/d2-navigation-nav2-paper"
+        },
+        {
+          "position": 3,
+          "title": "Planning: A* in C++ as a Nav2 plugin",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Nav2 docs: writing a planner plugin",
+          "do": "Your A* as a Nav2 planner plugin, benchmarked against NavFn.",
+          "plus": "Send 2 job applications",
+          "folder": "weeks/w10-path-planning-and-navigation-with-nav2/d3-planning-a-in-cpp-as-a-nav2-plugin"
+        },
+        {
+          "position": 4,
+          "title": "Navigation: named goals",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Nav2 docs: waypoint follower",
+          "do": "Label places on the map (kitchen, door) and send 'go to kitchen'.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w10-path-planning-and-navigation-with-nav2/d4-navigation-named-goals"
+        },
+        {
+          "position": 5,
+          "title": "Project P1 done: autonomous mobile robot",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "README with an architecture diagram and a demo video: the robot maps your room, then goes to named places. Optional extra: show its plan as an AR overlay with Foxglove.",
+          "plus": "",
+          "folder": "weeks/w10-path-planning-and-navigation-with-nav2/d5-project-p1-done-autonomous-mobile-robot"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w10-path-planning-and-navigation-with-nav2/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "Navigation: mock interview",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Your own notes",
+          "do": "Take turns on 'design a navigation stack for a warehouse robot' (15 minutes each).",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w10-path-planning-and-navigation-with-nav2/d7-navigation-mock-interview"
+        }
+      ],
+      "project": "README with an architecture diagram and a demo video: the robot maps your room, then goes to named places. Optional extra: show its plan as an AR overlay with Foxglove."
+    },
+    {
+      "number": 11,
+      "title": "Robot arm kinematics",
+      "fun_name": "Arms that reach",
+      "short": "Kinematics",
+      "phase": "Manipulation",
+      "why": "Manipulation roles (picking, grasping) ask for 6-DoF kinematics and motion planning.",
+      "done_when": "Name-writing video and tests",
+      "outcomes": "Derive FK and IK, compute Jacobians, explain singularities",
+      "spend": "Forward and inverse kinematics by hand, the Jacobian",
+      "skim": "DH convention variants",
+      "skip": "Closed-form IK for every arm",
+      "paper": {
+        "title": "Buss 2004, Introduction to inverse kinematics",
+        "url": ""
+      },
+      "resources": {
+        "core": [
+          "ra",
+          "rtb"
+        ],
+        "reference": [
+          "rvc",
+          "mr"
+        ],
+        "optional": []
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "Kinematics: forward kinematics",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Robot Academy kinematics masterclass + Corke RVC ch. 7",
+          "do": "FK of a 2-link arm by hand, then a 6-DoF arm in Python, checked with the Robotics Toolbox.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w11-robot-arm-kinematics/d1-kinematics-forward-kinematics"
+        },
+        {
+          "position": 2,
+          "title": "Kinematics: inverse kinematics + paper",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Paper of the week + Robot Academy inverse kinematics",
+          "do": "Numerical IK with pseudoinverse and damped least squares.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w11-robot-arm-kinematics/d2-kinematics-inverse-kinematics-paper"
+        },
+        {
+          "position": 3,
+          "title": "Kinematics: Jacobian and singularities",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Corke RVC ch. 8",
+          "do": "Compute the Jacobian and manipulability; show what happens near a singularity.",
+          "plus": "Send 2 job applications",
+          "folder": "weeks/w11-robot-arm-kinematics/d3-kinematics-jacobian-and-singularities"
+        },
+        {
+          "position": 4,
+          "title": "Kinematics in C++",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Eigen docs",
+          "do": "FK and damped-least-squares IK in C++, tested against Python.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w11-robot-arm-kinematics/d4-kinematics-in-cpp"
+        },
+        {
+          "position": 5,
+          "title": "Project: an arm that writes your name",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "Turn the letters of your name into a 3D path; IK follows it; record an animation or RViz video.",
+          "plus": "",
+          "folder": "weeks/w11-robot-arm-kinematics/d5-project-an-arm-that-writes-your-name"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w11-robot-arm-kinematics/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "Kinematics: checkpoint",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Optional: Modern Robotics ch. 4-6",
+          "do": "Derive 2-link FK and IK on paper in 10 minutes.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w11-robot-arm-kinematics/d7-kinematics-checkpoint"
+        }
+      ],
+      "project": "Turn the letters of your name into a 3D path; IK follows it; record an animation or RViz video."
+    },
+    {
+      "number": 12,
+      "title": "Control II: dynamics, state space and LQR",
+      "fun_name": "Balance the impossible",
+      "short": "LQR",
+      "phase": "Manipulation",
+      "why": "State-space control and LQR separate robotics engineers from tutorial followers.",
+      "done_when": "Swing-up video and push plot",
+      "outcomes": "Build state-space models, design LQR and observers, know when MPC helps",
+      "spend": "State space and LQR",
+      "skim": "MPC (concept plus one small example)",
+      "skip": "Robust control (H-infinity)",
+      "paper": {
+        "title": "Åström and Furuta 2000, Swinging up a pendulum by energy control",
+        "url": ""
+      },
+      "resources": {
+        "core": [
+          "br",
+          "ua"
+        ],
+        "reference": [
+          "rvc"
+        ],
+        "optional": [
+          "mw"
+        ]
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "Control: state-space models",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Brunton Control Bootcamp: first lectures",
+          "do": "Simulate cart-pole equations in Python.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w12-control-ii-dynamics-state-space-and-lqr/d1-control-state-space-models"
+        },
+        {
+          "position": 2,
+          "title": "Control: LQR + paper",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Paper of the week + Brunton LQR lecture",
+          "do": "An LQR that balances the cart-pole; tune Q and R.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w12-control-ii-dynamics-state-space-and-lqr/d2-control-lqr-paper"
+        },
+        {
+          "position": 3,
+          "title": "Control: swing-up",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Underactuated Robotics: cart-pole chapter",
+          "do": "Energy-based swing-up that hands over to LQR to catch the pole.",
+          "plus": "Send 2 job applications",
+          "folder": "weeks/w12-control-ii-dynamics-state-space-and-lqr/d3-control-swing-up"
+        },
+        {
+          "position": 4,
+          "title": "Control: observers and MPC",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Brunton Kalman lecture + Brian Douglas MPC video",
+          "do": "LQG with noisy sensors; a small MPC with cvxpy.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w12-control-ii-dynamics-state-space-and-lqr/d4-control-observers-and-mpc"
+        },
+        {
+          "position": 5,
+          "title": "Project: swing up and catch",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "Video of the pole swinging up and balancing, plus a push-test plot of PID vs LQR.",
+          "plus": "",
+          "folder": "weeks/w12-control-ii-dynamics-state-space-and-lqr/d5-project-swing-up-and-catch"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w12-control-ii-dynamics-state-space-and-lqr/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "Control: checkpoint",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Corke RVC ch. 9 as reference",
+          "do": "Explain controllability and what Q and R mean.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w12-control-ii-dynamics-state-space-and-lqr/d7-control-checkpoint"
+        }
+      ],
+      "project": "Video of the pole swinging up and balancing, plus a push-test plot of PID vs LQR."
+    },
+    {
+      "number": 13,
+      "title": "Computer vision and MoveIt 2",
+      "fun_name": "Eyes for the arm",
+      "short": "Vision",
+      "phase": "Manipulation",
+      "why": "Vision-guided manipulation is exactly what UK picking and grasping roles describe.",
+      "done_when": "P2: tidy-up video with success rate",
+      "outcomes": "Calibrate cameras, estimate 6-DoF poses, plan and execute picks",
+      "spend": "Camera calibration, pose estimation, MoveIt picking",
+      "skim": "Feature descriptors",
+      "skip": "Training detectors this week",
+      "paper": {
+        "title": "Garrido-Jurado et al. 2014, ArUco markers",
+        "url": ""
+      },
+      "resources": {
+        "core": [
+          "cv",
+          "mv"
+        ],
+        "reference": [
+          "rvc",
+          "ra"
+        ],
+        "optional": [
+          "manip"
+        ]
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "Vision: OpenCV basics",
+          "kind": "day",
+          "hours": 3,
+          "learn": "OpenCV core and imgproc tutorials",
+          "do": "Colour masks and contours on your webcam.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w13-computer-vision-and-moveit-2/d1-vision-opencv-basics"
+        },
+        {
+          "position": 2,
+          "title": "Vision: calibration and ArUco + paper",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Paper of the week + OpenCV calibration and ArUco tutorials",
+          "do": "Calibrate your webcam and estimate ArUco marker poses.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w13-computer-vision-and-moveit-2/d2-vision-calibration-and-aruco-paper"
+        },
+        {
+          "position": 3,
+          "title": "Manipulation: MoveIt 2",
+          "kind": "day",
+          "hours": 3,
+          "learn": "MoveIt 2 getting started + Move Group C++",
+          "do": "Plan the simulated arm to target poses.",
+          "plus": "Send 2 job applications",
+          "folder": "weeks/w13-computer-vision-and-moveit-2/d3-manipulation-moveit-2"
+        },
+        {
+          "position": 4,
+          "title": "Manipulation: camera to gripper",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Corke RVC ch. 11-13 as reference",
+          "do": "Detect a block, transform its pose to the arm base with tf2, pick it with MoveIt.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w13-computer-vision-and-moveit-2/d4-manipulation-camera-to-gripper"
+        },
+        {
+          "position": 5,
+          "title": "Project P2 done: tidy-up arm",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "The arm sorts marked blocks into bins by ID. 20 trials, success rate, video.",
+          "plus": "",
+          "folder": "weeks/w13-computer-vision-and-moveit-2/d5-project-p2-done-tidy-up-arm"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w13-computer-vision-and-moveit-2/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "Vision: checkpoint",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Your own notes",
+          "do": "Explain intrinsics vs extrinsics and chain every transform from camera to gripper.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w13-computer-vision-and-moveit-2/d7-vision-checkpoint"
+        }
+      ],
+      "project": "The arm sorts marked blocks into bins by ID. 20 trials, success rate, video."
+    },
+    {
+      "number": 14,
+      "title": "Machine learning foundations",
+      "fun_name": "Teach the machine",
+      "short": "ML",
+      "phase": "AI for robots",
+      "why": "ML now runs through perception and control. Know the basics properly, not just the buzzwords.",
+      "done_when": "Learned-IK heat map",
+      "outcomes": "Derive backprop, train and evaluate models honestly, know when learning beats maths",
+      "spend": "Gradient descent, backprop, train/validation/test splits",
+      "skim": "The classical ML zoo (SVMs, trees)",
+      "skip": "Chasing LLM hype",
+      "paper": {
+        "title": "Rumelhart, Hinton and Williams 1986, Backpropagation",
+        "url": ""
+      },
+      "resources": {
+        "core": [
+          "ng",
+          "kp",
+          "pt"
+        ],
+        "reference": [
+          "mml"
+        ],
+        "optional": [
+          "b3nn"
+        ]
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "ML: linear regression",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Andrew Ng course 1, weeks 1-2",
+          "do": "Linear regression from scratch in NumPy.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w14-machine-learning-foundations/d1-ml-linear-regression"
+        },
+        {
+          "position": 2,
+          "title": "ML: logistic regression and backprop + paper",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Ng week 3 + paper of the week",
+          "do": "Logistic regression; derive backprop for a 2-layer network on paper.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w14-machine-learning-foundations/d2-ml-logistic-regression-and-backprop-pape"
+        },
+        {
+          "position": 3,
+          "title": "ML: build micrograd",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Karpathy: micrograd video",
+          "do": "Build your own tiny autograd engine; test gradients against PyTorch.",
+          "plus": "Send 2 job applications",
+          "folder": "weeks/w14-machine-learning-foundations/d3-ml-build-micrograd"
+        },
+        {
+          "position": 4,
+          "title": "ML: PyTorch",
+          "kind": "day",
+          "hours": 3,
+          "learn": "PyTorch: Learn the Basics",
+          "do": "An MLP on MNIST; overfit it on purpose, then fix it.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w14-machine-learning-foundations/d4-ml-pytorch"
+        },
+        {
+          "position": 5,
+          "title": "Project: learned inverse kinematics",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "Train an MLP to do your arm's IK and show a heat map of where it fails compared with your analytic IK.",
+          "plus": "",
+          "folder": "weeks/w14-machine-learning-foundations/d5-project-learned-inverse-kinematics"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w14-machine-learning-foundations/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "ML: checkpoint",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Optional: 3Blue1Brown neural networks",
+          "do": "Explain overfitting, learning rate and backprop on a whiteboard.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w14-machine-learning-foundations/d7-ml-checkpoint"
+        }
+      ],
+      "project": "Train an MLP to do your arm's IK and show a heat map of where it fails compared with your analytic IK."
+    },
+    {
+      "number": 15,
+      "title": "CNNs, synthetic data and deployment",
+      "fun_name": "Sim-trained eyes",
+      "short": "CNNs",
+      "phase": "AI for robots",
+      "why": "Robots need perception that runs fast on the robot, often trained on simulated data.",
+      "done_when": "P3: real-photo demo and chart",
+      "outcomes": "Fine-tune and deploy CNNs, measure a sim-to-real gap",
+      "spend": "The data pipeline and honest evaluation",
+      "skim": "Architecture history",
+      "skip": "Training from scratch on huge datasets",
+      "paper": {
+        "title": "Tobin et al. 2017, Domain randomization",
+        "url": "https://arxiv.org/abs/1703.06907"
+      },
+      "resources": {
+        "core": [
+          "c231",
+          "pt"
+        ],
+        "reference": [
+          "onnx",
+          "rvc"
+        ],
+        "optional": [
+          "d2l"
+        ]
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "Deep learning: CNNs",
+          "kind": "day",
+          "hours": 3,
+          "learn": "CS231n notes on convolutional networks",
+          "do": "A small CNN on CIFAR-10.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w15-cnns-synthetic-data-and-deployment/d1-deep-learning-cnns"
+        },
+        {
+          "position": 2,
+          "title": "Perception: synthetic data + paper",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Paper of the week",
+          "do": "Script Gazebo to save randomised images of your objects.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w15-cnns-synthetic-data-and-deployment/d2-perception-synthetic-data-paper"
+        },
+        {
+          "position": 3,
+          "title": "Perception: transfer learning",
+          "kind": "day",
+          "hours": 3,
+          "learn": "PyTorch transfer learning tutorial",
+          "do": "Fine-tune ResNet-18 on your simulated images.",
+          "plus": "Send 2 job applications",
+          "folder": "weeks/w15-cnns-synthetic-data-and-deployment/d3-perception-transfer-learning"
+        },
+        {
+          "position": 4,
+          "title": "Perception: deploying on the robot",
+          "kind": "day",
+          "hours": 3,
+          "learn": "ONNX Runtime docs",
+          "do": "Export to ONNX and run it in a C++ ROS 2 node; measure latency.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w15-cnns-synthetic-data-and-deployment/d4-perception-deploying-on-the-robot"
+        },
+        {
+          "position": 5,
+          "title": "Project P3 done: sim-to-real test",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "Test on real webcam photos; chart accuracy with and without randomisation; plug the model into the tidy-up arm.",
+          "plus": "",
+          "folder": "weeks/w15-cnns-synthetic-data-and-deployment/d5-project-p3-done-sim-to-real-test"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w15-cnns-synthetic-data-and-deployment/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "Perception: checkpoint",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Your own notes",
+          "do": "Explain domain randomisation and defend your accuracy numbers.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w15-cnns-synthetic-data-and-deployment/d7-perception-checkpoint"
+        }
+      ],
+      "project": "Test on real webcam photos; chart accuracy with and without randomisation; plug the model into the tidy-up arm."
+    },
+    {
+      "number": 16,
+      "title": "Reinforcement learning with MuJoCo",
+      "fun_name": "Control vs AI",
+      "short": "RL",
+      "phase": "AI for robots",
+      "why": "Robot-learning teams want people who can build environments and evaluate RL honestly.",
+      "done_when": "P4: robustness plot",
+      "outcomes": "Model robots in MJCF, design RL environments, evaluate fairly",
+      "spend": "Environment design, evaluation over several seeds",
+      "skim": "RL theory proofs",
+      "skip": "Writing PPO from scratch (use Stable-Baselines3 first)",
+      "paper": {
+        "title": "Schulman et al. 2017, PPO",
+        "url": "https://arxiv.org/abs/1707.06347"
+      },
+      "resources": {
+        "core": [
+          "su",
+          "mj"
+        ],
+        "reference": [
+          "sb3"
+        ],
+        "optional": [
+          "hfrl",
+          "dxde"
+        ]
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "RL: basics",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Spinning Up: introduction to RL",
+          "do": "Gymnasium CartPole: random agent, then PPO with Stable-Baselines3.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w16-reinforcement-learning-with-mujoco/d1-rl-basics"
+        },
+        {
+          "position": 2,
+          "title": "MuJoCo: modelling + paper",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Paper of the week + MuJoCo modelling guide",
+          "do": "Write a cart-pole MJCF file yourself.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w16-reinforcement-learning-with-mujoco/d2-mujoco-modelling-paper"
+        },
+        {
+          "position": 3,
+          "title": "RL: your own environment",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Gymnasium docs: custom environments",
+          "do": "Wrap your MJCF as an environment; train PPO over 3 seeds.",
+          "plus": "Send 2 job applications",
+          "folder": "weeks/w16-reinforcement-learning-with-mujoco/d3-rl-your-own-environment"
+        },
+        {
+          "position": 4,
+          "title": "Control in MuJoCo",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Your Week 12 code",
+          "do": "Run your LQR in the same MuJoCo model.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w16-reinforcement-learning-with-mujoco/d4-control-in-mujoco"
+        },
+        {
+          "position": 5,
+          "title": "Project P4 done: classical vs RL",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "Randomise mass, friction and noise; plot success rate for LQR vs PPO; record a video.",
+          "plus": "",
+          "folder": "weeks/w16-reinforcement-learning-with-mujoco/d5-project-p4-done-classical-vs-rl"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w16-reinforcement-learning-with-mujoco/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "RL: checkpoint",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Optional: PINN taster with DeepXDE",
+          "do": "Defend when you would choose classical control over RL.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w16-reinforcement-learning-with-mujoco/d7-rl-checkpoint"
+        }
+      ],
+      "project": "Randomise mass, friction and noise; plot success rate for LQR vs PPO; record a video."
+    },
+    {
+      "number": 17,
+      "title": "Humanoid modelling in MuJoCo",
+      "fun_name": "Humanoid from scratch",
+      "short": "Humanoid",
+      "phase": "Humanoid capstone",
+      "why": "Humanoid companies in London hire for simulation, control and RL. This is your flagship project.",
+      "done_when": "Standing humanoid video",
+      "outcomes": "Model a floating-base robot with contacts; control a standing posture",
+      "spend": "A clean model with correct masses and contacts",
+      "skim": "Visual meshes",
+      "skip": "Hands with many fingers",
+      "paper": {
+        "title": "Todorov et al. 2012, MuJoCo",
+        "url": ""
+      },
+      "resources": {
+        "core": [
+          "mj",
+          "ua"
+        ],
+        "reference": [
+          "rvc"
+        ],
+        "optional": []
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "Humanoid: design",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Underactuated Robotics: simple models of walking",
+          "do": "Choose about 19 joints, proportions and masses; sketch the design.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w17-humanoid-modelling-in-mujoco/d1-humanoid-design"
+        },
+        {
+          "position": 2,
+          "title": "Humanoid: legs + paper",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Paper of the week",
+          "do": "Write the pelvis and legs in MJCF.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w17-humanoid-modelling-in-mujoco/d2-humanoid-legs-paper"
+        },
+        {
+          "position": 3,
+          "title": "Humanoid: torso, arms and sensors",
+          "kind": "day",
+          "hours": 3,
+          "learn": "MuJoCo docs: actuators and sensors",
+          "do": "Actuators with limits, foot force sensors and an IMU.",
+          "plus": "Send 2 job applications",
+          "folder": "weeks/w17-humanoid-modelling-in-mujoco/d3-humanoid-torso-arms-and-sensors"
+        },
+        {
+          "position": 4,
+          "title": "Humanoid: standing",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Corke RVC ch. 9 as reference",
+          "do": "PD control with gravity compensation so it stands.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w17-humanoid-modelling-in-mujoco/d4-humanoid-standing"
+        },
+        {
+          "position": 5,
+          "title": "Project: poke test",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "It stands for 60 seconds while you push it; mirror it in RViz through ROS 2.",
+          "plus": "",
+          "folder": "weeks/w17-humanoid-modelling-in-mujoco/d5-project-poke-test"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w17-humanoid-modelling-in-mujoco/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "Humanoid: checkpoint",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Your own notes",
+          "do": "Explain why a humanoid is underactuated.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w17-humanoid-modelling-in-mujoco/d7-humanoid-checkpoint"
+        }
+      ],
+      "project": "It stands for 60 seconds while you push it; mirror it in RViz through ROS 2."
+    },
+    {
+      "number": 18,
+      "title": "Humanoid walking with ZMP control",
+      "fun_name": "First steps",
+      "short": "Walking",
+      "phase": "Humanoid capstone",
+      "why": "Model-based walking is what control teams expect you to understand before any learned gait.",
+      "done_when": "Walking video and ZMP plot",
+      "outcomes": "Generate walking from a reduced model and track it on a full robot",
+      "spend": "LIPM and ZMP preview control",
+      "skim": "Full centroidal dynamics",
+      "skip": "Rough terrain",
+      "paper": {
+        "title": "Kajita et al. 2003, ZMP preview control",
+        "url": ""
+      },
+      "resources": {
+        "core": [
+          "ua"
+        ],
+        "reference": [
+          "mj"
+        ],
+        "optional": []
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "Walking: inverted pendulum and ZMP",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Underactuated Robotics walking chapter",
+          "do": "Simulate the linear inverted pendulum in Python.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w18-humanoid-walking-with-zmp-control/d1-walking-inverted-pendulum-and-zmp"
+        },
+        {
+          "position": 2,
+          "title": "Walking: preview control + paper",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Paper of the week",
+          "do": "Implement ZMP preview control in Python.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w18-humanoid-walking-with-zmp-control/d2-walking-preview-control-paper"
+        },
+        {
+          "position": 3,
+          "title": "Walking: feet and leg IK",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Your Week 11 IK code",
+          "do": "Swing-foot trajectories; leg IK to joint targets.",
+          "plus": "Send 2 job applications",
+          "folder": "weeks/w18-humanoid-walking-with-zmp-control/d3-walking-feet-and-leg-ik"
+        },
+        {
+          "position": 4,
+          "title": "Walking: integration",
+          "kind": "day",
+          "hours": 3,
+          "learn": "MuJoCo docs",
+          "do": "Run the full walker in MuJoCo.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w18-humanoid-walking-with-zmp-control/d4-walking-integration"
+        },
+        {
+          "position": 5,
+          "title": "Project: first 10 metres",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "The humanoid walks 10 m; plot the ZMP staying inside the support polygon.",
+          "plus": "",
+          "folder": "weeks/w18-humanoid-walking-with-zmp-control/d5-project-first-10-metres"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w18-humanoid-walking-with-zmp-control/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "Walking: checkpoint",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Your own notes",
+          "do": "Explain ZMP and the support polygon with a sketch.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w18-humanoid-walking-with-zmp-control/d7-walking-checkpoint"
+        }
+      ],
+      "project": "The humanoid walks 10 m; plot the ZMP staying inside the support polygon."
+    },
+    {
+      "number": 19,
+      "title": "Balance, push recovery and learned walking",
+      "fun_name": "Kick it, it won't fall",
+      "short": "Balance",
+      "phase": "Humanoid capstone",
+      "why": "Combining model-based control with learning is where humanoid teams are heading.",
+      "done_when": "P5: kick-test video and comparison table",
+      "outcomes": "Balance strategies, residual RL, robustness testing",
+      "spend": "Capture point and fair comparisons",
+      "skim": "Whole-body QP control",
+      "skip": "Full RL walking from scratch on a laptop",
+      "paper": {
+        "title": "Pratt et al. 2006, Capture Point + Peng et al. 2018, Dynamics randomization",
+        "url": "https://arxiv.org/abs/1710.06537"
+      },
+      "resources": {
+        "core": [
+          "ua",
+          "sb3"
+        ],
+        "reference": [
+          "mj"
+        ],
+        "optional": []
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "Balance: capture point",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Underactuated Robotics + Pratt paper",
+          "do": "Compute the capture point from the CoM state.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w19-balance-push-recovery-and-learned-walking/d1-balance-capture-point"
+        },
+        {
+          "position": 2,
+          "title": "Balance: push recovery + paper",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Paper of the week",
+          "do": "Calibrated pushes; ankle, hip and stepping strategies.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w19-balance-push-recovery-and-learned-walking/d2-balance-push-recovery-paper"
+        },
+        {
+          "position": 3,
+          "title": "Learning: residual policy",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Stable-Baselines3 docs + Peng paper",
+          "do": "Wrap the walker as an environment; PPO learns corrections on top of it.",
+          "plus": "Send 2 job applications",
+          "folder": "weeks/w19-balance-push-recovery-and-learned-walking/d3-learning-residual-policy"
+        },
+        {
+          "position": 4,
+          "title": "Learning: domain randomisation",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Peng paper",
+          "do": "Randomise mass, friction and motor strength; train again.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w19-balance-push-recovery-and-learned-walking/d4-learning-domain-randomisation"
+        },
+        {
+          "position": 5,
+          "title": "Project P5 done: kick test",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "Video of push recovery, plus a table of classical vs classical-plus-learning on robustness, speed and energy.",
+          "plus": "",
+          "folder": "weeks/w19-balance-push-recovery-and-learned-walking/d5-project-p5-done-kick-test"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w19-balance-push-recovery-and-learned-walking/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "Humanoid: checkpoint",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Your own notes",
+          "do": "Present the whole humanoid project to each other in 5 minutes.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w19-balance-push-recovery-and-learned-walking/d7-humanoid-checkpoint"
+        }
+      ],
+      "project": "Video of push recovery, plus a table of classical vs classical-plus-learning on robustness, speed and energy."
+    },
+    {
+      "number": 20,
+      "title": "Portfolio, interviews and launch",
+      "fun_name": "Get hired",
+      "short": "Hired",
+      "phase": "Get hired",
+      "why": "Turning 19 weeks of work into offers: clear write-ups, interview practice, and visibility.",
+      "done_when": "Portfolio live, report published, applications out",
+      "outcomes": "Present your work clearly and interview with confidence",
+      "spend": "Mock interviews and clear project write-ups",
+      "skim": "Exotic algorithm topics",
+      "skip": "Starting new projects this week",
+      "paper": {
+        "title": "",
+        "url": ""
+      },
+      "resources": {
+        "core": [
+          "neet",
+          "tih"
+        ],
+        "reference": [
+          "lp"
+        ],
+        "optional": []
+      },
+      "days": [
+        {
+          "position": 1,
+          "title": "Write-up: technical report",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Overleaf LaTeX templates",
+          "do": "A 4-6 page report on the humanoid project.",
+          "plus": "LinkedIn post: what you built last week (demo GIF + one lesson)",
+          "folder": "weeks/w20-portfolio-interviews-and-launch/d1-write-up-technical-report"
+        },
+        {
+          "position": 2,
+          "title": "Portfolio site",
+          "kind": "day",
+          "hours": 3,
+          "learn": "GitHub Pages docs",
+          "do": "One page linking all five projects with videos.",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w20-portfolio-interviews-and-launch/d2-portfolio-site"
+        },
+        {
+          "position": 3,
+          "title": "Mock interviews: robotics system design",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Tech Interview Handbook",
+          "do": "Two mock rounds each: a warehouse robot, a pick-and-place cell.",
+          "plus": "Send 2 job applications",
+          "folder": "weeks/w20-portfolio-interviews-and-launch/d3-mock-interviews-robotics-system-design"
+        },
+        {
+          "position": 4,
+          "title": "Behavioural interviews",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Amazon Leadership Principles",
+          "do": "Write 6 STAR stories from these 20 weeks.",
+          "plus": "LinkedIn post: one thing you learned this week, in plain words",
+          "folder": "weeks/w20-portfolio-interviews-and-launch/d4-behavioural-interviews"
+        },
+        {
+          "position": 5,
+          "title": "Launch",
+          "kind": "project",
+          "hours": 5,
+          "learn": "Re-read your notes from this week; keep the core resource open.",
+          "do": "A 3-minute video of the whole journey; LinkedIn launch post; send to 10 target companies.",
+          "plus": "",
+          "folder": "weeks/w20-portfolio-interviews-and-launch/d5-launch"
+        },
+        {
+          "position": 6,
+          "title": "Weekly review and scorecard",
+          "kind": "review",
+          "hours": 1,
+          "learn": "Look back over the week's notes and submissions.",
+          "do": "Fill in your scorecard, review your buddies' submissions, plan next week.",
+          "plus": "",
+          "folder": "weeks/w20-portfolio-interviews-and-launch/d6-weekly-review-and-scorecard"
+        },
+        {
+          "position": 7,
+          "title": "Retrospective",
+          "kind": "day",
+          "hours": 3,
+          "learn": "Your scorecards",
+          "do": "What worked, what didn't; plan the next 20 weeks (hardware?).",
+          "plus": "Coding interview practice: 2 problems",
+          "folder": "weeks/w20-portfolio-interviews-and-launch/d7-retrospective"
+        }
+      ],
+      "project": "A 3-minute video of the whole journey; LinkedIn launch post; send to 10 target companies."
+    }
   ]
- },
- "W": [
-  {
-   "n": 1,
-   "phase": "Foundations",
-   "t": "Python fundamentals",
-   "fun": "Speak Python",
-   "why": "Python is the glue of every robotics team: tooling, ML, prototypes. Intern listings ask for one language done properly, plus data structures and OOP.",
-   "core": [
-    "cs50p",
-    "ms"
-   ],
-   "ref": [],
-   "opt": [
-    "atbs",
-    "pydoc"
-   ],
-   "paper": null,
-   "spend": "CS50P problem sets: doing them is the learning",
-   "skim": "CS50P regex lecture",
-   "skip": "Web frameworks, async, packaging rabbit holes",
-   "days": [
-    [
-     "Python: setup and first programs",
-     "CS50P Lecture 0: functions and variables",
-     "Install Python 3.12, VS Code and Git (Homebrew). Create the shared GitHub repo get-cracked-robotics. Solve CS50P Problem Set 0 and push it."
-    ],
-    [
-     "Python: conditionals and loops",
-     "CS50P Lectures 1 and 2",
-     "Problem Sets 1 and 2. Write a script that prints a robot's grid path from moves like N, E, S, W."
-    ],
-    [
-     "Python: exceptions, libraries and files",
-     "CS50P Lectures 3, 4 and 6",
-     "Problem Set 3. Write a parser for a CSV robot log (t, x, y) that computes distance travelled and average speed."
-    ],
-    [
-     "Python: unit tests and the shell",
-     "CS50P Lecture 5 + Missing Semester Lecture 1 (the shell)",
-     "Write pytest tests for your log parser. Do everything from the terminal today."
-    ]
-   ],
-   "sat": [
-    "Project: robot log analyser",
-    "A command-line tool that loads a CSV of robot poses, computes distance, speed and stop times, plots the path with Matplotlib, has passing tests and a README with a screenshot."
-   ],
-   "mon": [
-    "Python: object-oriented programming",
-    "CS50P Lecture 8: classes and objects",
-    "Refactor the analyser into Pose and Trajectory classes. Explain lists vs dicts vs classes to each other in 5 minutes."
-   ],
-   "out": "Write, test and structure Python programs; work from the terminal; read data and plot it",
-   "done": "Robot log analyser on GitHub with tests and a plot",
-   "short": "Python"
-  },
-  {
-   "n": 2,
-   "phase": "Foundations",
-   "t": "Linux, Git and NumPy",
-   "fun": "Terminal and arrays",
-   "why": "Every robotics job runs on Linux and Git. NumPy is how robotics maths is written in Python.",
-   "core": [
-    "ms",
-    "np"
-   ],
-   "ref": [],
-   "opt": [
-    "progit",
-    "mpl",
-    "gha"
-   ],
-   "paper": null,
-   "spend": "Git branching, pull requests, NumPy vectorisation",
-   "skim": "Vim beyond the basics",
-   "skip": "Fancy shell themes and dotfile tinkering",
-   "days": [
-    [
-     "Linux: shell scripting",
-     "Missing Semester Lecture 2 (shell tools and scripting)",
-     "Write a bash script that creates a project folder, Python virtual environment and Git repo in one command."
-    ],
-    [
-     "Git: branches, merges and pull requests",
-     "Missing Semester Lecture 6 (version control) + Pro Git chapter 3",
-     "Make a merge conflict on purpose with your buddy, resolve it, then review each other's pull request."
-    ],
-    [
-     "NumPy: arrays and vectorisation",
-     "NumPy absolute beginners guide",
-     "Rewrite your log analyser's maths with NumPy arrays and no loops. Time both versions."
-    ],
-    [
-     "Matplotlib: plotting and animation (Christmas: optional)",
-     "Matplotlib quick start",
-     "Animate your robot's path from the log file."
-    ]
-   ],
-   "sat": [
-    "Project: differential-drive robot simulator",
-    "Simulate a two-wheeled robot in NumPy from wheel speeds (v, w to x, y, heading), animate it and export a GIF."
-   ],
-   "mon": [
-    "Git + CI: tidy and automate",
-    "GitHub Actions quickstart",
-    "Add README, requirements.txt and a GitHub Actions workflow that runs your tests on every push."
-   ],
-   "out": "Script the terminal, collaborate through Git, vectorise with NumPy, plot and animate",
-   "done": "Animated robot GIF and a green CI badge",
-   "short": "Linux/Git"
-  },
-  {
-   "n": 3,
-   "phase": "Foundations",
-   "t": "C fundamentals",
-   "fun": "Talk to the metal",
-   "why": "C teaches memory and pointers, which C++, embedded robotics and real-time code all depend on. One week is enough.",
-   "core": [
-    "cs50x"
-   ],
-   "ref": [
-    "beej"
-   ],
-   "opt": [
-    "gfgc"
-   ],
-   "paper": null,
-   "spend": "Pointers, memory, structs",
-   "skim": "printf and string formatting trivia",
-   "skip": "C standard trivia, writing your own allocator",
-   "days": [
-    [
-     "C: syntax and compiling",
-     "CS50x Week 1",
-     "Compile with gcc from the terminal. Write a small units converter and a Makefile."
-    ],
-    [
-     "C: arrays and algorithms",
-     "CS50x Weeks 2 and 3",
-     "Implement binary search and merge sort; count steps and explain Big-O."
-    ],
-    [
-     "C: memory and pointers",
-     "CS50x Week 4",
-     "Pointer exercises, malloc and free. Find a bug with AddressSanitizer."
-    ],
-    [
-     "C: data structures",
-     "CS50x Week 5",
-     "Write a linked list and a small hash table in C."
-    ]
-   ],
-   "sat": [
-    "Project: sensor ring buffer in C",
-    "A fixed-size ring buffer for IMU readings: struct, push, pop, moving average, unit tests, Makefile."
-   ],
-   "mon": [
-    "C: memory checkpoint + start interview practice",
-    "NeetCode roadmap: arrays and hashing",
-    "Draw stack vs heap for your linked list and explain it. Solve 3 NeetCode problems in Python."
-   ],
-   "out": "Compile C, use pointers and memory safely, build data structures, reason about Big-O",
-   "done": "Ring buffer repo with tests",
-   "short": "C"
-  },
-  {
-   "n": 4,
-   "phase": "Foundations",
-   "t": "C++ fundamentals",
-   "fun": "C++ without fear",
-   "why": "C++ is the main language of robot software: ROS 2 nodes, control loops, perception pipelines.",
-   "core": [
-    "lcpp",
-    "cmake"
-   ],
-   "ref": [
-    "gtest",
-    "cppref"
-   ],
-   "opt": [],
-   "paper": null,
-   "spend": "Classes, RAII, references, STL containers, smart pointers, CMake",
-   "skim": "Operator overloading details",
-   "skip": "Template metaprogramming, multiple inheritance",
-   "days": [
-    [
-     "C++: from C to C++",
-     "learncpp.com chapters 1-12 (skim fast, you know C now)",
-     "Port your ring buffer to a C++ class."
-    ],
-    [
-     "C++: classes and RAII",
-     "learncpp.com chapters on classes and constructors",
-     "Write Pose2D and Vector2D classes with operators and const-correct methods."
-    ],
-    [
-     "C++: STL and smart pointers",
-     "learncpp.com: std::vector, std::array, unique_ptr, move semantics",
-     "A Trajectory class built on std::vector of Pose2D, with no raw new or delete."
-    ],
-    [
-     "C++: CMake and unit tests",
-     "CMake tutorial steps 1-3 + GoogleTest primer",
-     "A CMake project with a library target and a test target."
-    ]
-   ],
-   "sat": [
-    "Project: C++ geometry library",
-    "geom2d: Vector2D, Pose2D and Trajectory with compose and inverse, built with CMake, tested with GoogleTest, run in GitHub Actions. You reuse this later."
-   ],
-   "mon": [
-    "C++: checkpoint",
-    "learncpp.com review of references vs pointers",
-    "Explain RAII, references vs pointers and unique_ptr. Solve 3 NeetCode two-pointer problems in C++."
-   ],
-   "out": "Write modern C++ with classes, STL and smart pointers; build with CMake; test with GoogleTest",
-   "done": "geom2d library with tests in CI",
-   "short": "C++"
-  },
-  {
-   "n": 5,
-   "phase": "Foundations",
-   "t": "Maths for robotics: vectors, matrices, transforms",
-   "fun": "See the matrix",
-   "why": "Every robot frame, camera and joint is a transform. Get this right and the rest of robotics makes sense.",
-   "core": [
-    "b3",
-    "ra"
-   ],
-   "ref": [
-    "rvc",
-    "eigen"
-   ],
-   "opt": [
-    "mml"
-   ],
-   "paper": null,
-   "spend": "Rotation matrices, homogeneous transforms, frames",
-   "skim": "Eigenvalues (you need them for control later)",
-   "skip": "Proofs",
-   "days": [
-    [
-     "Maths: vectors and matrices",
-     "3Blue1Brown linear algebra episodes 1-4",
-     "Write matrix multiplication by hand in Python and check it against NumPy."
-    ],
-    [
-     "Maths: 2D rotations and transforms",
-     "3Blue1Brown episodes 5-9 + Robot Academy 2D geometry + Corke RVC ch. 2 (2D)",
-     "SE(2) transforms in Python: compose, invert, plot frames."
-    ],
-    [
-     "Maths: 3D rotations and quaternions",
-     "Robot Academy 3D geometry + Corke RVC ch. 2 (3D)",
-     "Plot 3D frames; show gimbal lock with Euler angles; convert to quaternions."
-    ],
-    [
-     "C++: transforms with Eigen",
-     "Eigen getting started",
-     "Add SE(2) and SE(3) to geom2d with Eigen; test against your Python results."
-    ]
-   ],
-   "sat": [
-    "Project: frames visualiser",
-    "An interactive tool: a chain of frames (base, arm, camera), sliders change angles, and it shows each frame and what the camera sees."
-   ],
-   "mon": [
-    "Maths: checkpoint",
-    "Your own notes",
-    "Derive a 2D rotation matrix and a homogeneous transform on paper without notes. Solve 3 NeetCode stack problems."
-   ],
-   "out": "Use rotation matrices, homogeneous transforms and quaternions; move points between frames",
-   "done": "Frames visualiser and SE(3) in C++",
-   "short": "Maths"
-  },
-  {
-   "n": 6,
-   "phase": "Robot software",
-   "t": "ROS 2 core",
-   "fun": "Robots that talk",
-   "why": "ROS 2 is the standard middleware in UK robotics listings. From here on, every build runs on it.",
-   "core": [
-    "ros"
-   ],
-   "ref": [
-    "ar"
-   ],
-   "opt": [],
-   "paper": [
-    "Macenski et al. 2022, Robot Operating System 2",
-    "https://arxiv.org/abs/2211.07752"
-   ],
-   "spend": "Nodes, topics, services, actions, parameters, launch, tf2",
-   "skim": "DDS internals",
-   "skip": "ROS 1 (anything with catkin or roscore)",
-   "days": [
-    [
-     "ROS 2: install and command-line tools",
-     "ROS 2 Jazzy tutorials: CLI tools (turtlesim, nodes, topics, services, parameters, actions, launch, rosbag)",
-     "Set up an Ubuntu 24.04 VM in UTM on your Mac with ROS 2 Jazzy. Complete every CLI tutorial."
-    ],
-    [
-     "ROS 2: Python nodes + paper",
-     "Paper of the week (3-pass read) + tutorials: publisher, subscriber, service and client in Python",
-     "Write a keyboard teleop node for turtlesim."
-    ],
-    [
-     "ROS 2: C++ nodes and custom messages",
-     "Tutorials: C++ publisher and subscriber, custom msg and srv, parameters",
-     "Rewrite your nodes in C++ using geom2d."
-    ],
-    [
-     "ROS 2: launch files and tf2",
-     "Tutorials: launch files and tf2 (broadcaster, listener)",
-     "Two turtles: one follows the other using tf2."
-    ]
-   ],
-   "sat": [
-    "Project: click-to-drive turtle",
-    "A C++ GoToPose action server and Python client: click a point in RViz and the turtle drives there. Record and replay it with rosbag."
-   ],
-   "mon": [
-    "ROS 2: checkpoint",
-    "Your own notes",
-    "Draw the node graph from memory. Explain when to use a topic, service or action."
-   ],
-   "out": "Build, launch and debug ROS 2 packages in Python and C++; use tf2 and rosbag",
-   "done": "Click-to-drive demo GIF",
-   "short": "ROS 2"
-  },
-  {
-   "n": 7,
-   "phase": "Robot software",
-   "t": "Robot modelling and simulation: URDF and Gazebo",
-   "fun": "Build a robot from nothing",
-   "why": "Simulation is where robotics software gets built and tested before hardware.",
-   "core": [
-    "ar",
-    "gz"
-   ],
-   "ref": [
-    "rvc"
-   ],
-   "opt": [],
-   "paper": [
-    "Koenig and Howard 2004, Gazebo design paradigms",
-    ""
-   ],
-   "spend": "URDF and xacro, sensors, ros_gz_bridge",
-   "skim": "CAD (simple shapes in Onshape or FreeCAD are enough)",
-   "skip": "Photoreal rendering, Gazebo Classic",
-   "days": [
-    [
-     "URDF and xacro",
-     "Articulated Robotics: URDF episodes",
-     "Write a URDF for a two-wheeled robot and view it in RViz."
-    ],
-    [
-     "Gazebo: spawn and drive + paper",
-     "Paper of the week + Gazebo Harmonic get-started",
-     "Spawn your robot in Gazebo and drive it with teleop through ros_gz_bridge."
-    ],
-    [
-     "Simulated sensors",
-     "Articulated Robotics: lidar and camera episodes",
-     "Add a lidar, camera and IMU and see them in RViz."
-    ],
-    [
-     "Gazebo worlds",
-     "Gazebo docs: building worlds (SDF)",
-     "Measure your room and build it as a Gazebo world."
-    ]
-   ],
-   "sat": [
-    "Project P1 starts: your robot in your room",
-    "Give the robot a simple CAD look, compute its inertias, add all sensors, and package it in Docker so your buddy runs it with one command."
-   ],
-   "mon": [
-    "Simulation: checkpoint",
-    "Corke RVC ch. 4 (mobile robot vehicles) as reference",
-    "Explain URDF vs SDF and what inertia values do in a simulator."
-   ],
-   "out": "Model robots in URDF, simulate sensors in Gazebo, containerise a robotics stack",
-   "done": "docker run shows your robot in your room with sensors",
-   "short": "Sim"
-  },
-  {
-   "n": 8,
-   "phase": "Robot software",
-   "t": "Control I: PID control",
-   "fun": "Make it drive smooth",
-   "why": "Control is how robots actually move. UK control roles ask for PID, state estimation and MPC.",
-   "core": [
-    "bd",
-    "pyc"
-   ],
-   "ref": [
-    "rvc"
-   ],
-   "opt": [
-    "mw"
-   ],
-   "paper": [
-    "Åström and Hägglund 2001, The future of PID control",
-    ""
-   ],
-   "spend": "Tuning by experiment and plotting step responses",
-   "skim": "Laplace transform maths",
-   "skip": "Bode and Nyquist proofs",
-   "days": [
-    [
-     "Control: PID intuition",
-     "Brian Douglas: Understanding PID Control",
-     "PID in Python on a simulated motor (first-order model); plot step responses for different gains."
-    ],
-    [
-     "Control: windup and filtering + paper",
-     "Paper of the week",
-     "Add anti-windup and a derivative filter; show the difference on plots."
-    ],
-    [
-     "Control: ros2_control",
-     "ros2_control docs + Articulated Robotics ros2_control episode",
-     "Run the diff_drive_controller on your robot."
-    ],
-    [
-     "Control: driving to a goal",
-     "Corke RVC ch. 4: moving to a point and a pose",
-     "A C++ node that drives your robot to a goal pose with your PID."
-    ]
-   ],
-   "sat": [
-    "Project: PID tuning showdown",
-    "Three tunings side by side (bad, Ziegler-Nichols, hand-tuned) on your robot, with a metrics table (rise time, overshoot, settling time) and a video."
-   ],
-   "mon": [
-    "Control: checkpoint",
-    "Optional: MATLAB and Simulink Onramps",
-    "Explain P, I and D with a sketch, and explain integral windup."
-   ],
-   "out": "Tune and justify a PID, use ros2_control, drive a robot to a goal",
-   "done": "PID showdown video with metrics",
-   "short": "PID"
-  },
-  {
-   "n": 9,
-   "phase": "Robot software",
-   "t": "State estimation: Kalman filters and SLAM",
-   "fun": "Where am I?",
-   "why": "Localisation and sensor fusion are core skills in autonomous vehicle and warehouse robot roles.",
-   "core": [
-    "kf"
-   ],
-   "ref": [
-    "rvc",
-    "cs"
-   ],
-   "opt": [],
-   "paper": [
-    "Durrant-Whyte and Bailey 2006, SLAM Part I",
-    ""
-   ],
-   "spend": "Writing a Kalman filter and EKF yourself",
-   "skim": "Particle filter maths",
-   "skip": "Writing your own full SLAM back end",
-   "days": [
-    [
-     "Estimation: Bayes and the 1D Kalman filter",
-     "Kalman and Bayesian Filters in Python chapters 1-4",
-     "A 1D Kalman filter tracking a noisy position."
-    ],
-    [
-     "Estimation: multivariate Kalman filter + paper",
-     "Chapters 5-8 + paper of the week",
-     "A 2D Kalman filter on your robot's odometry."
-    ],
-    [
-     "Estimation: the extended Kalman filter",
-     "Corke RVC ch. 6: EKF localisation",
-     "An EKF in C++ fusing wheel odometry and IMU."
-    ],
-    [
-     "SLAM: mapping with SLAM Toolbox",
-     "SLAM Toolbox docs + Cyrill Stachniss SLAM intro",
-     "Map your room world and save the map."
-    ]
-   ],
-   "sat": [
-    "Project: kidnapped robot",
-    "Plot your EKF vs robot_localization vs ground truth. Then teleport the robot and relocalise it with AMCL on your map. Record a video."
-   ],
-   "mon": [
-    "Estimation: checkpoint",
-    "Your own notes",
-    "Explain predict and update, and what Q and R do."
-   ],
-   "out": "Derive and tune a Kalman filter and EKF; build and use maps",
-   "done": "Error plot and relocalisation video",
-   "short": "Kalman"
-  },
-  {
-   "n": 10,
-   "phase": "Robot software",
-   "t": "Path planning and navigation with Nav2",
-   "fun": "Go there, avoid that",
-   "why": "Navigation is the heart of mobile robots in warehouses, hospitals and delivery.",
-   "core": [
-    "rb",
-    "nav"
-   ],
-   "ref": [
-    "pr",
-    "rvc"
-   ],
-   "opt": [],
-   "paper": [
-    "Macenski et al. 2020, The Marathon 2",
-    "https://arxiv.org/abs/2003.00368"
-   ],
-   "spend": "A* by hand, costmaps",
-   "skim": "Behaviour tree internals",
-   "skip": "Writing your own local planner",
-   "days": [
-    [
-     "Planning: graph search and A*",
-     "Red Blob Games A* + PythonRobotics",
-     "Dijkstra and A* in Python on a grid, with expansions visualised."
-    ],
-    [
-     "Navigation: Nav2 + paper",
-     "Paper of the week + Nav2 getting started",
-     "Nav2 running on your robot with your saved map."
-    ],
-    [
-     "Planning: A* in C++ as a Nav2 plugin",
-     "Nav2 docs: writing a planner plugin",
-     "Your A* as a Nav2 planner plugin, benchmarked against NavFn."
-    ],
-    [
-     "Navigation: named goals",
-     "Nav2 docs: waypoint follower",
-     "Label places on the map (kitchen, door) and send 'go to kitchen'."
-    ]
-   ],
-   "sat": [
-    "Project P1 done: autonomous mobile robot",
-    "README with an architecture diagram and a demo video: the robot maps your room, then goes to named places. Optional extra: show its plan as an AR overlay with Foxglove."
-   ],
-   "mon": [
-    "Navigation: mock interview",
-    "Your own notes",
-    "Take turns on 'design a navigation stack for a warehouse robot' (15 minutes each)."
-   ],
-   "out": "Implement and compare planners; configure and extend Nav2",
-   "done": "P1 complete: video, README, CI",
-   "short": "Nav2"
-  },
-  {
-   "n": 11,
-   "phase": "Manipulation",
-   "t": "Robot arm kinematics",
-   "fun": "Arms that reach",
-   "why": "Manipulation roles (picking, grasping) ask for 6-DoF kinematics and motion planning.",
-   "core": [
-    "ra",
-    "rtb"
-   ],
-   "ref": [
-    "rvc",
-    "mr"
-   ],
-   "opt": [],
-   "paper": [
-    "Buss 2004, Introduction to inverse kinematics",
-    ""
-   ],
-   "spend": "Forward and inverse kinematics by hand, the Jacobian",
-   "skim": "DH convention variants",
-   "skip": "Closed-form IK for every arm",
-   "days": [
-    [
-     "Kinematics: forward kinematics",
-     "Robot Academy kinematics masterclass + Corke RVC ch. 7",
-     "FK of a 2-link arm by hand, then a 6-DoF arm in Python, checked with the Robotics Toolbox."
-    ],
-    [
-     "Kinematics: inverse kinematics + paper",
-     "Paper of the week + Robot Academy inverse kinematics",
-     "Numerical IK with pseudoinverse and damped least squares."
-    ],
-    [
-     "Kinematics: Jacobian and singularities",
-     "Corke RVC ch. 8",
-     "Compute the Jacobian and manipulability; show what happens near a singularity."
-    ],
-    [
-     "Kinematics in C++",
-     "Eigen docs",
-     "FK and damped-least-squares IK in C++, tested against Python."
-    ]
-   ],
-   "sat": [
-    "Project: an arm that writes your name",
-    "Turn the letters of your name into a 3D path; IK follows it; record an animation or RViz video."
-   ],
-   "mon": [
-    "Kinematics: checkpoint",
-    "Optional: Modern Robotics ch. 4-6",
-    "Derive 2-link FK and IK on paper in 10 minutes."
-   ],
-   "out": "Derive FK and IK, compute Jacobians, explain singularities",
-   "done": "Name-writing video and tests",
-   "short": "Kinematics"
-  },
-  {
-   "n": 12,
-   "phase": "Manipulation",
-   "t": "Control II: dynamics, state space and LQR",
-   "fun": "Balance the impossible",
-   "why": "State-space control and LQR separate robotics engineers from tutorial followers.",
-   "core": [
-    "br",
-    "ua"
-   ],
-   "ref": [
-    "rvc"
-   ],
-   "opt": [
-    "mw"
-   ],
-   "paper": [
-    "Åström and Furuta 2000, Swinging up a pendulum by energy control",
-    ""
-   ],
-   "spend": "State space and LQR",
-   "skim": "MPC (concept plus one small example)",
-   "skip": "Robust control (H-infinity)",
-   "days": [
-    [
-     "Control: state-space models",
-     "Brunton Control Bootcamp: first lectures",
-     "Simulate cart-pole equations in Python."
-    ],
-    [
-     "Control: LQR + paper",
-     "Paper of the week + Brunton LQR lecture",
-     "An LQR that balances the cart-pole; tune Q and R."
-    ],
-    [
-     "Control: swing-up",
-     "Underactuated Robotics: cart-pole chapter",
-     "Energy-based swing-up that hands over to LQR to catch the pole."
-    ],
-    [
-     "Control: observers and MPC",
-     "Brunton Kalman lecture + Brian Douglas MPC video",
-     "LQG with noisy sensors; a small MPC with cvxpy."
-    ]
-   ],
-   "sat": [
-    "Project: swing up and catch",
-    "Video of the pole swinging up and balancing, plus a push-test plot of PID vs LQR."
-   ],
-   "mon": [
-    "Control: checkpoint",
-    "Corke RVC ch. 9 as reference",
-    "Explain controllability and what Q and R mean."
-   ],
-   "out": "Build state-space models, design LQR and observers, know when MPC helps",
-   "done": "Swing-up video and push plot",
-   "short": "LQR"
-  },
-  {
-   "n": 13,
-   "phase": "Manipulation",
-   "t": "Computer vision and MoveIt 2",
-   "fun": "Eyes for the arm",
-   "why": "Vision-guided manipulation is exactly what UK picking and grasping roles describe.",
-   "core": [
-    "cv",
-    "mv"
-   ],
-   "ref": [
-    "rvc",
-    "ra"
-   ],
-   "opt": [
-    "manip"
-   ],
-   "paper": [
-    "Garrido-Jurado et al. 2014, ArUco markers",
-    ""
-   ],
-   "spend": "Camera calibration, pose estimation, MoveIt picking",
-   "skim": "Feature descriptors",
-   "skip": "Training detectors this week",
-   "days": [
-    [
-     "Vision: OpenCV basics",
-     "OpenCV core and imgproc tutorials",
-     "Colour masks and contours on your webcam."
-    ],
-    [
-     "Vision: calibration and ArUco + paper",
-     "Paper of the week + OpenCV calibration and ArUco tutorials",
-     "Calibrate your webcam and estimate ArUco marker poses."
-    ],
-    [
-     "Manipulation: MoveIt 2",
-     "MoveIt 2 getting started + Move Group C++",
-     "Plan the simulated arm to target poses."
-    ],
-    [
-     "Manipulation: camera to gripper",
-     "Corke RVC ch. 11-13 as reference",
-     "Detect a block, transform its pose to the arm base with tf2, pick it with MoveIt."
-    ]
-   ],
-   "sat": [
-    "Project P2 done: tidy-up arm",
-    "The arm sorts marked blocks into bins by ID. 20 trials, success rate, video."
-   ],
-   "mon": [
-    "Vision: checkpoint",
-    "Your own notes",
-    "Explain intrinsics vs extrinsics and chain every transform from camera to gripper."
-   ],
-   "out": "Calibrate cameras, estimate 6-DoF poses, plan and execute picks",
-   "done": "P2: tidy-up video with success rate",
-   "short": "Vision"
-  },
-  {
-   "n": 14,
-   "phase": "AI for robots",
-   "t": "Machine learning foundations",
-   "fun": "Teach the machine",
-   "why": "ML now runs through perception and control. Know the basics properly, not just the buzzwords.",
-   "core": [
-    "ng",
-    "kp",
-    "pt"
-   ],
-   "ref": [
-    "mml"
-   ],
-   "opt": [
-    "b3nn"
-   ],
-   "paper": [
-    "Rumelhart, Hinton and Williams 1986, Backpropagation",
-    ""
-   ],
-   "spend": "Gradient descent, backprop, train/validation/test splits",
-   "skim": "The classical ML zoo (SVMs, trees)",
-   "skip": "Chasing LLM hype",
-   "days": [
-    [
-     "ML: linear regression",
-     "Andrew Ng course 1, weeks 1-2",
-     "Linear regression from scratch in NumPy."
-    ],
-    [
-     "ML: logistic regression and backprop + paper",
-     "Ng week 3 + paper of the week",
-     "Logistic regression; derive backprop for a 2-layer network on paper."
-    ],
-    [
-     "ML: build micrograd",
-     "Karpathy: micrograd video",
-     "Build your own tiny autograd engine; test gradients against PyTorch."
-    ],
-    [
-     "ML: PyTorch",
-     "PyTorch: Learn the Basics",
-     "An MLP on MNIST; overfit it on purpose, then fix it."
-    ]
-   ],
-   "sat": [
-    "Project: learned inverse kinematics",
-    "Train an MLP to do your arm's IK and show a heat map of where it fails compared with your analytic IK."
-   ],
-   "mon": [
-    "ML: checkpoint",
-    "Optional: 3Blue1Brown neural networks",
-    "Explain overfitting, learning rate and backprop on a whiteboard."
-   ],
-   "out": "Derive backprop, train and evaluate models honestly, know when learning beats maths",
-   "done": "Learned-IK heat map",
-   "short": "ML"
-  },
-  {
-   "n": 15,
-   "phase": "AI for robots",
-   "t": "CNNs, synthetic data and deployment",
-   "fun": "Sim-trained eyes",
-   "why": "Robots need perception that runs fast on the robot, often trained on simulated data.",
-   "core": [
-    "c231",
-    "pt"
-   ],
-   "ref": [
-    "onnx",
-    "rvc"
-   ],
-   "opt": [
-    "d2l"
-   ],
-   "paper": [
-    "Tobin et al. 2017, Domain randomization",
-    "https://arxiv.org/abs/1703.06907"
-   ],
-   "spend": "The data pipeline and honest evaluation",
-   "skim": "Architecture history",
-   "skip": "Training from scratch on huge datasets",
-   "days": [
-    [
-     "Deep learning: CNNs",
-     "CS231n notes on convolutional networks",
-     "A small CNN on CIFAR-10."
-    ],
-    [
-     "Perception: synthetic data + paper",
-     "Paper of the week",
-     "Script Gazebo to save randomised images of your objects."
-    ],
-    [
-     "Perception: transfer learning",
-     "PyTorch transfer learning tutorial",
-     "Fine-tune ResNet-18 on your simulated images."
-    ],
-    [
-     "Perception: deploying on the robot",
-     "ONNX Runtime docs",
-     "Export to ONNX and run it in a C++ ROS 2 node; measure latency."
-    ]
-   ],
-   "sat": [
-    "Project P3 done: sim-to-real test",
-    "Test on real webcam photos; chart accuracy with and without randomisation; plug the model into the tidy-up arm."
-   ],
-   "mon": [
-    "Perception: checkpoint",
-    "Your own notes",
-    "Explain domain randomisation and defend your accuracy numbers."
-   ],
-   "out": "Fine-tune and deploy CNNs, measure a sim-to-real gap",
-   "done": "P3: real-photo demo and chart",
-   "short": "CNNs"
-  },
-  {
-   "n": 16,
-   "phase": "AI for robots",
-   "t": "Reinforcement learning with MuJoCo",
-   "fun": "Control vs AI",
-   "why": "Robot-learning teams want people who can build environments and evaluate RL honestly.",
-   "core": [
-    "su",
-    "mj"
-   ],
-   "ref": [
-    "sb3"
-   ],
-   "opt": [
-    "hfrl",
-    "dxde"
-   ],
-   "paper": [
-    "Schulman et al. 2017, PPO",
-    "https://arxiv.org/abs/1707.06347"
-   ],
-   "spend": "Environment design, evaluation over several seeds",
-   "skim": "RL theory proofs",
-   "skip": "Writing PPO from scratch (use Stable-Baselines3 first)",
-   "days": [
-    [
-     "RL: basics",
-     "Spinning Up: introduction to RL",
-     "Gymnasium CartPole: random agent, then PPO with Stable-Baselines3."
-    ],
-    [
-     "MuJoCo: modelling + paper",
-     "Paper of the week + MuJoCo modelling guide",
-     "Write a cart-pole MJCF file yourself."
-    ],
-    [
-     "RL: your own environment",
-     "Gymnasium docs: custom environments",
-     "Wrap your MJCF as an environment; train PPO over 3 seeds."
-    ],
-    [
-     "Control in MuJoCo",
-     "Your Week 12 code",
-     "Run your LQR in the same MuJoCo model."
-    ]
-   ],
-   "sat": [
-    "Project P4 done: classical vs RL",
-    "Randomise mass, friction and noise; plot success rate for LQR vs PPO; record a video."
-   ],
-   "mon": [
-    "RL: checkpoint",
-    "Optional: PINN taster with DeepXDE",
-    "Defend when you would choose classical control over RL."
-   ],
-   "out": "Model robots in MJCF, design RL environments, evaluate fairly",
-   "done": "P4: robustness plot",
-   "short": "RL"
-  },
-  {
-   "n": 17,
-   "phase": "Humanoid capstone",
-   "t": "Humanoid modelling in MuJoCo",
-   "fun": "Humanoid from scratch",
-   "why": "Humanoid companies in London hire for simulation, control and RL. This is your flagship project.",
-   "core": [
-    "mj",
-    "ua"
-   ],
-   "ref": [
-    "rvc"
-   ],
-   "opt": [],
-   "paper": [
-    "Todorov et al. 2012, MuJoCo",
-    ""
-   ],
-   "spend": "A clean model with correct masses and contacts",
-   "skim": "Visual meshes",
-   "skip": "Hands with many fingers",
-   "days": [
-    [
-     "Humanoid: design",
-     "Underactuated Robotics: simple models of walking",
-     "Choose about 19 joints, proportions and masses; sketch the design."
-    ],
-    [
-     "Humanoid: legs + paper",
-     "Paper of the week",
-     "Write the pelvis and legs in MJCF."
-    ],
-    [
-     "Humanoid: torso, arms and sensors",
-     "MuJoCo docs: actuators and sensors",
-     "Actuators with limits, foot force sensors and an IMU."
-    ],
-    [
-     "Humanoid: standing",
-     "Corke RVC ch. 9 as reference",
-     "PD control with gravity compensation so it stands."
-    ]
-   ],
-   "sat": [
-    "Project: poke test",
-    "It stands for 60 seconds while you push it; mirror it in RViz through ROS 2."
-   ],
-   "mon": [
-    "Humanoid: checkpoint",
-    "Your own notes",
-    "Explain why a humanoid is underactuated."
-   ],
-   "out": "Model a floating-base robot with contacts; control a standing posture",
-   "done": "Standing humanoid video",
-   "short": "Humanoid"
-  },
-  {
-   "n": 18,
-   "phase": "Humanoid capstone",
-   "t": "Humanoid walking with ZMP control",
-   "fun": "First steps",
-   "why": "Model-based walking is what control teams expect you to understand before any learned gait.",
-   "core": [
-    "ua"
-   ],
-   "ref": [
-    "mj"
-   ],
-   "opt": [],
-   "paper": [
-    "Kajita et al. 2003, ZMP preview control",
-    ""
-   ],
-   "spend": "LIPM and ZMP preview control",
-   "skim": "Full centroidal dynamics",
-   "skip": "Rough terrain",
-   "days": [
-    [
-     "Walking: inverted pendulum and ZMP",
-     "Underactuated Robotics walking chapter",
-     "Simulate the linear inverted pendulum in Python."
-    ],
-    [
-     "Walking: preview control + paper",
-     "Paper of the week",
-     "Implement ZMP preview control in Python."
-    ],
-    [
-     "Walking: feet and leg IK",
-     "Your Week 11 IK code",
-     "Swing-foot trajectories; leg IK to joint targets."
-    ],
-    [
-     "Walking: integration",
-     "MuJoCo docs",
-     "Run the full walker in MuJoCo."
-    ]
-   ],
-   "sat": [
-    "Project: first 10 metres",
-    "The humanoid walks 10 m; plot the ZMP staying inside the support polygon."
-   ],
-   "mon": [
-    "Walking: checkpoint",
-    "Your own notes",
-    "Explain ZMP and the support polygon with a sketch."
-   ],
-   "out": "Generate walking from a reduced model and track it on a full robot",
-   "done": "Walking video and ZMP plot",
-   "short": "Walking"
-  },
-  {
-   "n": 19,
-   "phase": "Humanoid capstone",
-   "t": "Balance, push recovery and learned walking",
-   "fun": "Kick it, it won't fall",
-   "why": "Combining model-based control with learning is where humanoid teams are heading.",
-   "core": [
-    "ua",
-    "sb3"
-   ],
-   "ref": [
-    "mj"
-   ],
-   "opt": [],
-   "paper": [
-    "Pratt et al. 2006, Capture Point + Peng et al. 2018, Dynamics randomization",
-    "https://arxiv.org/abs/1710.06537"
-   ],
-   "spend": "Capture point and fair comparisons",
-   "skim": "Whole-body QP control",
-   "skip": "Full RL walking from scratch on a laptop",
-   "days": [
-    [
-     "Balance: capture point",
-     "Underactuated Robotics + Pratt paper",
-     "Compute the capture point from the CoM state."
-    ],
-    [
-     "Balance: push recovery + paper",
-     "Paper of the week",
-     "Calibrated pushes; ankle, hip and stepping strategies."
-    ],
-    [
-     "Learning: residual policy",
-     "Stable-Baselines3 docs + Peng paper",
-     "Wrap the walker as an environment; PPO learns corrections on top of it."
-    ],
-    [
-     "Learning: domain randomisation",
-     "Peng paper",
-     "Randomise mass, friction and motor strength; train again."
-    ]
-   ],
-   "sat": [
-    "Project P5 done: kick test",
-    "Video of push recovery, plus a table of classical vs classical-plus-learning on robustness, speed and energy."
-   ],
-   "mon": [
-    "Humanoid: checkpoint",
-    "Your own notes",
-    "Present the whole humanoid project to each other in 5 minutes."
-   ],
-   "out": "Balance strategies, residual RL, robustness testing",
-   "done": "P5: kick-test video and comparison table",
-   "short": "Balance"
-  },
-  {
-   "n": 20,
-   "phase": "Get hired",
-   "t": "Portfolio, interviews and launch",
-   "fun": "Get hired",
-   "why": "Turning 19 weeks of work into offers: clear write-ups, interview practice, and visibility.",
-   "core": [
-    "neet",
-    "tih"
-   ],
-   "ref": [
-    "lp"
-   ],
-   "opt": [],
-   "paper": null,
-   "spend": "Mock interviews and clear project write-ups",
-   "skim": "Exotic algorithm topics",
-   "skip": "Starting new projects this week",
-   "days": [
-    [
-     "Write-up: technical report",
-     "Overleaf LaTeX templates",
-     "A 4-6 page report on the humanoid project."
-    ],
-    [
-     "Portfolio site",
-     "GitHub Pages docs",
-     "One page linking all five projects with videos."
-    ],
-    [
-     "Mock interviews: robotics system design",
-     "Tech Interview Handbook",
-     "Two mock rounds each: a warehouse robot, a pick-and-place cell."
-    ],
-    [
-     "Behavioural interviews",
-     "Amazon Leadership Principles",
-     "Write 6 STAR stories from these 20 weeks."
-    ]
-   ],
-   "sat": [
-    "Launch",
-    "A 3-minute video of the whole journey; LinkedIn launch post; send to 10 target companies."
-   ],
-   "mon": [
-    "Retrospective",
-    "Your scorecards",
-    "What worked, what didn't; plan the next 20 weeks (hardware?)."
-   ],
-   "out": "Present your work clearly and interview with confidence",
-   "done": "Portfolio live, report published, applications out",
-   "short": "Hired"
-  }
- ],
- "S": [
-  [
-   "Python",
-   1,
-   2,
-   14
-  ],
-  [
-   "Linux and Git",
-   1,
-   2,
-   6
-  ],
-  [
-   "C",
-   3,
-   3,
-   4
-  ],
-  [
-   "C++",
-   4,
-   6,
-   12
-  ],
-  [
-   "Maths and transforms",
-   5,
-   5,
-   12
-  ],
-  [
-   "ROS 2",
-   6,
-   7,
-   10
-  ],
-  [
-   "Simulation",
-   7,
-   7,
-   17
-  ],
-  [
-   "Control",
-   8,
-   8,
-   12
-  ],
-  [
-   "State estimation",
-   9,
-   9,
-   10
-  ],
-  [
-   "Planning",
-   10,
-   10,
-   11
-  ],
-  [
-   "Kinematics",
-   11,
-   11,
-   12
-  ],
-  [
-   "Vision",
-   13,
-   13,
-   15
-  ],
-  [
-   "Machine learning",
-   14,
-   14,
-   16
-  ],
-  [
-   "Reinforcement learning",
-   16,
-   16,
-   19
-  ],
-  [
-   "Interview skills",
-   3,
-   10,
-   20
-  ]
- ],
- "M": [
-  [
-   5,
-   "Meets the basics of SDE-intern listings: one language, data structures, OOP. Start applying."
-  ],
-  [
-   10,
-   "First robotics project shipped (P1)."
-  ],
-  [
-   13,
-   "Robotics portfolio: ROS 2, control, estimation, vision (P1-P2)."
-  ],
-  [
-   16,
-   "AI for robots added (P3-P4)."
-  ],
-  [
-   20,
-   "Full portfolio with humanoid capstone."
-  ]
- ],
- "start": "2026-12-15"
 }
