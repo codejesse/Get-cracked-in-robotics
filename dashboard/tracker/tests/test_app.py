@@ -169,3 +169,66 @@ class PermissionTests(Base):
         for name, args in [("today", []), ("weeks", []), ("week", [1]), ("progress", []), ("hub", []), ("group", []),
                            ("account", []), ("guide", []), ("privacy", []), ("submission_add", [Day.objects.first().pk])]:
             self.assertEqual(self.client.get(reverse(name, args=args)).status_code, 200, name)
+
+
+class WeekBranchTests(Base):
+    def test_submit_week_branch_builds_links_and_saves_github(self):
+        a = self.make("ada")
+        self.client.force_login(a)
+        url = reverse("week_submit", args=[3])
+        r = self.client.get(url)
+        self.assertContains(r, "week-03")
+        self.assertContains(r, "GitHub username")  # asked for once, since the profile has none
+        r = self.client.post(url, {"github": "ada-l", "branch": "week-03", "notes": "linked list", "visibility": "group"})
+        sub = Submission.objects.get(user=a, week__number=3)
+        self.assertRedirects(r, sub.get_absolute_url())
+        self.assertEqual(sub.repo, "https://github.com/ada-l/Get-cracked-in-robotics")
+        self.assertEqual(sub.link, "https://github.com/ada-l/Get-cracked-in-robotics/tree/week-03")
+        self.assertIn("compare/main...ada-l:Get-cracked-in-robotics:week-03", sub.compare_url)
+        self.assertTrue(sub.folder.startswith("weeks/w03-"))
+        a.profile.refresh_from_db()
+        self.assertEqual(a.profile.github, "ada-l")
+        page = self.client.get(sub.get_absolute_url())
+        self.assertContains(page, "Review changes")
+
+    def test_one_submission_per_week_and_fixes_requeue(self):
+        a = self.make("ada")
+        a.profile.github = "ada-l"
+        a.profile.save()
+        self.client.force_login(a)
+        url = reverse("week_submit", args=[2])
+        self.assertNotContains(self.client.get(url), "GitHub username")
+        self.client.post(url, {"branch": "week-02", "notes": "v1", "visibility": "group"})
+        Submission.objects.filter(user=a).update(status="changes")
+        self.client.post(url, {"branch": "week-02", "notes": "v2, fixed", "visibility": "public"})
+        subs = Submission.objects.filter(user=a, week__number=2)
+        self.assertEqual(subs.count(), 1)
+        self.assertEqual((subs[0].notes, subs[0].status, subs[0].visibility), ("v2, fixed", "submitted", "public"))
+
+    def test_rejects_bad_branch_and_respects_custom_repo(self):
+        a = self.make("ada")
+        a.profile.repo = "https://github.com/codejesse/Get-cracked-in-robotics.git"
+        a.profile.save()
+        self.client.force_login(a)
+        url = reverse("week_submit", args=[1])
+        r = self.client.post(url, {"branch": "week 01; rm -rf", "visibility": "group"})
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(Submission.objects.exists())
+        self.client.post(url, {"branch": "week-01", "visibility": "group"})
+        sub = Submission.objects.get()
+        self.assertEqual(sub.compare_url, "https://github.com/codejesse/Get-cracked-in-robotics/compare/main...week-01")
+
+    def test_group_sees_branch_on_day_week_and_hub(self):
+        a, b = self.make("ada"), self.make("bob")
+        g = StudyGroup.objects.create(name="g", code=StudyGroup.new_code(), created_by=a)
+        for u in (a, b):
+            u.profile.group, u.profile.github = g, u.username
+            u.profile.save()
+        self.client.force_login(a)
+        self.client.post(reverse("week_submit", args=[1]), {"branch": "week-01", "visibility": "group"})
+        self.client.force_login(b)
+        day = Day.objects.get(week__number=1, position=2)
+        self.assertContains(self.client.get(day.get_absolute_url()), "week-01")
+        self.assertContains(self.client.get(reverse("week", args=[1])), "week-01")
+        self.assertContains(self.client.get(reverse("hub")), "week-01")
+        self.assertContains(self.client.get(reverse("guide")), "scripts/week.sh")

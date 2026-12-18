@@ -63,10 +63,10 @@
 
   <div class="grid2">
     <section class="card">
-      <h2>Submissions this week</h2>
+      <div class="hd"><h2>Submissions this week</h2><a class="btn sm primary" href="{% url 'week_submit' week.number %}">{% if my_sub %}Update yours{% else %}Submit your branch{% endif %}</a></div>
       <div class="list">
-        {% for s in submissions %}<div class="li"><a href="{{ s.get_absolute_url }}">{{ s.user.username }} · {{ s.title }}</a><span class="st st-{{ s.status }}">{{ s.get_status_display }}</span></div>
-        {% empty %}<p class="mute small" style="margin:0">None yet. Submit from a day's page.</p>{% endfor %}
+        {% for s in submissions %}<div class="li"><a href="{{ s.get_absolute_url }}">{{ s.user.username }} · {% if s.branch %}<code>{{ s.branch }}</code>{% else %}{{ s.title }}{% endif %}</a><span class="st st-{{ s.status }}">{{ s.get_status_display }}</span></div>
+        {% empty %}<p class="mute small" style="margin:0">None yet. Push <code>{{ branch }}</code> to GitHub, then submit it.</p>{% endfor %}
       </div>
     </section>
     <section class="card">

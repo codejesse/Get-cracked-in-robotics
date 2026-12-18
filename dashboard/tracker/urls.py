@@ -10,6 +10,7 @@ urlpatterns = [
     path("day/<int:pk>/tasks/add/", v.add_task, name="task_add"),
     path("day/<int:pk>/notes/", v.save_note, name="note_save"),
     path("day/<int:day>/submit/", v.SubmissionCreate.as_view(), name="submission_add"),
+    path("week/<int:number>/submit/", v.week_submit, name="week_submit"),
     path("tasks/<int:pk>/delete/", v.delete_task, name="task_delete"),
     path("weeks/", v.weeks, name="weeks"),
     path("week/<int:number>/", v.week_view, name="week"),

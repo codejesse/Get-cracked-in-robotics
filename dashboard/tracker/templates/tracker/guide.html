@@ -1,29 +1,31 @@
 {% extends "tracker/base.html" %}
 {% block title %}How to submit · Get Cracked Robotics{% endblock %}
 {% block content %}
-<div class="head"><h1>How to submit your work</h1><div class="meta">Every robotics team works through Git, pull requests and CI. Practise it every day, so it's second nature by the time you interview.</div></div>
+<div class="head"><h1>How to submit your work</h1><div class="meta">One branch per week. Commit every day, push, and submit the branch once. Your group always sees your latest push.</div></div>
 <div class="card md" style="max-width:820px">
 <h2>Once</h2>
 <ol>
-<li><b>Fork</b> <a href="https://github.com/{{ github_repo }}">the repo</a> to your GitHub account, then clone your fork:<pre><code>git clone https://github.com/&lt;you&gt;/Get-cracked-in-robotics.git</code></pre></li>
-<li>Add your GitHub username on your <a href="{% url 'account' %}">account page</a> so your group can find your fork.</li>
+<li><b>Fork</b> <a href="https://github.com/{{ github_repo }}">the repo</a> on GitHub (top-right "Fork" button), then clone your fork:<pre><code>git clone https://github.com/YOUR-USERNAME/Get-cracked-in-robotics.git
+cd Get-cracked-in-robotics</code></pre></li>
+<li>Add your GitHub username on your <a href="{% url 'account' %}">account page</a>, or the first time you submit.</li>
 </ol>
-<h2>Every day</h2>
+<h2>Each week</h2>
 <ol>
-<li><b>Branch:</b> <code>git switch -c w01-d2</code> (week and day).</li>
-<li><b>Work</b> in that day's folder, e.g. <code>weeks/w01-python-fundamentals/d2-python-conditionals-and-loops/</code>.</li>
-<li><b>Test</b> before you push: <code>pytest</code> for Python, <code>ctest</code> for C++, <code>colcon test</code> for ROS 2 packages.</li>
-<li><b>Commit and push:</b> <code>git add -A &amp;&amp; git commit -m "Add grid path script" &amp;&amp; git push -u origin w01-d2</code></li>
-<li><b>Open a pull request</b> in your fork (into your own <code>main</code>). CI runs on it.</li>
-<li><b>Submit</b> the pull request link on the day's page. Choose "My study group" or "Everyone".</li>
-<li>Your group <b>reviews</b>: approve or ask for changes. Fix, push again, then <b>merge</b>.</li>
+<li><b>Start the week's branch</b> (week 3 here):<pre><code>./scripts/week.sh 3</code></pre>This creates <code>week-03</code> from the latest curriculum and shows the week's folder. Running it again switches back to the branch.</li>
+<li><b>Each day,</b> work in that day's folder, e.g. <code>weeks/w03-c-programming-memory-and-pointers/d2-…/</code>, then commit and push:<pre><code>git add -A
+git commit -m "w03 d2: linked list with tests"
+git push -u origin week-03</code></pre></li>
+<li><b>Submit the branch once</b> from the week page. Choose "My study group" or "Everyone". The dashboard builds the links for you.</li>
+<li>Your group <b>reviews</b> what changed and approves it or asks for changes. Push fixes to the same branch and click <b>Update</b>: it goes back in their queue.</li>
 </ol>
-<h2>Robotics-specific</h2>
+<p class="mute">Your <code>main</code> stays clean, so next week's branch starts fresh. If a later week needs earlier code, merge that week in: <code>git merge week-07</code>.</p>
+<h2>Before you push</h2>
 <ul>
-<li><b>ROS 2 packages:</b> add GitHub Actions with <a href="https://github.com/ros-tooling/action-ros-ci">action-ros-ci</a> (week 11 shows how).</li>
+<li><b>Test:</b> <code>pytest</code> for Python, <code>ctest</code> for C++, <code>colcon test</code> for ROS 2. If you turn on GitHub Actions in your fork, every push to a <code>week-*</code> branch runs your tests automatically.</li>
 <li><b>rosbags:</b> small ones in <a href="https://git-lfs.com/">Git LFS</a>; big ones as release assets. Never as plain Git files.</li>
-<li><b>Docker images:</b> build them in CI and push to GitHub Container Registry.</li>
-<li><b>Never commit secrets:</b> API keys, <code>.env</code> files or SROS2 private keys. Turn on GitHub secret scanning (week 18).</li>
+<li><b>Never commit secrets:</b> API keys, <code>.env</code> files or SROS2 private keys (week 18).</li>
 </ul>
+<h2>Want pull-request practice?</h2>
+<p>Teams review through pull requests, and interviewers ask about them. Any week, open a pull request from <code>week-NN</code> into your own fork's <code>main</code> and submit the branch as usual. Week 2 and week 11 cover this properly.</p>
 </div>
 {% endblock %}

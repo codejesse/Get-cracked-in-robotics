@@ -21,7 +21,7 @@
     <section class="card" style="padding:4px 20px">
       <div class="list">
       {% for s in submissions %}
-        <div class="li" style="padding:12px 0"><span><a href="{{ s.get_absolute_url }}" style="font-weight:500">{{ s.title }}</a><br><span class="mute small">{{ s.user.username }} · week {{ s.day.week.number }} · {{ s.created|timesince }} ago{% with n=s.comments.all|length %}{% if n %} · {{ n }} comment{{ n|pluralize }}{% endif %}{% endwith %}</span></span>
+        <div class="li" style="padding:12px 0"><span><a href="{{ s.get_absolute_url }}" style="font-weight:500">{{ s.title }}</a><br><span class="mute small">{{ s.user.username }} · week {{ s.week.number }}{% if s.branch %} · <code>{{ s.branch }}</code>{% endif %} · {{ s.created|timesince }} ago{% with n=s.comments.all|length %}{% if n %} · {{ n }} comment{{ n|pluralize }}{% endif %}{% endwith %}</span></span>
           <span class="st st-{{ s.status }}">{{ s.get_status_display }}</span></div>
       {% empty %}<p class="mute small" style="padding:12px 0;margin:0">Nothing here yet.{% if tab == 'public' %} Choose "Everyone" when you submit to share your work here.{% endif %}</p>{% endfor %}
       </div>

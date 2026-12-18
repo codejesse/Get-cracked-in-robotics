@@ -2,6 +2,7 @@ name: CI/CD
 on:
   push:
     branches: [main]
+    paths-ignore: ["weeks/**"]
   pull_request:
 
 permissions:
@@ -52,6 +53,7 @@ jobs:
   image:
     name: Build and push Docker image
     needs: test
+    if: github.repository == 'codejesse/Get-cracked-in-robotics'
     runs-on: ubuntu-latest
     permissions: { contents: read, packages: write }
     steps:
@@ -75,7 +77,7 @@ jobs:
 
   deploy:
     name: Deploy to Render
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.repository == 'codejesse/Get-cracked-in-robotics' && github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [test, image]
     runs-on: ubuntu-latest
     environment: production

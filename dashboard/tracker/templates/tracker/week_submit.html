@@ -1,0 +1,30 @@
+{% extends "tracker/base.html" %}
+{% block title %}Submit week {{ week.number }} · Get Cracked Robotics{% endblock %}
+{% block content %}
+<div class="head"><span class="crumb"><a href="{{ week.get_absolute_url }}">← Week {{ week.number }} · {{ week.title }}</a></span>
+  <h1>{% if sub %}Update your week {{ week.number }} submission{% else %}Submit week {{ week.number }}{% endif %}</h1>
+  <div class="meta">One branch per week. Push it, paste its name, and your group reviews everything on it. Keep pushing all week: the link always shows your latest work.</div></div>
+<div class="grid2">
+  <section class="card md">
+    <h2>Push your branch</h2>
+    <p>In your clone of {% if repo_url %}<a href="{{ repo_url }}" target="_blank" rel="noopener">your repo</a>{% else %}your fork{% endif %}:</p>
+<pre><code>./scripts/week.sh {{ week.number }}   # start or resume {{ branch }}
+# work in {{ folder|default:"this week's folder" }}/
+git add -A
+git commit -m "w{{ week.number|stringformat:'02d' }}: what you did"
+git push -u origin {{ branch }}</code></pre>
+    <p class="mute small">No script? <code>git switch -c {{ branch }}</code> does the same. New here? Read <a href="{% url 'guide' %}">How to submit</a>.</p>
+  </section>
+  <form method="post" class="card stack" style="gap:14px">{% csrf_token %}
+    <h2>Submit it</h2>
+    {% if form.non_field_errors %}<div class="msg error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+    {% for f in form %}
+    <div><label for="{{ f.id_for_label }}">{{ f.label|capfirst }}</label>{{ f }}
+      {% if f.help_text %}<div class="mute small" style="margin-top:4px">{{ f.help_text }}</div>{% endif %}{% for e in f.errors %}<div class="err">{{ e }}</div>{% endfor %}</div>
+    {% endfor %}
+    {% if repo_url %}<p class="mute small" style="margin:0">Links to <code>{{ repo_url }}/tree/&lt;branch&gt;</code>. Wrong repo? Change it on your <a href="{% url 'account' %}">account page</a>.</p>{% endif %}
+    <div class="row"><button class="primary" type="submit">{% if sub %}Update{% else %}Submit branch{% endif %}</button><a class="btn" href="{{ week.get_absolute_url }}">Cancel</a>
+      {% if sub %}<a class="btn ghost" href="{{ sub.get_absolute_url }}">View submission</a>{% endif %}</div>
+  </form>
+</div>
+{% endblock %}

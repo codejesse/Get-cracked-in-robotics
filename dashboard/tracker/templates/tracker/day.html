@@ -31,11 +31,14 @@
     </section>
 
     <section class="card">
-      <div class="hd"><h2>Submissions</h2><a class="btn sm primary" href="{% url 'submission_add' day.pk %}">Submit work</a></div>
+      <div class="hd"><h2>This week's branch</h2><a class="btn sm primary" href="{% url 'week_submit' week.number %}">{% if my_sub %}Update submission{% else %}Submit week {{ week.number }}{% endif %}</a></div>
+      <div class="md small"><pre style="margin:0 0 12px"><code>git switch {{ branch }}
+git add -A && git commit -m "w{{ week.number|stringformat:'02d' }} d{{ day.position }}: what you did"
+git push -u origin {{ branch }}</code></pre></div>
       <div class="list">
         {% for s in submissions %}
-        <div class="li"><a href="{{ s.get_absolute_url }}">{{ s.user.username }} · {{ s.title }}</a><span class="st st-{{ s.status }}">{{ s.get_status_display }}{% with n=s.comments.all|length %}{% if n %} · {{ n }} comment{{ n|pluralize }}{% endif %}{% endwith %}</span></div>
-        {% empty %}<p class="mute small" style="margin:0">Push your work to GitHub, then submit the pull request or commit link. <a href="{% url 'guide' %}">How to submit</a></p>{% endfor %}
+        <div class="li"><a href="{{ s.get_absolute_url }}">{{ s.user.username }} · {% if s.branch %}<code>{{ s.branch }}</code>{% else %}{{ s.title }}{% endif %}</a><span class="st st-{{ s.status }}">{{ s.get_status_display }}{% with n=s.comments.all|length %}{% if n %} · {{ n }} comment{{ n|pluralize }}{% endif %}{% endwith %}</span></div>
+        {% empty %}<p class="mute small" style="margin:0">Commit each day's work to <code>{{ branch }}</code>{% if day.folder %} in <code>{{ day.folder }}/</code>{% endif %}. Submit the branch once; your group sees every push. <a href="{% url 'guide' %}">How to submit</a></p>{% endfor %}
       </div>
     </section>
 

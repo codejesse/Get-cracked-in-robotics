@@ -2,15 +2,19 @@
 {% block title %}{{ sub.title }} · Get Cracked Robotics{% endblock %}
 {% block content %}
 <div class="head">
-  <span class="crumb"><a href="{{ sub.day.get_absolute_url }}">Week {{ sub.day.week.number }} · {{ sub.day.title }}</a></span>
+  <span class="crumb">{% if sub.day %}<a href="{{ sub.day.get_absolute_url }}">Week {{ sub.week.number }} · {{ sub.day.title }}</a>{% else %}<a href="{{ sub.week.get_absolute_url }}">Week {{ sub.week.number }} · {{ sub.week.title }}</a>{% endif %}</span>
   <h1>{{ sub.title }}</h1>
   <div class="row"><span class="st st-{{ sub.status }}">{{ sub.get_status_display }}</span><span class="mute small">by {{ sub.user.username }} · {{ sub.created|date:"j M, H:i" }} · {{ sub.get_visibility_display }}</span>
-    {% if sub.user == user %}<a class="btn sm" href="{% url 'submission_edit' sub.pk %}">Edit</a><a class="btn sm ghost" href="{% url 'submission_delete' sub.pk %}">Delete</a>{% endif %}</div>
+    {% if sub.user == user %}<a class="btn sm" href="{% if sub.is_week_branch and not sub.day %}{% url 'week_submit' sub.week.number %}{% else %}{% url 'submission_edit' sub.pk %}{% endif %}">Edit</a><a class="btn sm ghost" href="{% url 'submission_delete' sub.pk %}">Delete</a>{% endif %}</div>
 </div>
 <div class="grid2">
   <section class="card">
     <h2>Work</h2>
-    {% if sub.link %}<p style="margin-top:0"><a href="{{ sub.link }}" target="_blank" rel="noopener">{{ sub.link }}</a></p>{% endif %}
+    {% if sub.is_week_branch %}
+    <p style="margin-top:0">Branch <code>{{ sub.branch }}</code> on <a href="{{ sub.repo }}" target="_blank" rel="noopener">{{ sub.repo|cut:"https://github.com/" }}</a></p>
+    <div class="row" style="margin-bottom:12px"><a class="btn sm primary" href="{{ sub.compare_url|default:sub.branch_url }}" target="_blank" rel="noopener">Review changes</a><a class="btn sm" href="{{ sub.branch_url }}{% if sub.folder %}/{{ sub.folder }}{% endif %}" target="_blank" rel="noopener">Browse files</a><a class="btn sm" href="{{ sub.commits_url }}" target="_blank" rel="noopener">Commits</a></div>
+    <p class="mute small">Links always show the latest push. Comment with a file and line, e.g. <code>d3/grid.py:42</code>.</p>
+    {% elif sub.link %}<p style="margin-top:0"><a href="{{ sub.link }}" target="_blank" rel="noopener">{{ sub.link }}</a></p>{% endif %}
     {% if sub.file %}<p><a href="{{ sub.file.url }}">Download attached file</a></p>{% endif %}
     <div class="md">{{ sub.notes|markdown }}</div>
   </section>

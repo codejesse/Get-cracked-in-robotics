@@ -1,5 +1,7 @@
 # Contributing
 
+> **Learners:** your `week-NN` branches stay in your fork. Please don't open pull requests with your weekly work here; submit them on the dashboard instead.
+
 Thanks for helping. There are two kinds of contribution.
 
 ## 1. The curriculum

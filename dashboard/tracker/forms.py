@@ -95,6 +95,34 @@ class SubmissionForm(forms.ModelForm):
         return data
 
 
+BRANCH_RE = r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,99}$"
+GITHUB_RE = r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$"
+
+
+class WeekSubmissionForm(forms.ModelForm):
+    """One submission per learner per week: the branch they pushed."""
+    github = forms.RegexField(GITHUB_RE, label="Your GitHub username", required=False,
+                              error_messages={"invalid": "That isn't a valid GitHub username."})
+    branch = forms.RegexField(BRANCH_RE, label="Branch you pushed",
+                              error_messages={"invalid": "Use letters, numbers, dots, dashes and slashes only."})
+
+    class Meta:
+        model = Submission
+        fields = ["branch", "notes", "visibility"]
+        widgets = {"notes": forms.Textarea(attrs={"rows": 5})}
+        labels = {"notes": "Notes for your reviewers: what works, what broke, what to look at"}
+
+    def __init__(self, *a, profile=None, **kw):
+        super().__init__(*a, **kw)
+        self.profile = profile
+        if profile and profile.repo_url:
+            del self.fields["github"]
+        else:
+            self.fields["github"].required = True
+            self.fields["github"].help_text = "Saved to your account. Your fork is github.com/USERNAME/Get-cracked-in-robotics."
+        self.order_fields(["github", "branch", "notes", "visibility"])
+
+
 class CommentForm(forms.ModelForm):
     class Meta:
         model = Comment
@@ -114,7 +142,7 @@ class ProfileForm(forms.ModelForm):
 
     class Meta:
         model = Profile
-        fields = ["start_date", "github", "email_updates", "show_in_community"]
+        fields = ["start_date", "github", "repo", "email_updates", "show_in_community"]
         widgets = {"start_date": forms.DateInput(attrs={"type": "date"})}
         help_texts = {"start_date": "Moving this shifts which day counts as today. Your ticks stay put."}
 

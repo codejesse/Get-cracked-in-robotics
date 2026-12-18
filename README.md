@@ -20,17 +20,23 @@ One task a day, about 3 hours, morning or night. Every week ends with something 
 | **Each day** | What to learn (best free resource first), what to build, and a short extra (LinkedIn post, interview practice) |
 | **Each week** | Core / reference / optional resources, what to spend time on, skim and skip, a paper from week 6, a clear "done when", and a check-in thread |
 | **Study groups** | Up to 4 people see each other's streaks and heatmaps and review each other's submissions |
-| **Submissions** | You push to GitHub, open a pull request, and submit the link; your group approves it or asks for changes. Share to the community Hub if you want |
+| **Submissions** | One branch per week (`week-03`). Push it, submit it once, and your group reviews it: approve, or ask for changes. Share to the community Hub if you want |
 
 Browse the whole plan without an account: [weeks/](weeks/).
 
 ## Start learning
 
-1. **Fork this repo.** Your code lives in your fork, in each day's folder.
-2. **Sign up on the dashboard**, set your start date, and start or join a study group.
-3. Each day: open today's task → do it → push → open a PR → submit the link → tick it off.
+1. **Fork this repo** and clone your fork. Sign up on the dashboard and start or join a study group.
+2. **Each week, one branch:**
+   ```bash
+   ./scripts/week.sh 3                      # creates week-03 from the latest curriculum
+   # work in weeks/w03-…/d1-…, d2-…, …
+   git add -A && git commit -m "w03 d2: linked list with tests"
+   git push -u origin week-03
+   ```
+3. **Submit the branch once** from the week page. Your group reviews every push to it, and you tick off each day as you go.
 
-The dashboard's **How to submit** page walks through the Git workflow, including ROS 2 CI, rosbags and keeping secrets out of your repo.
+Turn on Actions in your fork and every push to a `week-*` branch runs your tests. The dashboard's **How to submit** page has the details.
 
 ## Improve the curriculum
 

@@ -34,6 +34,7 @@ from .forms import (
     SubmissionForm,
     TaskForm,
     WeekForm,
+    WeekSubmissionForm,
 )
 from .models import CheckIn, Day, Note, Resource, Scorecard, StudyGroup, Submission, Task, Tick, Week
 
@@ -149,7 +150,9 @@ def day_view(request, pk=None):
         "is_today": day.index == prof.today_index(len(days)), "people": people, "me": people[0],
         "total_weeks": days[-1].week.number,
         "resources": _resources_for(day, me),
-        "submissions": day.submissions.filter(visible_q(me, circle)).select_related("user").prefetch_related("comments"),
+        "submissions": Submission.objects.filter(week=day.week).filter(visible_q(me, circle)).select_related("user").prefetch_related("comments"),
+        "my_sub": Submission.objects.filter(week=day.week, user=me, day__isnull=True).first(),
+        "branch": f"week-{day.week.number:02d}",
         "note_form": NoteForm(instance=Note.objects.filter(user=me, day=day).first()),
         "suggest_url": f"https://github.com/{settings.GITHUB_REPO}/issues/new?template=curriculum.yml&title={quote(title)}",
     })
@@ -242,7 +245,9 @@ def week_view(request, number):
         "people": [(p["user"], progress.week_percent(p, wd)) for p in people],
         "start": prof.date_of(wd[0]) if wd else None, "end": prof.date_of(wd[-1]) if wd else None,
         "resources": Resource.visible_to(request.user).filter(week=week, day__isnull=True),
-        "submissions": Submission.objects.filter(day__week=week).filter(visible_q(request.user, circle)).select_related("user", "day"),
+        "submissions": Submission.objects.filter(week=week).filter(visible_q(request.user, circle)).select_related("user", "day"),
+        "my_sub": Submission.objects.filter(week=week, user=request.user, day__isnull=True).first(),
+        "branch": f"week-{week.number:02d}",
         "checkins": week.checkins.filter(visible_q(request.user, circle)).select_related("user")[:50],
         "checkin_form": form,
         "score_form": ScorecardForm(instance=card),
@@ -334,14 +339,14 @@ def hub(request):
     tab = request.GET.get("tab", "group")
     if tab == "all" and not me.is_staff:
         tab = "public"
-    qs = Submission.objects.select_related("user", "day", "day__week").prefetch_related("comments")
+    qs = Submission.objects.select_related("user", "week").prefetch_related("comments")
     if tab == "group":
         qs = qs.filter(user__in=circle)
     elif tab == "public":
         qs = qs.filter(visibility="public")
     week = request.GET.get("week", "")
     if week.isdigit():
-        qs = qs.filter(day__week__number=int(week))
+        qs = qs.filter(week__number=int(week))
     since = timezone.now() - datetime.timedelta(days=7)
     active_ids = set(Tick.objects.filter(created__gte=since).values_list("user_id", flat=True))
     days = progress.all_days()
@@ -360,7 +365,7 @@ def hub(request):
 
 @login_required
 def submission_view(request, pk):
-    sub = get_object_or_404(Submission.objects.select_related("user", "day"), pk=pk)
+    sub = get_object_or_404(Submission.objects.select_related("user", "day", "week"), pk=pk)
     me = request.user
     if not can_see(me, sub.user, sub.visibility):
         raise Http404
@@ -413,7 +418,8 @@ def export_data(request):
         "tasks": [{"week": t.day.week.number, "day": t.day.position, "text": t.text} for t in me.tasks.select_related("day__week")],
         "notes": [{"week": n.day.week.number, "day": n.day.position, "text": n.text} for n in me.notes.select_related("day__week")],
         "resources": [{"name": r.name, "url": r.url, "week": r.week.number} for r in me.resources.select_related("week")],
-        "submissions": [{"title": s.title, "link": s.link, "notes": s.notes, "status": s.status, "at": s.created.isoformat()}
+        "submissions": [{"week": s.week.number if s.week else None, "title": s.title, "repo": s.repo, "branch": s.branch,
+                         "link": s.link, "notes": s.notes, "status": s.status, "at": s.created.isoformat()}
                         for s in me.submissions.all()],
         "checkins": [{"week": c.week.number, "text": c.text, "link": c.link} for c in me.checkins.select_related("week")],
         "scorecards": [{"week": s.week.number, "shipped": s.shipped, "hours": str(s.hours)} for s in me.scorecards.select_related("week")],
@@ -452,6 +458,34 @@ class StaffOnly(LoginRequiredMixin, UserPassesTestMixin):
         return self.request.user.is_staff
 
 
+@login_required
+def week_submit(request, number):
+    """Submit (or update) this week's branch. One per learner per week; the link is worked out for them."""
+    week = get_object_or_404(Week, number=number)
+    me = request.user
+    prof = progress.profile_of(me)
+    sub = Submission.objects.filter(week=week, user=me, day__isnull=True).first()
+    initial = {} if sub else {"branch": f"week-{week.number:02d}"}
+    form = WeekSubmissionForm(request.POST or None, instance=sub, initial=initial, profile=prof)
+    if request.method == "POST" and form.is_valid():
+        if form.cleaned_data.get("github"):
+            prof.github = form.cleaned_data["github"]
+            prof.save(update_fields=["github"])
+        s = form.save(commit=False)
+        s.week, s.user, s.repo = week, me, prof.repo_url
+        s.title = f"Week {week.number}: {week.fun_name or week.title}"
+        s.link = s.branch_url
+        if sub and sub.status == "changes":
+            s.status = "submitted"  # pushed fixes: back in the review queue
+        s.save()
+        messages.success(request, "Branch submitted. Your group can review it now." if not sub else "Submission updated.")
+        return redirect(s)
+    return render(request, "tracker/week_submit.html", {
+        "week": week, "form": form, "sub": sub, "repo_url": prof.repo_url,
+        "branch": f"week-{week.number:02d}", "folder": Submission(week=week).folder,
+    })
+
+
 class SubmissionCreate(LoginRequiredMixin, CreateView):
     model = Submission
     form_class = SubmissionForm
@@ -465,7 +499,7 @@ class SubmissionCreate(LoginRequiredMixin, CreateView):
         return {"title": self.day.title}
 
     def form_valid(self, form):
-        form.instance.day, form.instance.user = self.day, self.request.user
+        form.instance.day, form.instance.week, form.instance.user = self.day, self.day.week, self.request.user
         messages.success(self.request, "Submitted. Your group can review it now.")
         return super().form_valid(form)
 
@@ -479,6 +513,12 @@ class SubmissionUpdate(Owned, UpdateView):
     form_class = SubmissionForm
     template_name = "tracker/form.html"
 
+    def get(self, request, *a, **kw):
+        obj = self.get_object()
+        if obj.is_week_branch and obj.day_id is None:
+            return redirect("week_submit", obj.week.number)
+        return super().get(request, *a, **kw)
+
     def get_context_data(self, **kw):
         return super().get_context_data(heading="Edit submission", back=self.object.get_absolute_url(), **kw)
 
@@ -488,7 +528,7 @@ class SubmissionDelete(Owned, DeleteView):
     template_name = "tracker/confirm_delete.html"
 
     def get_success_url(self):
-        return self.object.day.get_absolute_url()
+        return (self.object.day or self.object.week).get_absolute_url()
 
 
 class DayUpdate(StaffOnly, UpdateView):

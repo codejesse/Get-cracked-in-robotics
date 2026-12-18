@@ -26,7 +26,7 @@ flowchart LR
   A -- image --> G
   A -- deploy hook, only if tests pass --> W
   W -. seed_curriculum on deploy .-> R
-  F -- PR link pasted as a submission --> B
+  F -- week branch submitted (week-NN) --> B
 ```
 
 - **Render** runs the app (gunicorn, 2 workers). Health check: `GET /healthz` checks the database.
@@ -70,7 +70,7 @@ erDiagram
   USER ||--o{ NOTE : "private notes"
   USER ||--o{ RESOURCE : "own resources (owner set)"
   USER ||--o{ SUBMISSION : submits
-  DAY ||--o{ SUBMISSION : ""
+  WEEK ||--o{ SUBMISSION : "one branch per user"
   SUBMISSION ||--o{ COMMENT : reviewed
   USER ||--o{ CHECKIN : "weekly check-in"
   WEEK ||--o{ CHECKIN : ""

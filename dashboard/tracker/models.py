@@ -116,6 +116,8 @@ class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
     start_date = models.DateField(default=timezone.localdate, help_text="Your Day 1")
     github = models.CharField("GitHub username", max_length=40, blank=True)
+    repo = models.URLField("your repo", blank=True,
+                           help_text="Where you push your week branches. Leave blank to use your fork: github.com/YOUR-USERNAME/Get-cracked-in-robotics")
     group = models.ForeignKey(StudyGroup, on_delete=models.SET_NULL, null=True, blank=True, related_name="profiles")
     email_updates = models.BooleanField("email me about curriculum changes", default=False)
     show_in_community = models.BooleanField("show my username, week and streak on the community page", default=False)
@@ -123,6 +125,15 @@ class Profile(models.Model):
 
     def __str__(self):
         return f"{self.user}"
+
+    @property
+    def repo_url(self):
+        """The GitHub repo this learner pushes week branches to (their fork unless they set another)."""
+        if self.repo:
+            return self.repo.rstrip("/").removesuffix(".git")
+        if self.github:
+            return f"https://github.com/{self.github}/{settings.GITHUB_REPO.split('/')[-1]}"
+        return ""
 
     def date_of(self, day):
         return self.start_date + datetime.timedelta(days=day.index)
@@ -202,9 +213,12 @@ class Tick(models.Model):
 
 class Submission(models.Model):
     STATUS = [("submitted", "Submitted"), ("changes", "Needs changes"), ("approved", "Approved")]
-    day = models.ForeignKey(Day, on_delete=models.CASCADE, related_name="submissions")
+    week = models.ForeignKey(Week, on_delete=models.CASCADE, related_name="submissions", null=True)
+    day = models.ForeignKey(Day, on_delete=models.CASCADE, related_name="submissions", null=True, blank=True)
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="submissions")
     title = models.CharField(max_length=160)
+    repo = models.URLField(blank=True)
+    branch = models.CharField(max_length=100, blank=True)
     link = models.URLField("link (PR, commit, repo or video)", blank=True)
     notes = models.TextField("notes: what you did, what broke, what's next", blank=True)
     file = models.FileField(upload_to="submissions/%Y/%m/", blank=True, help_text="Optional, up to 10 MB")
@@ -222,6 +236,33 @@ class Submission(models.Model):
 
     def get_absolute_url(self):
         return reverse("submission", args=[self.pk])
+
+    @property
+    def is_week_branch(self):
+        return bool(self.branch and self.repo)
+
+    @property
+    def branch_url(self):
+        return f"{self.repo}/tree/{self.branch}" if self.is_week_branch else ""
+
+    @property
+    def commits_url(self):
+        return f"{self.repo}/commits/{self.branch}" if self.is_week_branch else ""
+
+    @property
+    def compare_url(self):
+        """Everything changed on the branch, compared with the official main branch."""
+        if not self.is_week_branch or not self.repo.startswith("https://github.com/"):
+            return ""
+        owner, name = self.repo.removeprefix("https://github.com/").split("/")[:2]
+        if f"{owner}/{name}".lower() == settings.GITHUB_REPO.lower():
+            return f"https://github.com/{settings.GITHUB_REPO}/compare/main...{self.branch}"
+        return f"https://github.com/{settings.GITHUB_REPO}/compare/main...{owner}:{name}:{self.branch}"
+
+    @property
+    def folder(self):
+        d = self.week.days.first() if self.week_id else None
+        return d.folder.rsplit("/", 1)[0] if d and d.folder else ""
 
 
 class Comment(models.Model):

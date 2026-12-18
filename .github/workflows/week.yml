@@ -1,0 +1,40 @@
+# Runs in learners' forks on every push to a week branch (week-01, week-02, ...).
+# Turn on Actions in your fork to use it. Add tests and they run automatically.
+name: Week checks
+on:
+  push:
+    branches: ["week-*"]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python lint and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Find this week's folder
+        id: week
+        run: |
+          n="${GITHUB_REF_NAME#week-}"
+          echo "dir=$(ls -d weeks/w${n}-* 2>/dev/null | head -1)" >> "$GITHUB_OUTPUT"
+      - name: Install tools
+        run: |
+          pip install ruff pytest numpy
+          d="${{ steps.week.outputs.dir }}"
+          if [ -n "$d" ]; then find "$d" -name requirements.txt -exec pip install -r {} \; ; fi
+      - name: Lint (errors only)
+        if: steps.week.outputs.dir != ''
+        run: ruff check --select E9,F63,F7,F82 "${{ steps.week.outputs.dir }}"
+      - name: Tests
+        if: steps.week.outputs.dir != ''
+        run: |
+          d="${{ steps.week.outputs.dir }}"
+          if find "$d" \( -name "test_*.py" -o -name "*_test.py" \) | grep -q .; then
+            pytest -q "$d"
+          else
+            echo "No tests yet in $d. Add test_*.py files and they'll run here."
+          fi
